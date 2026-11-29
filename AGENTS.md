@@ -220,7 +220,7 @@ umgangssprachlich und direkt, aber nicht künstlich lässig.
 - Auf `index.html` (Freigabe Sebastian, 21.10.2026) steht nur noch
   „Web-Alpha jetzt spielbar“; Katalogeinträge ebenfalls ohne Datum.
 - Nicht verlinkte Testseiten dürfen ihre Testversion und ihren Stand nennen.
-- Hauptversion für `game.html`: v134-18 mit den Paketen `pc` und `handy` (veröffentlicht am 29.11.2026).
+- Hauptversion für `game.html`: v134-19 mit den Paketen `pc` und `handy` (veröffentlicht am 29.11.2026, Hotfix).
 
 ## Spiel-Builds online (Dauerregel, Sebastian 22.10.2026)
 
@@ -243,14 +243,15 @@ umgangssprachlich und direkt, aber nicht künstlich lässig.
   melden.
 - Nach dem Deployment die Größe des Pages-Artefakts messen und berichten. Ziel
   deutlich unter 1 GB.
-- Stand 29.11.2026 (Release v134-18, Spiel und Server zusammen): Hauptversion v134-18 mit den Paketen `pc` und `handy`
+- Stand 29.11.2026 (Hotfix v134-19, Spiel und Server zusammen): Hauptversion v134-19 mit den Paketen `pc` und `handy`
   auf `game.html`, `game-test-v130.html` und `game-test-handy.html` (`gamePackageSource` in `game-entry.js` wählt
-  das Paket, Apple-Mobilgeräte mit ETC2 bekommen `handy`). Server v134-18.
-- Rückweg v134-17, alle drei Seiten in einem Commit, gleichzeitig mit dem Server zurück auf v134-17
+  das Paket, Apple-Mobilgeräte mit ETC2 bekommen `handy`). Server v134-19.
+- Rückweg v134-18, alle drei Seiten in einem Commit, gleichzeitig mit dem Server zurück auf v134-18
   (Sebastian 29.11.2026): `game.html`, `game-test-v130.html` und `game-test-handy.html` auf
-  `game/survival-v134-17-pc.html?build=v134-17-pc-20261125` und `game/survival-v134-17-handy.html?build=v134-17-handy-20261125`.
-  In `game/` liegen nur v134-18 und v134-17.
-- Archiviert und entfernt: v134-16 (`C:\ZHServer-Archiv\homepage-builds\v134-16\`, 29.11.2026, Release v134-18),
+  `game/survival-v134-18-pc.html?build=v134-18-pc-20261129` und `game/survival-v134-18-handy.html?build=v134-18-handy-20261129`.
+  In `game/` liegen nur v134-19 und v134-18.
+- Archiviert und entfernt: v134-17 (`C:\ZHServer-Archiv\homepage-builds\v134-17\`, 29.11.2026, Hotfix v134-19),
+  v134-16 (`C:\ZHServer-Archiv\homepage-builds\v134-16\`, 29.11.2026, Release v134-18),
   v134-15 (`C:\ZHServer-Archiv\homepage-builds\v134-15\`, 25.11.2026, Hotfix v134-17),
   v134-14 (`C:\ZHServer-Archiv\homepage-builds\v134-14\`, 25.11.2026, Hotfix v134-16),
   v134-10 (`C:\ZHServer-Archiv\homepage-builds\v134-10\`, 25.11.2026, Release v134-15),
