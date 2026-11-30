@@ -3,7 +3,7 @@
     'use strict';
     const band = document.querySelector('.home-page.home-chapters .home-changelog-band');
     const lang = window.ZHLanguage;
-    if (!band || !lang) return;
+    if (!lang) return;
     const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     let entry = null;
     // Neuigkeiten: die drei neuesten Changelog-Einträge aus derselben Abfrage, Bilder nur als Schmuck.
@@ -41,6 +41,10 @@
     }
 
     function render() {
+        // "Was ist neu?" im Startbild führt zum neuesten Changelog-Eintrag, ohne Eintrag zur Changelog-Liste.
+        const whatsNew = document.querySelector('[data-home-whats-new]');
+        if (whatsNew) whatsNew.href = entry ? 'forum/#thread/' + entry.id : 'forum/#category/changelog';
+        if (!band) return;
         // Without a changelog the band stays hidden; there is no error state.
         band.hidden = !entry;
         if (!entry) return band.replaceChildren();
