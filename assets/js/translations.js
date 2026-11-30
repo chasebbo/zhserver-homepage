@@ -4441,7 +4441,7 @@ Object.assign(window.ZHTranslations.messages, {
 Object.assign(window.ZHTranslations.copy, {
   "umbau-hero-image-alt": {de:"Das Portal der Militärbasis Ost hinter Sandsackstellungen",en:"The portal at Military Base East behind sandbag positions"},
   "umbau-title": {de:"Zombiehölle Survival",en:"Zombiehölle Survival"},
-  "umbau-hero-lead": {de:"Eine offene Welt voller Zombies und seltsamer Dinge. Allein kommst du nicht so weit, also such dir lieber Mitstreiter.",en:"An open world full of zombies and strange things. You won't get far alone, so better find some allies."},
+  "umbau-hero-lead": {de:"Draußen warten Zombies und Dinge, die keiner erklären kann. Allein kommst du nicht weit. Such dir Leute, mit denen du überlebst.",en:"Out there are zombies and things nobody can explain. You won't get far alone. Find people to survive with."},
   "umbau-play-now": {de:"Jetzt spielen",en:"Play now"},
   "umbau-whats-new": {de:"Was ist neu?",en:"What's new?"},
   "umbau-loading-time": {de:"Laden dauert am PC etwa eine Minute, auf Handys länger.",en:"Loading takes about a minute on a PC, longer on phones."},

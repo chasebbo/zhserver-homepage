@@ -534,7 +534,7 @@ body.zh-archive-page #timeline .timeline-content { margin: 0; padding: 6px 16px 
 @media (max-width: 980px) {
     .zh-hero-gallery { position: relative; right: auto; bottom: auto; align-items: flex-start; max-width: none; padding: 0 52px 30px; }
     .zh-hero { height: auto; min-height: 600px; display: flex; flex-direction: column; justify-content: flex-end; }
-    .zh-hero-copy { position: relative; left: auto; bottom: auto; padding: 240px 52px 18px; }
+    .zh-hero-copy { position: relative; left: auto; bottom: auto; padding: 240px 52px 44px; }
     .zh-hero-thumbs { display: flex; gap: 6px; width: 100%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
     .zh-hero-thumb { flex: 0 0 72px; width: 72px; scroll-snap-align: start; }
 }
