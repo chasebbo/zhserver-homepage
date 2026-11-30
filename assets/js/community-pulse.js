@@ -51,8 +51,8 @@
             button.addEventListener('click', () => vote(poll.id, option.id)); options.append(button);
         }
         root.classList.add('pulse-showing-results');
-        $('pulse-total').hidden = false;
-        lang.bind($('pulse-total'), poll.total === 1 ? 'pulse.totalOne' : 'pulse.total', { count:number(poll.total) });
+        // Anzahl der Stimmen wird nicht angezeigt (Sebastian 30.11.2026).
+        $('pulse-total').hidden = true;
         $('pulse-account').hidden = member || poll.state !== 'open';
         $('pulse-closed').hidden = poll.state !== 'closed';
         lang.bind($('pulse-position'), 'pulse.position', { current:index+1,total:polls.length });
