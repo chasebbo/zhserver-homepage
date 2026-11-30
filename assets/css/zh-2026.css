@@ -67,6 +67,8 @@ body.zh-2026 { --gold: #d4a84a; --gold-hover: #e0b85a; --home-gold: #d4a84a; --g
 .zh-2026 .header.zh-site-header .zh-wordmark-main { font: 800 30px/1 "Barlow Condensed", var(--zh-text); letter-spacing: .02em; color: #f3eee2; }
 /* Kopfleiste: nur ZOMBIEHÖLLE neben dem Logo, SURVIVAL steht nur im Startbild (Sebastian 30.11.2026). */
 .zh-2026 .header.zh-site-header .zh-wordmark-sub { display: none; }
+/* Dahinter klein und gedämpft die Adresse, getrennt durch einen dünnen Strich (Sebastian 30.11.2026). */
+.zh-2026 .header.zh-site-header .zh-wordmark-text::after { content: "ZHServer.de"; align-self: center; padding: 3px 0 3px 11px; border-left: 1px solid rgba(217, 189, 124, .4); font: 600 17px/1 "Barlow Condensed", var(--zh-text); letter-spacing: .04em; text-transform: none; color: #8d96a1; }
 .zh-2026 .header.zh-site-header .navbar > .nav-menu { order: 2; flex: 1 1 auto; justify-content: center; gap: clamp(16px, 1.5vw, 24px); width: auto; margin: 0; padding: 0; border: 0; }
 .zh-2026 .header.zh-site-header .header-controls { order: 3; flex: none; gap: 10px; }
 .zh-2026 .header.zh-site-header .nav-menu > .zh-menu-lang { display: none; }
@@ -99,6 +101,7 @@ body.zh-2026 { --gold: #d4a84a; --gold-hover: #e0b85a; --home-gold: #d4a84a; --g
     .zh-2026 .header.zh-site-header .zh-wordmark img { width: 36px; height: 36px; }
     .zh-2026 .header.zh-site-header .zh-wordmark-text { gap: 8px; }
     .zh-2026 .header.zh-site-header .zh-wordmark-main { font-size: 23px; }
+    .zh-2026 .header.zh-site-header .zh-wordmark-text::after { padding: 2px 0 2px 8px; font-size: 14px; }
     .zh-2026 .header.zh-site-header .header-controls { margin-left: auto; }
     .zh-2026 .header.zh-site-header .header-controls > .language-switcher,
     .zh-2026 .header.zh-site-header .zh-account-quick-actions { display: none; }
@@ -111,6 +114,7 @@ body.zh-2026 { --gold: #d4a84a; --gold-hover: #e0b85a; --home-gold: #d4a84a; --g
 @media (max-width: 359px) {
     .zh-2026 .header.zh-site-header .zh-wordmark-text { flex-direction: column; align-items: flex-start; gap: 3px; }
     .zh-2026 .header.zh-site-header .zh-wordmark-main { font-size: 21px; }
+    .zh-2026 .header.zh-site-header .zh-wordmark-text::after { display: none; }
 }
 
 /* Abschnitte und Bausteine aus dem Entwurf */
