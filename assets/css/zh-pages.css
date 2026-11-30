@@ -556,3 +556,8 @@ body.zh-2026 .zh-hero-title > .zh-hero-title-sub { color: var(--zh-gold-strong);
 .zh-funk-time { font-size: 12px; line-height: 1.3; color: #a3a8a4; }
 .zh-funk-text { font-weight: 600; font-size: 15px; line-height: 1.35; color: #f1e9dc; overflow-wrap: anywhere; }
 .zh-funk-note { margin: 0; color: #a3a8a4; }
+/* Startbild mit festem Flugzeugbild (Sebastian 30.11.2026): auf schmalen Bildschirmen liegt das Bild als Streifen 16:9 oben, der Text beginnt darunter. */
+@media (max-width: 980px) {
+    .zh-hero-slides { bottom: auto; height: auto; aspect-ratio: 16 / 9; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent); mask-image: linear-gradient(180deg, #000 62%, transparent); }
+    body.zh-2026 .zh-hero-copy { padding-top: 46%; }
+}
