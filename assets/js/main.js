@@ -30,7 +30,7 @@ function safeGalleryImageUrl(value) {
     } catch (_) { return ""; }
 }
 
-// ================= GÄSTEBUCH SPEICHERN =================
+// Gästebuch speichern
 
 const guestbookForm = document.querySelector("#guestbook-form");
 
@@ -111,7 +111,7 @@ if (guestbookForm) {
 
 
 
-// ================= GÄSTEBUCH ANZEIGEN =================
+// Gästebuch anzeigen
 
 const guestbookEntries = document.querySelector("#guestbook-entries");
 const guestbookPagination = document.querySelector("#guestbook-pagination");
@@ -217,7 +217,7 @@ if (guestbookEntries) {
     });
 }
 
-// ================= MOBILE MENU =================
+// Mobiles Menü
 
 const menuToggle = document.querySelector("#menu-toggle");
 const navMenu = document.querySelector(".nav-menu");
@@ -260,7 +260,7 @@ document.querySelectorAll(".nav-menu a").forEach(link => {
 
 });
 
-// ================= ACTIVE NAVIGATION & SCROLLSPY =================
+// Aktive Navigation und Scrollspy
 function initActiveNav() {
     const navLinks = document.querySelectorAll(".nav-menu a");
     if (!navLinks.length) return;
@@ -396,7 +396,7 @@ if (document.readyState === "loading") {
     initActiveNav();
 }
 
-// ================= HEADER SCROLL =================
+// Kopfleiste beim Scrollen
 const headerEl = document.querySelector(".header");
 if (headerEl) {
     window.addEventListener("scroll", () => {
@@ -408,7 +408,7 @@ if (headerEl) {
     });
 }
 
-// ================= BACK TO TOP =================
+// Nach oben
 
 const backToTop = document.querySelector("#backToTop");
 
@@ -439,9 +439,7 @@ if (backToTop) {
 
     });
 }
-// ==============================
 // Neueste Community Screenshots
-// ==============================
 
 const latestGallery = document.getElementById("latestGallery");
 
@@ -530,12 +528,10 @@ async function loadLatestGallery() {
 
 }
 
-// ==========================================
-// 1. COMMUNITY FEATURE-VOTING (ECHTE STIMMEN VIA SUPABASE)
-// ==========================================
+// Community-Voting über Supabase
 window.ZHCommunityVoting?.init(supabaseClient);
 
-// ================= PIXEL COUNTDOWN PROGRESS BAR =================
+// Pixel-Fortschrittsbalken
 function initPixelProgressBar() {
     const bars = document.querySelectorAll(".pixel-countdown-bar");
     if (!bars.length) return;

@@ -17,8 +17,7 @@ html.zh-game-stage { overflow: hidden; overscroll-behavior: none; }
 html.zh-game-stage body { position: fixed; left: 0; right: 0; width: 100%; overflow: hidden; }
 html.zh-game-stage body > :not(main) { visibility: hidden; }
 html.zh-game-stage .game-entry-page .game-page { isolation: auto; }
-/* Flex layout without percentage heights: WebKit resolved the old grid height against the whole stage and covered the bar.
-   Height and top follow the visible area (game-entry.js sets them from visualViewport; dvh is the fallback). */
+/* Flex statt Prozenthöhen (WebKit). Höhe und Lage setzt game-entry.js aus visualViewport, sonst gilt dvh. */
 html.zh-game-stage .game-entry-page #game-wrapper { position: fixed; left: 0; right: 0; top: var(--zh-stage-top, 0px); z-index: 2147483000; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: auto; max-width: none; height: 100vh; height: var(--zh-stage-height, 100dvh); margin: 0; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: radial-gradient(ellipse at 50% 40%, #121a21 0%, #070a0d 70%); overscroll-behavior: none; }
 html.zh-game-stage .game-entry-page .game-embed { flex: none; margin: auto 0; width: min(calc(100% - 48px), calc((100vh - 120px) * 16 / 9)); width: min(calc(100% - 48px), calc((var(--zh-stage-height, 100dvh) - 120px) * 16 / 9)); min-height: 0; height: auto; aspect-ratio: 16 / 9; border: 1px solid #c9a45c80; border-radius: 6px; box-shadow: 0 0 0 1px #000, 0 24px 70px #000000b3, 0 0 60px #c9a45c12; pointer-events: auto; }
 html.zh-game-stage .game-mobile-overlay { display: none !important; }
@@ -98,8 +97,7 @@ html.zh-game-stage .game-entry-page .game-stage-keys { display: flex; }
 }
 body[data-game-stage] #game-wrapper { position: relative; }
 
-/* Fensterfüllendes Vollbild am PC (Fund 163): Leiste, Tastenzeile und Rand weg, das Spiel füllt das ganze Fenster und folgt seiner Größe.
-   Kein Browser-Vollbild, deshalb beendet ESC es nicht. Zurück über den kleinen Knopf oben rechts. */
+/* Fensterfüllendes Spiel am PC, kein Browser-Vollbild (ESC beendet es nicht). Zurück über den Knopf oben rechts. */
 .game-entry-page .game-fill-exit, .game-entry-page .game-fill-return, .game-entry-page .game-fill-note { display: none; }
 html.zh-game-stage.zh-game-fill .game-entry-page #game-wrapper { padding: 0; background: #000; }
 html.zh-game-stage.zh-game-fill .game-entry-page .game-stage-bar,

@@ -1,6 +1,5 @@
-/* Ränge und Zombie-Zähler (Idee Sebastian 03.11.2026). Vorbereitet und versteckt, bis die Abfragen von Opus 3 live sind.
-   Schalter in zh-ui.js: worldZombieTotal, playerStats, playerRanks. Ohne eingeschalteten Schalter keine Abfrage.
-   Die Form der Antworten ist vorläufig; maßgeblich wird HOMEPAGE-UEBERGABE-RAENGE.md. Anpassen nur in read*(). */
+/* Ränge und Zombie-Zähler, versteckt bis die Abfragen live sind. Schalter in zh-ui.js: worldZombieTotal, playerStats, playerRanks.
+   Ohne Schalter keine Abfrage. Antwortform nur in read*() anpassen. */
 (() => {
     "use strict";
     const ui = window.ZHUi, lang = window.ZHLanguage, identity = window.ZHIdentity;
@@ -9,7 +8,7 @@
 
     // Rangtabelle: Stufe, EP ab, Schlüssel im Katalog (rank.1 … rank.8)
     const RANKS = [[1, 0], [2, 250], [3, 600], [4, 1100], [5, 1800], [6, 2700], [7, 3800], [8, 10000]];
-    // Abzeichen zeichnet Opus 3; nach Freigabe hier den Pfad eintragen, z. B. "assets/images/ranks/rank-{n}.webp". Bis dahin kein Bild.
+    // Pfad der Abzeichen, z. B. "assets/images/ranks/rank-{n}.webp". Leer: kein Bild.
     const BADGE_SRC = null;
     const root = new URL("../../", document.currentScript?.src || location.href);
     const rankName = n => lang.t("rank." + n);
@@ -36,7 +35,7 @@
     const int = v => Number.isSafeInteger(v) && v >= 0 ? v : null;
     const row = data => Array.isArray(data) ? data[0] : data;
 
-    // ---------- vorläufige Antwortformen, nach der Übergabe anpassen ----------
+    // Vorläufige Antwortformen
     // Zombies erledigt nach HOMEPAGE-UEBERGABE-ZOMBIEZAEHLER.md: Antwort {"total": n}. Eine Wochenzahl gibt es nicht.
     // Etwa 5 Minuten zwischengespeichert; eine ältere Zahl wird nie gezeigt, auch nicht bei einem Fehler.
     const totalKey = "zh_world_zombie_total_v1", totalMaxAge = 5 * 60 * 1000;
@@ -60,7 +59,6 @@
         for (const r of Array.isArray(rows) ? rows : []) if (r && typeof r.user_id === "string" && int(r.rank)) map.set(r.user_id, r.rank);
         return map;
     }
-    // ---------------------------------------------------------------------------
 
     // 1. Startseite: "Zombies erledigt" auf dem ganzen Server, zählt sichtbar hoch
     function countTo(el, value) {

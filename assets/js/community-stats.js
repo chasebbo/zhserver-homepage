@@ -47,7 +47,7 @@
         return { online_total: total, online_members: members, online_guests: guests,
             registered_members: count(row.registered_members), newest_member: publicName,
             newest_member_id: memberId, newest_member_role: memberRole,
-            // Kopfbild der Spielfigur (Entwurf 22.11.2026), kommt später aus dem Spiel; ohne Bild bleibt der Platz leer
+            // Kopfbild der Spielfigur; ohne Bild bleibt der Platz leer
             newest_member_head_url: publicName && typeof row.newest_member_head_url === 'string' ? row.newest_member_head_url : null };
     }
     function render() {

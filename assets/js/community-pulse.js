@@ -51,7 +51,7 @@
             button.addEventListener('click', () => vote(poll.id, option.id)); options.append(button);
         }
         root.classList.add('pulse-showing-results');
-        // Anzahl der Stimmen wird nicht angezeigt (Sebastian 30.11.2026).
+        // Anzahl der Stimmen wird nicht angezeigt.
         $('pulse-total').hidden = true;
         $('pulse-account').hidden = member || poll.state !== 'open';
         $('pulse-closed').hidden = poll.state !== 'closed';

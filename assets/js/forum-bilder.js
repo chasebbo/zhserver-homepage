@@ -1,6 +1,5 @@
-/* Bilder im Forum (27.11.2026): anhängen beim neuen Thema und bei der Antwort, anzeigen im Beitrag und in der Vorschau.
-   Hochladen über ZHBildHochladen (derselbe Speicher wie die Galerie). Im Beitragstext steht pro Bild eine eigene Zeile
-   [bild:<uuid>.<png|jpg|webp>]; nur solche Zeilen werden zu Bildern, alles andere bleibt einfacher Text. */
+/* Bilder im Forum: anhängen, im Beitrag und in der Vorschau anzeigen, hochladen über ZHBildHochladen.
+   Nur Zeilen der Form [bild:<uuid>.<png|jpg|webp>] werden zu Bildern, alles andere bleibt Text. */
 (() => {
     "use strict";
     if (window.ZHForumBilder) return;

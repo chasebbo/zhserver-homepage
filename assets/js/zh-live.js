@@ -1,6 +1,5 @@
-/* Weltlage aus get_world_status() von Opus 3 (v132): Kachel auf Startseite und game.html, auf game.html darunter die Liste der Orte (#weltlage).
-   Nur lesende Abfragen, keine Zähl- oder Anwesenheitsaufrufe. Keine Spielerzahl (Sebastian 03.11.2026).
-   Antwortform nach HOMEPAGE-UEBERGABE-WELTLAGE.md, anpassen nur in parseWorld(). Schalter worldStatus in zh-ui.js. */
+/* Weltlage aus get_world_status(): Kachel auf Startseite und game.html, auf game.html die Liste der Orte (#weltlage).
+   Nur lesende Abfragen. Antwortform nur in parseWorld() anpassen, Schalter worldStatus in zh-ui.js. */
 (() => {
     "use strict";
     const ui = window.ZHUi, lang = window.ZHLanguage, identity = window.ZHIdentity;
@@ -26,7 +25,7 @@
         el.addEventListener("animationend", () => el.classList.remove("is-flash"), { once: true });
     }
 
-    // Die vier Zustände und die 12 Orte in fester Reihenfolge, Namen DE und EN nach der Übergabe
+    // Die vier Zustände und die 12 Orte in fester Reihenfolge, Namen DE und EN
     const STATES = ["militaer", "ueberlebende", "infiziert", "umkaempft"];
     const STATE_NAMES = { militaer: ["Militär", "Military"], ueberlebende: ["Überlebende", "Survivors"], infiziert: ["Infiziert", "Infected"], umkaempft: ["Umkämpft", "Contested"] };
     const PLACES = {
@@ -48,7 +47,7 @@
         for (const p of Array.isArray(r.places) ? r.places : []) {
             if (p && typeof p.id === "string" && STATES.includes(p.state)) places.set(p.id, { name: typeof p.name === "string" ? p.name.trim() : "", state: p.state });
         }
-        // Funkmeldungen wie im Spiel oben rechts, neueste zuerst. Form siehe Entwurf 22.11.2026: {id, at, de, en}.
+        // Funkmeldungen, neueste zuerst. Form: {id, at, de, en}.
         const radio = (Array.isArray(r.radio) ? r.radio : []).filter(m => m && typeof m.de === "string" && m.de.trim() && !Number.isNaN(Date.parse(m.at)))
             .map(m => ({ at: Date.parse(m.at), de: m.de.trim(), en: typeof m.en === "string" && m.en.trim() ? m.en.trim() : m.de.trim() })).slice(0, 6);
         return { percents, places, radio };
@@ -106,7 +105,7 @@
         });
     }
 
-    // Funk-Ticker im Lagezentrum. Mit ?funk=beispiel zeigt die Seite Beispielmeldungen (nur Entwurf, keine echten Daten).
+    // Funk-Ticker im Lagezentrum. ?funk=beispiel zeigt Beispielmeldungen.
     const radioExample = new URLSearchParams(location.search).get("funk") === "beispiel";
     const EXAMPLES = [[2, "Portalbasis Ost braucht Nachschub", "Portal Base East needs supplies"], [6, "Horde bei Ausgebrannter Konvoi", "Horde at Burnt-out Convoy"],
         [14, "Horde bei Tankstelle Ost", "Horde at Gas Station East"], [27, "Militärbasis Ost braucht Nachschub", "Military Base East needs supplies"]];

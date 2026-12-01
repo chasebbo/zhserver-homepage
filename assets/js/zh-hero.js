@@ -1,5 +1,5 @@
-/* Startbild: Bilder aus dem Spiel im Hintergrund. Klick auf ein Vorschaubild blendet weich über, von allein etwa alle 7 s.
-   Pause bei Maus oder Fokus im Startbild, bei verborgenem Tab und bei prefers-reduced-motion. Nur die nötigen Bilder laden. */
+/* Startbild: Spielbilder im Hintergrund, Wechsel per Vorschaubild oder etwa alle 7 s.
+   Pause bei Maus, Fokus, verborgenem Tab und prefers-reduced-motion. */
 (() => {
     "use strict";
     const box = document.querySelector("[data-hero-slides]");

@@ -1,7 +1,4 @@
-/* Local concept only. No game/server telemetry, accounts or network requests.
- * Both pages read the same small state; a future data source can replace the
- * scheduled concept transfer while keeping render() and the shared markup.
- */
+/* Local concept only. No telemetry, accounts or network requests. */
 (() => {
     "use strict";
 
