@@ -1,5 +1,4 @@
-/* Homepage-Umbau November 2026: gemeinsame Gestaltung für alle Homepage-Seiten (nicht für game.html und die Testseiten).
-   Wird als letztes Stylesheet geladen und gilt nur unter body.zh-2026. Bewegung lässt sich mit prefers-reduced-motion abschalten. */
+/* Gemeinsame Gestaltung der Homepage-Seiten außer game.html und Testseiten. Gilt unter body.zh-2026 und wird zuletzt geladen. */
 :root {
     --zh-bg: #0b1015;
     --zh-bg-2: #10161b;
@@ -48,9 +47,8 @@ body.zh-2026::before {
 }
 :where(body.zh-2026) :where(h1, h2, h3) { font-family: var(--zh-head); }
 
-/* Kopf wie in Sebastians Vorlage: schmale, flache Leiste über die volle Breite, dunkel und leicht durchscheinend.
-   Links Hand und Schriftzug, Mitte das Menü, rechts Konto und Sprache. Am Handy klappt das Menü mit Konto und Sprache auf. */
-/* Größenordnung (Sebastian 03.11.): Startbild-Titel > Abschnittstitel > Kachelwerte (70 % der Abschnittstitel) > Text */
+/* Kopfleiste: flach über die volle Breite. Links Logo, Mitte Menü, rechts Konto und Sprache. Am Handy als Klappmenü. */
+/* Größenordnung: Startbild-Titel > Abschnittstitel > Kachelwerte (70 %) > Text */
 body.zh-2026 { --zh-size-section: clamp(28px, 3.4vw, 40px); --zh-size-value: calc(var(--zh-size-section) * .7); }
 body.zh-2026 { --zh-head-h: 72px; --zh-gold: #d4a84a; --zh-gold-strong: #d4a84a; --zh-gold-hover: #e0b85a; }
 /* Ältere Goldvariablen aus style.css, homepage-premium.css und game-page.css auf dasselbe Gold */
@@ -65,9 +63,9 @@ body.zh-2026 { --gold: #d4a84a; --gold-hover: #e0b85a; --home-gold: #d4a84a; --g
 .zh-2026 .header.zh-site-header .zh-wordmark img { display: block; width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(217, 189, 124, .15)); }
 .zh-2026 .header.zh-site-header .zh-wordmark-text { display: flex; align-items: baseline; gap: 10px; text-transform: uppercase; line-height: 1; }
 .zh-2026 .header.zh-site-header .zh-wordmark-main { font: 800 30px/1 "Barlow Condensed", var(--zh-text); letter-spacing: .02em; color: #f3eee2; }
-/* Kopfleiste: nur ZOMBIEHÖLLE neben dem Logo, SURVIVAL steht nur im Startbild (Sebastian 30.11.2026). */
+/* Kopfleiste: nur der Name neben dem Logo */
 .zh-2026 .header.zh-site-header .zh-wordmark-sub { display: none; }
-/* Dahinter klein und gedämpft die Adresse, getrennt durch einen dünnen Strich (Sebastian 30.11.2026). */
+/* Dahinter klein und gedämpft die Adresse */
 .zh-2026 .header.zh-site-header .zh-wordmark-text::after { content: "ZHServer.de"; align-self: center; padding: 3px 0 3px 11px; border-left: 1px solid rgba(217, 189, 124, .4); font: 600 17px/1 "Barlow Condensed", var(--zh-text); letter-spacing: .04em; text-transform: none; color: #8d96a1; }
 .zh-2026 .header.zh-site-header .navbar > .nav-menu { order: 2; flex: 1 1 auto; justify-content: center; gap: clamp(16px, 1.5vw, 24px); width: auto; margin: 0; padding: 0; border: 0; }
 .zh-2026 .header.zh-site-header .header-controls { order: 3; flex: none; gap: 10px; }
@@ -117,7 +115,7 @@ body.zh-2026 { --gold: #d4a84a; --gold-hover: #e0b85a; --home-gold: #d4a84a; --g
     .zh-2026 .header.zh-site-header .zh-wordmark-text::after { display: none; }
 }
 
-/* Abschnitte und Bausteine aus dem Entwurf */
+/* Abschnitte und Bausteine */
 .zh-wrap { position: relative; max-width: 1200px; margin: 0 auto; padding: 0 32px; }
 .zh-sec { position: relative; padding: 76px 0; }
 .zh-sec::before, .zh-foot-line::before {
@@ -315,7 +313,7 @@ body.zh-2026 .legal-section h2 { text-transform: none; letter-spacing: 0; }
 /* hidden gilt auch dort, wo Kachelregeln display setzen */
 .zh-2026 .zh-lage-grid > [hidden], .zh-2026 [data-zh-feature-off][hidden], .zh-2026 :is(.zh-lage-grid, .zh-player-stats, .zh-hero-pills, .zh-news-grid) [hidden] { display: none !important; }
 .zh-2026 .zh-player-badge .zh-rank-badge { width: 64px; height: 64px; margin: 0; vertical-align: middle; }
-/* Alle goldenen Knöpfe gleich: flaches Gold der Vorlage, dunkle Schrift, beim Darüberfahren etwas heller */
+/* Goldene Knöpfe: flaches Gold, dunkle Schrift, beim Darüberfahren heller */
 .zh-2026 :is(.zh-btn-gold, .btn-gold, .zh-account-register, .zh-account-quick-register, .forum-button-primary, .zh-chips a:first-child, .zh-gallery-filter button[aria-pressed="true"], .language-switcher button[aria-pressed="true"]) {
     background: var(--zh-gold-strong) !important;
     color: #17130a !important;
@@ -327,8 +325,7 @@ body.zh-2026 .legal-section h2 { text-transform: none; letter-spacing: 0; }
 /* Gesperrt (etwa während der Serverprüfung) bleibt das Gold kräftig, nur der Zeiger zeigt es */
 .zh-2026 :is(.btn-gold, .forum-button-primary):disabled { filter: none; opacity: 1; cursor: not-allowed; }
 
-/* Fuß nach dem Entwurf: links Logo und Name, rechts Werte als Pillen und darunter die Besucher in Kästen, unten Copyright und Links.
-   Inhalt und Daten kommen unverändert aus global-footer.js, visitor-counter.js, footer-status.js und community-stats.js. */
+/* Fuß: links Logo und Name, rechts Werte und Besucher, unten Copyright und Links. Daten aus global-footer.js, visitor-counter.js, footer-status.js und community-stats.js. */
 body.zh-2026 .site-footer.zh-global-footer { padding: 40px 0 48px; background: #0a0e12; border-top: 0; }
 /* Handy: Funkgerät und "Nach oben" schweben unten (12 px Abstand, 48 px hoch). Unten im Fuß genug Platz, damit sich jede Zeile darüber scrollen lässt */
 @media (max-width: 640px) { body.zh-2026 .site-footer.zh-global-footer, body.zh-2026 .site-footer { padding-bottom: 88px; } }

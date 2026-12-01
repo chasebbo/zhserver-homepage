@@ -1,4 +1,4 @@
-/* Local alpha entry: central identity and the delivered v118 iframe remain authoritative. */
+/* Alpha entry: central identity and the delivered iframe remain authoritative. */
 (() => {
     "use strict";
     if (!document.body.classList.contains("game-entry-page")) return;
@@ -65,7 +65,7 @@
         all("[data-game-start]").forEach(button => {
             button.disabled = !member || serverStatus !== "online" || starting;
         });
-        // Since v132 the game needs an account; there is no guest trial.
+        // The game needs an account; there is no guest trial.
         if (!member) {
             wrapper.hidden = true;
             wrapper.classList.remove("is-game-active");

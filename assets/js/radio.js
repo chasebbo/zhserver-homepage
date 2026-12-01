@@ -25,9 +25,7 @@
     </div>
 </aside>`);
     }
-    // ==========================================
-    // 2. SURVIVAL FUNKGERÄT (WEB AUDIO AMBIENT)
-    // ==========================================
+    // Funkgerät (Web Audio)
     const survivalRadio = document.getElementById("survivalRadio");
     const radioToggleBtn = document.getElementById("radioToggleBtn");
     const radioDrawer = document.getElementById("radioDrawer");

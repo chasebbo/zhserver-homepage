@@ -1,6 +1,6 @@
 /* Homepage-Umbau November 2026: Startseite und Archiv nach den Entwürfen vom 03.11.2026. */
 
-/* ---------- Startseite ---------- */
+/* Startseite */
 .zh-start { display: block; padding-top: 162px; }
 .zh-hero-sec { padding: 0 0 56px; }
 .zh-hero { overflow: hidden; height: 600px; border-radius: 18px; }
@@ -29,7 +29,7 @@ body.zh-2026 .home-changelog-meta { margin-left: auto; display: inline-flex; gap
 /* Lagezentrum */
 .zh-lage-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .zh-lage-grid > .zh-panel { display: flex; flex-direction: column; justify-content: flex-start; gap: 12px; min-width: 0; }
-/* Lagezentrum: in jeder Kachel Beschriftung, Hauptwort und Zeile darunter auf gleicher Höhe (Sebastian 03.11.2026) */
+/* Lagezentrum: Beschriftung, Hauptwort und Zeile darunter je Kachel auf gleicher Höhe */
 .zh-lage-grid :is(.zh-server-meta, .zh-zombie-total [data-zombie-scope], .zh-zombie-total [data-zombie-status], .zh-newest > .zh-muted) { margin: 0; font-size: 14px; line-height: 1.4; color: var(--zh-ink-soft); }
 .zh-server-card { border-color: rgba(110, 195, 90, .35); background: radial-gradient(ellipse 80% 140px at 30% 0, rgba(110, 195, 90, .1), transparent 80%), linear-gradient(145deg, rgba(22, 32, 28, .9), rgba(14, 21, 19, .95)); }
 .zh-server-card .zh-eyebrow { color: #9fd38f; }
@@ -40,8 +40,7 @@ body.zh-2026 .home-changelog-meta { margin-left: auto; display: inline-flex; gap
 .zh-server-card[data-state="offline"] [data-live-server-word] { color: #ef7f6a; animation: none; }
 .zh-server-card[data-state="checking"] [data-live-server-word] { color: var(--zh-muted); animation: none; }
 
-/* Weltlage (get_world_status, v132), auf Startseite und game.html gleich. Eigene Klassen, damit die alten Konzept-Stile
-   (game-alpha-panels.css) nicht hineinwirken. Prozent auf der Linie der Hauptwörter, Name darunter auf der Linie der Zeile darunter. */
+/* Weltlage auf Startseite und game.html. Eigene Klassen, damit game-alpha-panels.css nicht hineinwirkt. */
 body.zh-2026 { --zh-w-militaer: #7fd38a; --zh-w-ueberlebende: #4fc3a8; --zh-w-infiziert: #ef5f58; --zh-w-umkaempft: #d6d6d6; }
 [data-world-value="militaer"], [data-world-share="militaer"], [data-state="militaer"] { --zh-w: var(--zh-w-militaer); }
 [data-world-value="ueberlebende"], [data-world-share="ueberlebende"], [data-state="ueberlebende"] { --zh-w: var(--zh-w-ueberlebende); }
@@ -116,7 +115,7 @@ body.zh-2026 .zh-talk-grid .home-forum-link { align-self: flex-start; margin-top
 .zh-pic-wrap img { display: block; width: 100%; height: 400px; object-fit: cover; }
 
 
-/* TIEFENLICHT, erst mit v131 sichtbar */
+/* Tiefenlicht */
 .zh-camps { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .zh-camps > .zh-panel { display: flex; flex-direction: column; gap: 12px; }
 .zh-camp-gold { border-color: rgba(217, 189, 124, .45); background: radial-gradient(ellipse 70% 160px at 30% 0, rgba(217, 189, 124, .12), transparent 80%), linear-gradient(145deg, rgba(30, 30, 24, .9), rgba(17, 19, 17, .95)); }
@@ -144,7 +143,7 @@ body.zh-2026 .zh-talk-grid .home-forum-link { align-self: flex-start; margin-top
 .zh-arma .zh-copy { flex: 1 1 400px; }
 .zh-arma h2 { font-size: 12px; }
 
-/* ---------- Archiv ---------- */
+/* Archiv */
 .zh-archive { display: block; }
 .zh-archive-page .history { padding-top: 190px; background: none; }
 .zh-archive-page .history h2, .zh-archive-page .event-header h2 { font-family: var(--zh-head); }
@@ -170,7 +169,7 @@ body.zh-2026 .zh-talk-grid .home-forum-link { align-self: flex-start; margin-top
 /* Bestehende Archiv-Abschnitte im neuen Kachelstil */
 .zh-archive-page .zh-archive > .section { position: relative; background: transparent; }
 .zh-archive-page .zh-archive > .section:nth-of-type(odd) { background: radial-gradient(ellipse at 18% 0, rgba(195, 164, 103, .06), transparent 58%), linear-gradient(180deg, #141a1e, #0e1418); }
-/* Wie im Entwurf: oben liegt das Hintergrundbild der Seite frei */
+/* Oben liegt das Hintergrundbild der Seite frei */
 .zh-archive-page .zh-archive > .section:first-of-type { background: transparent; }
 .zh-archive-page .zh-archive > .section::before { content: ""; position: absolute; top: 0; left: 50%; width: min(1000px, 92%); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(195, 164, 103, .25) 25%, rgba(195, 164, 103, .25) 75%, transparent); }
 .zh-archive-page .event-image, .zh-archive-page .event-gallery img, .zh-archive-page .video-card, .zh-archive-page .timeline-item, .zh-archive-page .guestbook-form, .zh-archive-page .guestbook-card, .zh-archive-page .gratitude-section .container > *:first-child {
@@ -180,7 +179,7 @@ body.zh-2026 .zh-talk-grid .home-forum-link { align-self: flex-start; margin-top
 .zh-archive-page .archive-number { font-family: var(--zh-mono); }
 .zh-archive-page .video-button, .zh-archive-page .btn { min-height: 44px; display: inline-flex; align-items: center; }
 
-/* ---------- Handy und Tablet ---------- */
+/* Handy und Tablet */
 @media (max-width: 980px) {
     body.zh-2026 .zh-lage-grid { grid-template-columns: 1fr 1fr; grid-auto-flow: row dense; }
     body.zh-2026 .zh-world-card { grid-column: 1 / -1; }
@@ -233,7 +232,7 @@ body.zh-archive-page #tdm-event .container > .event-text { grid-column: 1 / -1; 
     body.zh-archive-page :is(#adminbase .adminbase-image, [id$="-event"] .event-image) { height: 180px; }
 }
 
-/* ---------- Galerie ---------- */
+/* Galerie */
 body.zh-2026.gallery-page .zh-gallery { background: none; }
 body.zh-2026.gallery-page:not(.wiki-page) .zh-gallery-hero { padding: 200px 0 26px; background: none; border: 0; text-align: center; }
 body.zh-2026.gallery-page:not(.wiki-page) .zh-gallery-hero::before, body.zh-2026.gallery-page:not(.wiki-page) .zh-gallery-hero::after { display: none; }
@@ -264,14 +263,14 @@ body.zh-2026 .zh-gallery-main, body.zh-2026 .zh-gallery-upload { background: non
 body.zh-2026 .zh-gallery-upload-bar { border: 1px solid var(--zh-gold-line); border-radius: var(--zh-radius); background: var(--zh-panel); box-shadow: var(--zh-shadow); }
 body.zh-2026 .zh-gallery-upload-bar h2 { font-family: var(--zh-head); }
 
-/* ---------- Forum: nur Feinheiten, das Forum entspricht schon dem Entwurf ---------- */
+/* Forum */
 body.zh-2026.forum-page .forum-camp svg { display: none; }
 body.zh-2026.forum-page .forum-camp { min-height: 130px; background: url("../images/gameplay/campfire-evening-640.webp") center 60%/cover no-repeat; }
 body.zh-2026.forum-page h1, body.zh-2026.forum-page .forum-card h2, body.zh-2026.forum-page .forum-side-section h2 { font-family: var(--zh-head); }
 body.zh-2026.forum-page :is(.forum-card, .forum-sidebar > section, .zh-community-notice) { border-radius: var(--zh-radius); box-shadow: var(--zh-shadow); }
 body.zh-2026.forum-page :is(button, .btn, .forum-button) { min-height: 44px; }
 
-/* ---------- Wiki: nur Aussehen. Schnellnavigation am PC als Seitenleiste ---------- */
+/* Wiki, am PC mit Seitenleiste */
 body.zh-2026.wiki-page .wiki-hero { min-height: 0; padding: 200px 0 30px; background: none; text-align: center; }
 body.zh-2026.wiki-page .wiki-hero .hero-overlay { display: none; }
 body.zh-2026.wiki-page .wiki-hero .hero-content { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 12px; }
@@ -311,7 +310,7 @@ body.zh-archive-page #guestbook :is(button, input, textarea) { min-height: 44px;
 body.zh-2026 :is(.zh-gallery-main, .zh-gallery-upload) > .container { max-width: 1200px; padding: 0 32px; }
 @media (max-width: 640px) { body.zh-2026 :is(.zh-gallery-main, .zh-gallery-upload) > .container { padding: 0 16px; } }
 
-/* ---------- Geschichte (Projekt TIEFENLICHT), erst mit v131 verlinkt ---------- */
+/* Geschichte (Projekt Tiefenlicht) */
 .zh-visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .zh-story { display: block; padding-top: 162px; }
 .zh-story-hero-sec { padding-bottom: 56px; }
@@ -358,7 +357,7 @@ body.zh-2026 .zh-lage-grid:not(:has(.zh-world-card.is-on)) .zh-newest { grid-col
 /* "Du entscheidest mit": fester Goldrand wie die anderen Kacheln mit Goldrahmen */
 body.zh-2026 .zh-talk-grid .era-pulse { border: 1px solid rgba(217, 189, 124, .55); border-radius: var(--zh-radius); }
 
-/* ---------- Weltlage auf game.html (#weltlage): 12 Orte mit Zustand, daneben kompakt was die Zustände bedeuten. Eine Karte kommt später. ---------- */
+/* Weltlage auf game.html: Orte mit Zustand und Erklärung */
 /* Orte über die ganze Breite, darunter die Legende der Zustände */
 .zh-wp-grid { display: flex; flex-direction: column; gap: 22px; }
 .zh-wp-panel { display: flex; flex-direction: column; gap: 14px; }
@@ -386,9 +385,7 @@ body.zh-2026 .zh-talk-grid .era-pulse { border: 1px solid rgba(217, 189, 124, .5
     body.zh-2026 .zh-wp-states dd { margin-left: 18px; }
 }
 
-/* ---------- Spielseite (game.html) nach spielen.html ----------
-   Die alten Spielseiten-Stile (game-page.css, game-entry.css, homepage-premium.css) lädt game.html nicht mehr.
-   Für das Spielen bleibt game-stage.css; die wenigen nötigen Regeln aus game-entry.css stehen hier. */
+/* Spielseite (game.html). Für das Spielen gilt game-stage.css. */
 body.zh-play-page .zh-play { display: block; max-width: 1200px; margin: 0 auto; padding: 196px 32px 60px; }
 /* Ladehinweis und Kästchen: schmale, gedämpfte Zeile unter dem Rahmen, ohne Wettbewerb zum Startknopf */
 body.zh-play-page .zh-play-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: 14px; text-align: center; }
@@ -486,10 +483,10 @@ body.zh-play-page .zh-play-list { padding-left: 18px; color: var(--zh-ink-soft);
 body.zh-2026.forum-page main :is(h1, h2) { font-family: var(--zh-head); }
 .zh-gallery-filter .zh-gallery-upload-link { margin-left: auto; }
 @media (max-width: 640px) { .zh-gallery-filter .zh-gallery-upload-link { margin-left: 0; width: 100%; } }
-/* Wiki: Inhalt liegt auf dem Seitenhintergrund wie im Entwurf, kein eigener Abschnittshintergrund */
+/* Wiki: Inhalt auf dem Seitenhintergrund */
 body.zh-2026.wiki-page .wiki-hero + .section { background: none; }
 
-/* Archiv wie im Entwurf: Event-Einträge erscheinen erst, wenn ihre Kachel (oder ein alter Link) sie anspringt */
+/* Archiv: Event-Einträge erscheinen erst, wenn ihre Kachel oder ein Link sie anspringt */
 body.zh-archive-page .zh-archive > :is(#adminbase, [id$="-event"]):not(:target) { display: none; }
 body.zh-archive-page .zh-archive > :is(#adminbase, [id$="-event"]):target { scroll-margin-top: 170px; }
 /* Timeline waagerecht als fünf Kacheln an einer Linie; alle Texte bleiben */
@@ -543,12 +540,12 @@ body.zh-archive-page #timeline .timeline-content { margin: 0; padding: 6px 16px 
     .zh-hero-copy { padding: 200px 20px 16px; }
 }
 
-/* Startbild-Titel wie in Sebastians Vorlage: schmale, sehr fette Blockschrift, zwei Zeilen, SURVIVAL in Gold */
+/* Startbild-Titel: schmale, fette Blockschrift, SURVIVAL in Gold */
 body.zh-2026 .zh-hero-title { display: flex; flex-direction: column; margin: 0; font: 800 clamp(43px, 5vw, 72px)/.95 "Barlow Condensed", var(--zh-text); letter-spacing: .005em; text-transform: uppercase; color: #f3eee2; text-shadow: 0 2px 24px rgba(0, 0, 0, .45); }
 body.zh-2026 .zh-hero-title > .zh-hero-title-sub { margin-top: .2em; font-size: .32em; font-weight: 600; letter-spacing: .45em; color: var(--zh-gold-strong); opacity: .9; }
 @media (max-width: 640px) { body.zh-2026 .zh-hero-title { font-size: clamp(34px, 10.7vw, 40px); } }
 
-/* Funk-Ticker im Lagezentrum (Entwurf 22.11.2026) */
+/* Funk-Ticker im Lagezentrum */
 .zh-funk { grid-column: 1 / -1; border-color: rgba(232, 96, 74, .38); background: radial-gradient(ellipse 60% 120px at 15% 0, rgba(232, 96, 74, .08), transparent 80%), linear-gradient(145deg, rgba(30, 22, 21, .9), rgba(17, 18, 19, .92)); }
 .zh-funk .zh-eyebrow { color: #f0a08f; }
 .zh-funk-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px 24px; }
@@ -556,7 +553,7 @@ body.zh-2026 .zh-hero-title > .zh-hero-title-sub { margin-top: .2em; font-size: 
 .zh-funk-time { font-size: 12px; line-height: 1.3; color: #a3a8a4; }
 .zh-funk-text { font-weight: 600; font-size: 15px; line-height: 1.35; color: #f1e9dc; overflow-wrap: anywhere; }
 .zh-funk-note { margin: 0; color: #a3a8a4; }
-/* Startbild mit festem Flugzeugbild (Sebastian 30.11.2026): auf schmalen Bildschirmen liegt das Bild als Streifen 16:9 oben, der Text beginnt darunter. */
+/* Schmale Bildschirme: Bild als Streifen 16:9 oben, Text darunter */
 @media (max-width: 980px) {
     .zh-hero-slides { bottom: auto; height: auto; aspect-ratio: 16 / 9; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent); mask-image: linear-gradient(180deg, #000 62%, transparent); }
     body.zh-2026 .zh-hero-copy { padding-top: 46%; }

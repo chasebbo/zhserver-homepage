@@ -9,7 +9,7 @@
         } catch (_) { /* Storage blocked: nothing to remove. */ }
     }
 
-    // ================= 1. VISITOR STATISTICS (FOOTER) =================
+    // Besucherstatistik im Fuß
     const counterScriptUrl = document.currentScript?.src;
     // Shown in the footer: this month and total. Today stays computed as lower bound for the month.
     const statFields = ["month", "total"];
@@ -229,7 +229,7 @@
         renderVisitorStats();
     });
 
-    // ================= 2. GLOBAL FOOTER STATUS =================
+    // Serverstatus im Fuß
     // All existing normal homepage surfaces load this script, including Wiki.
     // Game server, current release and newest forum topic; independent of the visitor widget above.
     async function loadGlobalCommunity() {

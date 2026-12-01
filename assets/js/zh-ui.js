@@ -6,13 +6,13 @@
 
     // Vorbereitete Teile. Erst einschalten, wenn es dafür echte Daten gibt bzw. die Version live ist.
     const FEATURES = {
-        gates: false,       // Tore der Safezone, kommt mit v132
+        gates: false,       // Tore der Safezone
         hordeRadio: false,  // Funk-Countdown zur nächsten Horde
-        radioTicker: false, // Funk-Ticker mit den Meldungen aus dem Spiel, braucht "radio" in get_world_status (Entwurf 22.11.2026)
+        radioTicker: false, // Funk-Ticker, braucht "radio" in get_world_status
         serverPing: false,  // Ping des Spielservers
         serverUptime: false,// Laufzeit des Spielservers
         heroVideo: false,   // kurzes Video im Startbild
-        worldStatus: true,  // Weltlage aus get_world_status (v132); bis die Abfrage antwortet: "derzeit nicht verfügbar"
+        worldStatus: true,  // Weltlage aus get_world_status; ohne Antwort "derzeit nicht verfügbar"
         worldZombieTotal: true, // "Zombies erledigt" statt Top 5; bis get_world_zombie_total antwortet: "derzeit nicht verfügbar"
         playerStats: false, // Rang, Level, EP im Profil, braucht get_public_player_stats
         playerRanks: false  // Rang-Abzeichen im Forum, braucht get_player_ranks und die Abzeichen
@@ -84,8 +84,8 @@
         });
     }
 
-    // Kopf der Spielfigur neben dem Namen (Entwurf 22.11.2026, Sebastian 19:30): nur Forum, Profil und "Neu dabei",
-    // nur mit echtem Kopfbild aus dem Spiel. Ohne Bild gibt es nichts, auch kein Ersatzsymbol. Mit ?kopf=beispiel nur fürs Entwurfsbild.
+    // Kopf der Spielfigur neben dem Namen (Forum, Profil, Neu dabei),
+    // nur mit echtem Kopfbild, ohne Bild kein Ersatzsymbol. ?kopf=beispiel zeigt ein Beispielbild.
     const headExample = new URLSearchParams(location.search).get("kopf") === "beispiel";
     function head(url, size) {
         if (headExample && !url) url = "/assets/images/kopf-beispiel.png";

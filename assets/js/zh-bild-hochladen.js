@@ -1,6 +1,4 @@
-/* Gemeinsames Hochladen von Bildern (Galerie und Forum, 27.11.2026).
-   Ein Speicher: der öffentliche Bucket "gallery", Dateiname <uuid>.<png|jpg|webp>, höchstens 5 MB.
-   Das entspricht der bestehenden Speicherregel "Öffentliche Uploads in gallery"; kein zweites System. */
+/* Gemeinsames Hochladen von Bildern für Galerie und Forum: öffentlicher Bucket "gallery", Dateiname <uuid>.<png|jpg|webp>, höchstens 5 MB. */
 (() => {
     "use strict";
     if (window.ZHBildHochladen) return;
