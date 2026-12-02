@@ -4664,3 +4664,8 @@ Object.assign(window.ZHTranslations.copy, {
   "game-fill-vollbild-esc-halten": {de:"Zum Verlassen ESC gedrückt halten",en:"Hold ESC to leave full screen"},
   "umbau-play-load-first": {de:"Der erste Start kann ein paar Minuten dauern, danach geht es schneller. Lass den Tab dabei offen.",en:"The first start can take a few minutes, after that it gets faster. Keep the tab open while it loads."}
 });
+Object.assign(window.ZHTranslations.copy, {
+  "kaffeekasse-eyebrow": {de:"Kaffeekasse",en:"Coffee fund"},
+  "kaffeekasse-title": {de:"ZH-Kaffeekasse",en:"ZH coffee fund"},
+  "kaffeekasse-link": {de:"Was in die Kaffeekasse werfen (PayPal)",en:"Drop something in the coffee fund (PayPal)"}
+});
