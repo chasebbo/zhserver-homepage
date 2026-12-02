@@ -14,6 +14,7 @@
         heroVideo: false,   // kurzes Video im Startbild
         worldStatus: true,  // Weltlage aus get_world_status; ohne Antwort "derzeit nicht verfügbar"
         worldZombieTotal: true, // "Zombies erledigt" statt Top 5; bis get_world_zombie_total antwortet: "derzeit nicht verfügbar"
+        worldKaldranerTotal: true, // "Kaldraner erledigt"; ohne Antwort von get_world_kaldraner_total bleibt die Kachel ausgeblendet
         playerStats: false, // Rang, Level, EP im Profil, braucht get_public_player_stats
         playerRanks: false  // Rang-Abzeichen im Forum, braucht get_player_ranks und die Abzeichen
     };

@@ -49,6 +49,18 @@
         if (total !== null) try { localStorage.setItem(totalKey, JSON.stringify({ total, at: Date.now() })); } catch (_) { /* nur Zwischenspeicher */ }
         return { total };
     }
+    // Kaldraner erledigt: Antwort {"total": n} aus get_world_kaldraner_total, zwischengespeichert wie oben.
+    const kaldranerKey = "zh_world_kaldraner_total_v1";
+    async function readKaldranerTotal() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(kaldranerKey) || "null");
+            if (saved && Date.now() - saved.at >= 0 && Date.now() - saved.at < totalMaxAge && int(saved.total) !== null) return { total: saved.total };
+        } catch (_) { /* ohne Speicher direkt fragen */ }
+        const r = row(await call("get_world_kaldraner_total", {}));
+        const total = int(r?.total);
+        if (total !== null) try { localStorage.setItem(kaldranerKey, JSON.stringify({ total, at: Date.now() })); } catch (_) { /* nur Zwischenspeicher */ }
+        return { total };
+    }
     async function readPlayerStats(userId) {
         const r = row(await call("get_public_player_stats", { p_user_id: userId }));
         return { rank: int(r?.rank), level: int(r?.level), xp: int(r?.xp), zombies: int(r?.zombies ?? r?.zombie_kills), days: int(r?.survival_days ?? r?.days) };
@@ -99,6 +111,23 @@
             scope.forEach(line => { line.hidden = true; });
             status.hidden = false;
             status.textContent = lang.t("ranks.unavailable");
+        }
+    }
+
+    // Startseite: "Kaldraner erledigt". Ohne gültige Zahl bleibt die Kachel ganz ausgeblendet.
+    async function kaldranerTotal() {
+        const card = document.querySelector(".zh-kaldraner-total");
+        if (!card || !on("worldKaldranerTotal")) return;
+        const number = card.querySelector("[data-kaldraner-total]");
+        try {
+            const data = await readKaldranerTotal();
+            if (data.total === null) throw new Error("unavailable");
+            card.hidden = false;
+            whenVisible(card, () => countTo(number, data.total));
+        } catch (_) {
+            card.hidden = true;
+            number.textContent = "";
+            delete number.dataset.value;
         }
     }
 
@@ -178,8 +207,9 @@
     }
 
     worldTotal();
+    kaldranerTotal();
     profileStats();
     forumBadges();
-    document.addEventListener("zh:languagechange", () => { worldTotal(); });
+    document.addEventListener("zh:languagechange", () => { worldTotal(); kaldranerTotal(); });
     window.ZHRanks = Object.freeze({ ranks: RANKS.map(([n, xp]) => ({ rank: n, xp })) });
 })();

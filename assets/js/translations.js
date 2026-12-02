@@ -4517,6 +4517,7 @@ Object.assign(window.ZHTranslations.copy, {
 // Ränge und Zombie-Zähler (vorbereitet, versteckt bis die Abfragen live sind)
 Object.assign(window.ZHTranslations.copy, {
   "umbau-zombies-killed": {de:"Zombies erledigt",en:"Zombies killed"},
+  "kaldraner-killed": {de:"Kaldraner erledigt",en:"Kaldraner killed"},
   "umbau-whole-server": {de:"auf dem ganzen Server",en:"across the whole server"},
   "umbau-your-rank": {de:"Dein Rang",en:"Your rank"},
   "umbau-days-survived": {de:"Überlebenstage",en:"Days survived"}
