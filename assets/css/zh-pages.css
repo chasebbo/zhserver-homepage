@@ -345,6 +345,10 @@ body.zh-2026 :is(.zh-gallery-main, .zh-gallery-upload) > .container { max-width:
 /* Zombies erledigt (ersetzt die Top 5 Zombie-Killer, gleiche Kachelgröße) */
 .zh-zombie-number { display: block; font: 700 var(--zh-size-value)/1 var(--zh-head); letter-spacing: .02em; font-variant-numeric: tabular-nums; color: var(--zh-gold-strong); animation: zhGoldGlow 2.6s ease-in-out infinite; overflow-wrap: anywhere; }
 
+/* Kaldraner erledigt: gleiche Kachel; ist sie sichtbar, steht Neu dabei schmal daneben */
+.zh-lage-grid .zh-kaldraner-total [data-kaldraner-scope] { margin: 0; font-size: 14px; line-height: 1.4; color: var(--zh-ink-soft); }
+body.zh-2026 .zh-lage-grid:has(.zh-kaldraner-total.is-on:not([hidden])) .zh-newest { grid-column: auto; }
+
 /* NEU-Balken: nur der neue Rahmen; der Schimmer liegt im Link, der ihn mit gleichem Radius abschneidet */
 body.zh-2026.home-page.home-chapters .home-changelog-band { border: 0; border-radius: var(--zh-radius); background: none; box-shadow: none; }
 body.zh-2026.home-page.home-chapters .home-changelog-band::before { content: none; display: none; animation: none; }
