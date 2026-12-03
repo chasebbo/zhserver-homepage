@@ -1,5 +1,13 @@
 # Wiki und Asset-Referenz
 
+**Stand v134-21 (3.12.2026, Sebastian):** Das Wiki ist auf den Spielcode v134-21
+umgeschrieben. Die Vorgabe „2D von oben, 32-Pixel-Raster“ (`meta.art_direction`,
+Rotationsregel, Modul- und Rastervorgaben, `art`, `grid`, acht Slots) ist entfernt,
+das Spiel ist 3D. Jeder Eintrag hat Status `IM SPIEL`; was es im Spiel nicht gibt,
+steht nicht im Wiki. Maßgeblich für Felder und Prüfungen ist jetzt
+`assets/data/build-wiki-data.mjs`. Die Abschnitte unten beschreiben den älteren
+Stand und gelten nur noch, soweit sie dem nicht widersprechen.
+
 Das Wiki bleibt eine statische Seite ohne Framework oder Backend. Inhalte
 werden in `assets/data/wiki-entries.json` gepflegt. Der Generator
 `assets/data/build-wiki-data.mjs` prüft die Daten und erzeugt daraus
