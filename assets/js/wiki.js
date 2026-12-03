@@ -114,14 +114,11 @@
     return "#item/" + encodeURIComponent(id) + "?" + params;
   }
   function imageBlock(entry, large, unavailable) {
-    if (!entry.image) return "";
     const cls = "wiki-media" + (large ? " wiki-media-lg" : "");
-    const badge = '<span class="wiki-img-badge">' + translated(unavailable || !entry.image ? "Bild offen" : "Bildreferenz") + "</span>";
     if (entry.image && !unavailable) {
-      return '<div class="' + cls + '">' + badge + '<img src="' + escapeHtml(entry.image) + '" alt="Referenz: ' + escapeHtml(entry.name) + '" loading="' + (large ? "eager" : "lazy") + '" decoding="async"></div>';
+      return '<div class="' + cls + '"><img src="' + escapeHtml(entry.image) + '" alt="' + escapeHtml(entry.name) + '" loading="' + (large ? "eager" : "lazy") + '" decoding="async"></div>';
     }
-    const iconColor = /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(entry.icon_color || "") ? ' style="--wiki-icon-color:' + entry.icon_color + '"' : "";
-    return '<div class="' + cls + ' wiki-media-empty">' + badge + '<i class="' + escapeHtml(entry.icon || "fa-solid fa-image") + '"' + iconColor + ' aria-hidden="true"></i><span>' + translated(unavailable ? "Referenzbild nicht verfügbar" : "Referenzbild noch offen") + "</span></div>";
+    return '<div class="' + cls + ' wiki-media-empty"><span>' + translated("Bild wird nachgereicht") + "</span></div>";
   }
   function renderCard(entry) {
     return '<article class="recipe-card wiki-card" data-id="' + escapeHtml(entry.id) + '">' +
@@ -150,7 +147,7 @@
     const related = (view.related_entries || []).slice(0, 6).map(referenceLink).join("");
     const tags = (entry.tags || []).length ? '<div class="recipe-tools">' + entry.tags.map(function (tag) { return '<span class="tool-badge">' + escapeHtml(tag) + '</span>'; }).join('') + '</div>' : '';
     return '<a class="wiki-back-btn" id="wikiBackBtn" href="' + escapeHtml(listHash()) + '"><span aria-hidden="true">←</span> ' + translated("Zurück zum Katalog") + '</a>' +
-      '<div class="wiki-detail-layout' + (entry.image ? '' : ' wiki-detail-layout-reference') + '">' + imageBlock(entry, true) + '<div class="wiki-detail-copy"><p class="wiki-kicker">' +
+      '<div class="wiki-detail-layout">' + imageBlock(entry, true) + '<div class="wiki-detail-copy"><p class="wiki-kicker">' +
       escapeHtml(categoryLabel(entry.category)) + ' / ' + escapeHtml(subLabel(entry.subcategory)) + '</p><h2 id="wikiDetailTitle" tabindex="-1" lang="de">' + escapeHtml(entry.name) +
       '</h2><span class="wiki-status-pill ' + availabilityClass(entry) + '">' + escapeHtml(availabilityName(entry)) + '</span><p class="wiki-card-role">' + translated(roleNames[view.role] || "Gegenstand") + '</p>' +
       '<p class="recipe-description" lang="de">' + escapeHtml(entry.description) + '</p></div></div>' +

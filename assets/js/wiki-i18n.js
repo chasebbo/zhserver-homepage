@@ -253,8 +253,8 @@
     "en": "Image pending"
   },
   "wiki-60": {
-    "de": "Referenzbild noch offen",
-    "en": "Reference image pending"
+    "de": "Bild wird nachgereicht",
+    "en": "Image coming soon"
   },
   "wiki-61": {
     "de": "Referenzbild nicht verfügbar",
