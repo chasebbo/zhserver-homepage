@@ -13,7 +13,6 @@
     detail: document.getElementById("wikiDetail"),
     catalog: document.getElementById("rezepte"),
     message: document.getElementById("wikiRouteMessage"),
-    artDirection: document.getElementById("wikiArtDirection"),
     variant: document.getElementById("wikiVariantFilter"),
     variantLabel: document.getElementById("wikiVariantLabel"),
     availability: document.getElementById("wikiAvailabilityFilter"),
@@ -57,7 +56,7 @@
   const aliases = Object.assign({ katalog: { main: "all" }, rezepte: { main: "all" } }, meta.legacy_routes || {});
   const state = { main: "all", sub: "all", variant: "all", availability: "all", query: "", item: "" };
   const availabilityNames = { available: "Vorhanden", partial: "Teilweise vorhanden", planned: "Geplant", open: "Stand offen" };
-  const roleNames = { player_build: "Spielerbauteil", player_build_plan: "Geplantes Spielerbauteil", base_storage: "Basislager", world_module: "Weltmodul · kein Spielerbaurezept", world_reference: "Welt- & Gebäudereferenz", system: "Spielsystem", item: "Gegenstand" };
+  const roleNames = { player_build: "Spielerbauteil", base_storage: "Basislager", not_buildable: "Nicht selbst baubar", world_module: "Teil der Welt, nicht baubar", world_reference: "Ort in der Welt", item: "Gegenstand" };
   function label(value) { return window.ZHLanguage ? window.ZHLanguage.text(value) : value; }
   function translated(value) { return escapeHtml(label(value)); }
   function message(key, params) { return window.ZHLanguage ? window.ZHLanguage.t(key, params) : key; }
@@ -65,7 +64,7 @@
   function availability(entry) { return presentation(entry).availability || "open"; }
   function availabilityName(entry) { return label(availabilityNames[availability(entry)]); }
   function availabilityClass(entry) { return { available: "is-ingame", partial: "is-partial", planned: "is-planned", open: "is-concept" }[availability(entry)]; }
-  function publicSummary(entry) { return availability(entry) === "partial" && presentation(entry).note ? presentation(entry).note : entry.description; }
+  function publicSummary(entry) { return entry.description; }
   let returnFocusId = "";
 
   function escapeHtml(value) {
@@ -96,28 +95,6 @@
   }
   function validSub(main, sub) {
     return subFilters(main).some(function (filter) { return filter.id === sub; }) ? sub : "all";
-  }
-  function statusClass(status) {
-    const normalized = normalize(status);
-    if (normalized === "geplant") return "is-planned";
-    if (normalized === "im spiel" || normalized === "final") return "is-ingame";
-    return "is-concept";
-  }
-  function artStatus(entry) {
-    return entry.art_status || (entry.art || {}).art_status || entry.image_status || "PLACEHOLDER";
-  }
-  function renderArtDirection() {
-    const direction = meta.art_direction || {};
-    const fields = [["Zielperspektive", direction.perspective], ["Stil", direction.style], ["Farbrichtung", direction.palette],
-      ["Größenverhältnisse", direction.scale], ["Licht & Schatten", direction.lighting], ["Detailgrad", direction.detail],
-      ["Lesbarkeit im Spiel", direction.readability], ["Übertragung auf andere Assets", direction.scope]];
-    return '<dl class="wiki-art-direction-grid">' + fields.filter(function (field) { return field[1]; }).map(function (field) {
-      return '<div><dt>' + escapeHtml(field[0]) + '</dt><dd>' + escapeHtml(textValue(field[1])) + '</dd></div>';
-    }).join("") + '</dl>' +
-      (direction.preservation_note ? '<p class="wiki-art-preservation">' + escapeHtml(direction.preservation_note) + '</p>' : "") +
-      '<div class="wiki-composed wiki-art-guide-links">' +
-      (direction.reference_entry ? referenceLink(direction.reference_entry) : "") +
-      (direction.reference_image ? '<a class="wiki-ref-link" href="' + escapeHtml(direction.reference_image) + '" target="_blank" rel="noopener">Stil- und Perspektiv-Originalbild <span aria-hidden="true">↗</span><span class="wiki-sr-only"> (neuer Tab)</span></a>' : "") + '</div>';
   }
   function listHash() {
     const params = new URLSearchParams();
@@ -164,90 +141,20 @@
   }
   function referenceLink(id) {
     const ref = byId.get(id);
-    return ref ? '<a class="wiki-ref-link" href="' + escapeHtml(itemHash(id)) + '">' + escapeHtml(ref.name) + "</a>" : '<span class="wiki-reference-open">Modulzuordnung OFFEN</span>';
-  }
-  function renderReferenceGallery(plan, moduleGallery) {
-    const gallery = (plan.gallery || []).filter(function (reference) { return reference.image; });
-    if (!gallery.length) return "";
-    return '<section class="wiki-reference-gallery' + (moduleGallery ? ' wiki-module-gallery' : '') + '" aria-labelledby="wikiReferenceGalleryTitle"><h3 id="wikiReferenceGalleryTitle">' + translated(moduleGallery ? "Modulansichten" : "Layout & visuelle Stilrichtung") + '</h3><div class="wiki-reference-gallery-grid">' +
-      gallery.map(function (reference) {
-        return '<figure class="wiki-reference-figure" data-reference-role="' + escapeHtml(reference.id) + '"><figcaption><h4>' + escapeHtml(reference.title) + '</h4>' + (moduleGallery ? '<details class="wiki-module-caption"><summary>Bild- &amp; Designhinweis</summary><p>' + escapeHtml(reference.caption) + '</p></details>' : '<p>' + escapeHtml(reference.caption) + '</p>') + '</figcaption>' +
-          '<img src="' + escapeHtml(reference.image) + '" alt="' + escapeHtml(reference.alt || reference.title) + '" loading="lazy" decoding="async">' +
-          '<a class="wiki-ref-link wiki-reference-original" href="' + escapeHtml(reference.image) + '" target="_blank" rel="noopener">Originalbild ansehen: ' + escapeHtml(reference.title) + ' <span aria-hidden="true">↗</span><span class="wiki-sr-only"> (neuer Tab)</span></a></figure>';
-      }).join("") + '</div></section>';
-  }
-  function renderOpenPoints(points) {
-    return (points || []).length ? '<ul class="wiki-planning-points">' + points.map(function (point) { return '<li>' + escapeHtml(point) + '</li>'; }).join("") + '</ul>' : "";
-  }
-  function renderPlanningSection(title, items) {
-    if (!(items || []).length) return "";
-    return '<section class="wiki-world-sections"><h3>' + escapeHtml(title) + '</h3><div class="wiki-world-section-grid">' + items.map(function (item) {
-      return '<article class="wiki-world-section"><h4>' + escapeHtml(item.name) + '</h4>' +
-        (item.status ? '<span class="wiki-status-pill ' + statusClass(item.status) + '">' + escapeHtml(item.status) + '</span>' : "") +
-        '<p>' + escapeHtml(item.description) + '</p>' +
-        ((item.module_refs || []).length ? '<div class="wiki-composed"><span>Vorgesehene Module</span>' + item.module_refs.map(referenceLink).join("") + '</div>' : "") +
-        (item.entry_ref ? '<div class="wiki-composed">' + referenceLink(item.entry_ref) + '</div>' : "") +
-        (item.planned_visual_id ? '<details class="wiki-module-identity"><summary>Geplante Asset-Zuordnung</summary><p><code>' + escapeHtml(item.planned_visual_id) + '</code></p></details>' : "") +
-        ((item.open_points || []).length ? '<p class="wiki-open-label">Noch festzulegen</p>' + renderOpenPoints(item.open_points) : "") + '</article>';
-    }).join("") + '</div></section>';
-  }
-  function renderReferencePlan(plan) {
-    return renderPlanningSection("Gebäudearten & Zusammenbau", plan.building_types) +
-      renderPlanningSection("Eingangslogik", plan.entrances) +
-      renderPlanningSection("Modulübersicht", plan.modules) +
-      renderPlanningSection("90°-Bauweise & Designregeln", plan.rules) +
-      ((plan.open_points || []).length ? '<section class="wiki-world-sections wiki-planning-open"><h3>Offene Planungsentscheidungen</h3>' + renderOpenPoints(plan.open_points) + '</section>' : "") +
-      ((plan.related_entries || []).length ? '<section class="wiki-world-sections"><h3>Baumodule & verwandte Referenzen</h3><div class="wiki-composed">' + plan.related_entries.map(referenceLink).join("") + '</div><a class="wiki-ref-link" href="#baumenue">Zum Baumenü &amp; Bauleitfaden</a></section>' : "");
-  }
-  function renderWorldSections(entry) {
-    const sections = entry.world_sections || [];
-    if (!sections.length) return "";
-    const designChain = (entry.reference_plan && meta.world_reference ? meta.world_reference.design_chain : entry.design_chain) || [];
-    const chain = designChain.map(function (step) { return "<span>" + escapeHtml(step) + "</span>"; }).join('<span class="wiki-chain-arrow" aria-hidden="true">→</span>');
-    const introduction = entry.reference_plan ? '<h3 id="wikiWorldSectionsTitle">Aufbau &amp; Funktionsbereiche</h3><p>Die Bereiche verbinden die Referenz mit vorgesehenen Baumodulen. Konkrete Modulmaße und die spätere Umsetzung werden in den nächsten Planungsschritten festgelegt.</p>' : '<h3 id="wikiWorldSectionsTitle">Geplanter Gebäudeaufbau</h3><p>Die Bereiche beschreiben das Konzept. Ausführung, Maße und Freigaben bleiben offen, bis die jeweiligen Module festgelegt sind.</p>';
-    return '<section class="wiki-world-sections" aria-labelledby="wikiWorldSectionsTitle">' + introduction + '<div class="wiki-world-section-grid">' +
-      sections.map(function (section) {
-        return '<article class="wiki-world-section"><h4>' + escapeHtml(section.name) + '</h4><span class="wiki-status-pill is-planned">' + escapeHtml(section.status || "GEPLANT") + '</span><p>' + escapeHtml(section.note || "Ausführung OFFEN.") + '</p>' +
-          ((section.module_refs || []).length ? '<div class="wiki-composed"><span>Vorgesehene Module</span>' + section.module_refs.map(referenceLink).join("") + "</div>" : "") + '</article>';
-      }).join("") + '</div>' + (chain ? '<div class="wiki-chain" aria-label="Von der Referenz zum modularen Gebäude">' + chain + '</div>' : "") + '</section>';
+    return ref ? '<a class="wiki-ref-link" href="' + escapeHtml(itemHash(id)) + '">' + escapeHtml(ref.name) + "</a>" : '<span class="wiki-reference-open">Eintrag nicht gefunden</span>';
   }
   function renderDetail(entry) {
-    const art = entry.art || {}, plan = entry.reference_plan || {}, view = presentation(entry), evidence = entry.implementation_evidence || {};
-    const worldModule = entry.module_family === "master_kit_world_v1", playerModule = entry.module_family === "master_kit_v1", worldBuilding = entry.category === "welt";
-    const gallery = renderReferenceGallery(plan, worldModule || playerModule);
-    const stats = (entry.stats || []).map(function (stat) {
-      return worldBuilding && byId.has(stat.value) ? '<li><span>' + escapeHtml(stat.label) + '</span><strong>' + referenceLink(stat.value) + '</strong></li>' : fieldRow(stat.label, stat.value);
-    }).join("");
-    const statsValues = new Set((entry.stats || []).map(function (stat) { return textValue(stat.value); }));
-    const extraStats = [["Seltenheit", entry.rarity], ["Gewicht", entry.weight], ["Schaden", entry.damage], ["Schutz", entry.protection], ["Kapazität", entry.capacity], ["Haltbarkeit", entry.durability], ["Munition", entry.ammo]]
-      .filter(function (pair) { return pair[1] && !statsValues.has(textValue(pair[1])); }).map(function (pair) { return fieldRow(pair[0], pair[1]); }).join("");
-    const historical = fieldRow("Verwendung", entry.usage) + stats + extraStats + fieldRow("Materialien", entry.materials) + fieldRow("Crafting", entry.crafting) + fieldRow(worldBuilding ? "Vorgesehene Lage" : "Fundort", entry.location);
-    const current = fieldRow("Haltbarkeit", evidence.max_hp == null ? null : evidence.max_hp + " HP") + fieldRow("Belegte Rasterzellen", evidence.footprint_cells ? evidence.footprint_cells.join(" × ") : null) +
-      fieldRow("Aktuelle Baukosten", (evidence.current_costs || []).map(function (cost) { return cost.label + " " + cost.value; }));
-    const references = (entry.composed_of || []).map(referenceLink).join(""), grid = entry.grid || {};
+    const view = presentation(entry);
+    const stats = fieldRow("Verwendung", entry.usage) + (entry.stats || []).map(function (stat) { return fieldRow(stat.label, stat.value); }).join("");
     const related = (view.related_entries || []).slice(0, 6).map(referenceLink).join("");
-    const note = view.note || (playerModule ? "Als Spielerbauteil vorhanden. Maßstabsabgleich und endgültige Bildfreigabe bleiben offen." : "");
-    const artDetails = fieldRow("visual_id", entry.visual_id || art.visual_id) + fieldRow("Equipment-Slot", entry.slot || art.slot) + fieldRow("Slotzuordnung", entry.slot_status) + fieldRow("Slot-Hinweis", art.slot_note) +
-      fieldRow("Befestigung", art.attachment_slot) + fieldRow("Objektrolle", art.object_role) + fieldRow("Modultyp", entry.module_type) + fieldRow("Stil", art.style) + fieldRow("Zielperspektive", art.perspective) +
-      fieldRow("Perspektivvorgabe", art.perspective_status) + fieldRow("Rolle des Referenzbilds", art.image_role) + fieldRow("Farbrichtung", art.color_direction) + fieldRow("Größenklasse", art.size_class) +
-      fieldRow("Art-Status", artStatus(entry)) + fieldRow("Spezifikation", art.specification_status) + fieldRow("Raster", typeof entry.grid === "string" ? entry.grid : grid.type || grid.rule) + fieldRow("Rastergröße", grid.cell_size) + fieldRow("Modulmaße", grid.dimensions);
+    const tags = (entry.tags || []).length ? '<div class="recipe-tools">' + entry.tags.map(function (tag) { return '<span class="tool-badge">' + escapeHtml(tag) + '</span>'; }).join('') + '</div>' : '';
     return '<a class="wiki-back-btn" id="wikiBackBtn" href="' + escapeHtml(listHash()) + '"><span aria-hidden="true">←</span> ' + translated("Zurück zum Katalog") + '</a>' +
-      '<div class="wiki-detail-layout' + (gallery ? ' wiki-detail-layout-reference' : '') + '">' + (gallery ? "" : imageBlock(entry, true)) + '<div class="wiki-detail-copy"><p class="wiki-kicker">' +
+      '<div class="wiki-detail-layout">' + imageBlock(entry, true) + '<div class="wiki-detail-copy"><p class="wiki-kicker">' +
       escapeHtml(categoryLabel(entry.category)) + ' / ' + escapeHtml(subLabel(entry.subcategory)) + '</p><h2 id="wikiDetailTitle" tabindex="-1" lang="de">' + escapeHtml(entry.name) +
       '</h2><span class="wiki-status-pill ' + availabilityClass(entry) + '">' + escapeHtml(availabilityName(entry)) + '</span><p class="wiki-card-role">' + translated(roleNames[view.role] || "Gegenstand") + '</p>' +
-      '<p class="recipe-description" lang="de">' + escapeHtml(publicSummary(entry)) + '</p>' + (note && note !== publicSummary(entry) ? '<p class="wiki-current-note" lang="de">' + escapeHtml(note) + '</p>' : '') +
-      (worldBuilding && !worldModule && plan.location ? '<p>' + translated("Vorgesehene Lage") + ': ' + escapeHtml(plan.location) + '</p>' : '') + '</div></div>' + gallery +
-      '<div class="wiki-detail-grid"><section><h3>' + translated(playerModule ? "Aktueller Bau- & Funktionsstand" : worldBuilding && !worldModule ? "Geplante Module & Verwendung" : entry.stats_title || "Werte & Verwendung") + '</h3>' +
-      (current ? '<ul class="wiki-kv">' + current + '</ul>' : '') +
-      (playerModule ? '<details class="wiki-legacy-values"><summary>' + translated("Bisherige Wiki-Beschreibung & Werte") + '</summary><p>' + translated("Diese früheren Angaben bleiben als Referenz erhalten. Für den bestätigten Funktionsstand gelten die Hinweise und aktuellen Bauwerte oben.") + '</p><p lang="de">' + escapeHtml(entry.description) + '</p><ul class="wiki-kv">' + historical + '</ul></details>' : '<ul class="wiki-kv">' + (historical || fieldRow("Angaben", "OFFEN")) + '</ul>') +
-      '</section><details class="wiki-art-reference"><summary>' + translated("Art- & Designreferenz") + ' <span>' + escapeHtml(artStatus(entry)) + '</span></summary><ul class="wiki-kv wiki-kv-art">' + artDetails + '</ul>' +
-      (entry.info_note ? '<p class="wiki-art-hint">' + escapeHtml(entry.info_note) + '</p>' : '') + (entry.status_note && entry.status_note !== entry.info_note ? '<p class="wiki-art-hint">' + escapeHtml(entry.status_note) + '</p>' : '') +
-      (entry.module_note ? '<p class="wiki-art-hint">' + escapeHtml(entry.module_note) + '</p>' : '') +
-      (plan.designation || plan.commitment || plan.interpretation ? '<div class="wiki-reference-brief"><p>' + escapeHtml(plan.designation || '') + '</p><p>' + escapeHtml(plan.commitment || '') + '</p><p>' + escapeHtml(plan.interpretation || '') + '</p></div>' : '') +
-      (art.style_reference ? '<p class="wiki-art-hint"><a class="wiki-ref-link" href="#art-referenz">Verbindliche Art- &amp; Perspektivvorgabe</a><span class="wiki-style-reference-id">Referenz: <code>' + escapeHtml(art.style_reference) + '</code></span></p>' : '') +
-      (art.approval_note ? '<p class="wiki-art-hint">' + escapeHtml(art.approval_note) + '</p>' : '') + ((entry.tags || []).length ? '<div class="recipe-tools">' + entry.tags.map(function (tag) { return '<span class="tool-badge">' + escapeHtml(tag) + '</span>'; }).join('') + '</div>' : '') +
-      (references ? '<div class="wiki-composed"><span>Vorgesehene Module</span>' + references + '</div>' : '') + '</details></div>' +
-      (related ? '<section class="wiki-related"><h3>' + translated("Verwandte Einträge") + '</h3><div class="wiki-composed">' + related + '</div></section>' : '') + renderWorldSections(entry) + renderReferencePlan(plan);
+      '<p class="recipe-description" lang="de">' + escapeHtml(entry.description) + '</p></div></div>' +
+      '<div class="wiki-detail-grid"><section><h3>' + translated(entry.stats_title || "Werte im Spiel") + '</h3>' + (stats ? '<ul class="wiki-kv">' + stats + '</ul>' : '') + '</section>' +
+      '<section>' + (related ? '<h3>' + translated("Verwandte Einträge") + '</h3><div class="wiki-composed">' + related + '</div>' : '') + tags + '</section></div>';
   }
   function matches(entry) {
     if (state.main !== "all" && entry.category !== state.main) return false;
@@ -256,12 +163,8 @@
     if (state.availability !== "all" && availability(entry) !== state.availability) return false;
     const terms = normalize(state.query).split(/\s+/).filter(Boolean);
     if (!terms.length) return true;
-    const art = entry.art || {};
-    const haystack = normalize([entry.name, entry.description, entry.id, entry.visual_id, entry.slot, art.visual_id, art.slot,
-      categoryLabel(entry.category), subLabel(entry.subcategory), (meta.categories || {})[entry.category], (meta.subcategories || {})[entry.subcategory],
-      availabilityName(entry), availabilityNames[availability(entry)], presentation(entry).note, roleNames[presentation(entry).role], entry.usage, entry.ammo, entry.materials, entry.crafting, entry.location,
-      entry.status, artStatus(entry), entry.tags, art.image_role, art.perspective, art.style_reference, entry.slot_status, art.slot_note,
-      entry.world_sections, entry.reference_plan, entry.design_chain,
+    const haystack = normalize([entry.name, entry.description, entry.id, categoryLabel(entry.category), subLabel(entry.subcategory),
+      (meta.categories || {})[entry.category], (meta.subcategories || {})[entry.subcategory], roleNames[presentation(entry).role], entry.usage, entry.tags,
       (entry.stats || []).map(function (stat) { return stat.label + " " + stat.value; })]);
     return terms.every(function (term) { return haystack.includes(term); });
   }
@@ -306,6 +209,8 @@
       els.variant.innerHTML = '<option value="all">' + translated('Alle Varianten') + '</option>' + Object.entries(meta.variants || {}).map(function (pair) { return '<option value="' + pair[0] + '">' + translated(pair[1]) + '</option>'; }).join('');
       els.variant.value = state.variant;
     }
+    const availabilityLabel = document.getElementById('wikiAvailabilityLabel');
+    if (availabilityLabel) availabilityLabel.hidden = new Set(entries.map(availability)).size < 2;
     if (els.availability) {
       els.availability.innerHTML = '<option value="all">' + translated('Alle Entwicklungsstände') + '</option>' + Object.entries(availabilityNames).map(function (pair) { return '<option value="' + pair[0] + '">' + translated(pair[1]) + '</option>'; }).join('');
       els.availability.value = state.availability;
@@ -478,6 +383,5 @@
     if (entry) image.closest(".wiki-media").outerHTML = imageBlock(entry, Boolean(image.closest(".wiki-detail")), true);
   }, true);
   window.addEventListener("hashchange", function () { parseRoute({ focusCard: !location.hash.startsWith("#item/") }); });
-  if (els.artDirection) els.artDirection.innerHTML = renderArtDirection();
   parseRoute();
 })();
