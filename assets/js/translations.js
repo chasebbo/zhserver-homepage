@@ -4504,6 +4504,7 @@ Object.assign(window.ZHTranslations.copy, {
   "umbau-gallery-all": {de:"Alle",en:"All"},
   "umbau-gallery-game": {de:"Spiel heute",en:"The game today"},
   "umbau-gallery-archive": {de:"Archiv 2013 bis 2021",en:"Archive 2013 to 2021"},
+  "umbau-gallery-early-2d": {de:"Frühe 2D-Fassung",en:"Early 2D version"},
   "umbau-gallery-community": {de:"Von euch",en:"From you"},
   "umbau-gallery-videos": {de:"Videos",en:"Videos"},
   "umbau-gallery-more": {de:"Weitere Bilder und Videos",en:"More pictures and videos"},
