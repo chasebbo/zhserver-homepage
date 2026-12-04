@@ -4,6 +4,7 @@ Stand 04.12.2026, Seite `gallery.html`, Gruppe „Spiel heute“.
 
 Alle 13 Bilder sind flache Aufnahmen von oben im alten 2D-Stil. Das heutige Spiel zeigt die Welt schräg von oben in 3D (siehe die Reihe `zh-01` bis `zh-16`).
 Die Bilder bleiben vorerst in der Galerie und im Repo. Nichts wird gelöscht. Neue Bilder aus dem Spiel liefert Opus.
+Seit 04.12.2026 stehen sie nicht mehr unter „Spiel heute“, sondern im Archiv der Galerie im eigenen Abschnitt „Frühe 2D-Fassung“.
 
 | Nr. | Datei (Vorschau) | große Fassung | Motiv |
 |---|---|---|---|
