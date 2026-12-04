@@ -8,7 +8,7 @@
     let entry = null;
     // Neuigkeiten: die drei neuesten Changelog-Einträge aus derselben Abfrage, Bilder nur als Schmuck.
     const news = document.querySelector('.zh-news-grid');
-    const newsImages = ['assets/images/gameplay/eagle-mg-action-960.webp', 'assets/images/gameplay/boxing-ring-960.webp', 'assets/images/gameplay/market-day-960.webp'];
+    const newsImages = ['assets/images/gameplay/zh-08-eagle-mg-fire-960.webp', 'assets/images/gameplay/zh-14-fight-altdorf-960.webp', 'assets/images/gameplay/zh-10-safezone-roundabout-960.webp'];
     let latest = [];
 
     function renderNews() {

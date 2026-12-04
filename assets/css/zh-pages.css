@@ -265,7 +265,7 @@ body.zh-2026 .zh-gallery-upload-bar h2 { font-family: var(--zh-head); }
 
 /* Forum */
 body.zh-2026.forum-page .forum-camp svg { display: none; }
-body.zh-2026.forum-page .forum-camp { min-height: 130px; background: url("../images/gameplay/campfire-evening-640.webp") center 60%/cover no-repeat; }
+body.zh-2026.forum-page .forum-camp { min-height: 130px; background: url("../images/gameplay/zh-01-safezone-campfire-evening-960.webp") center 60%/cover no-repeat; }
 body.zh-2026.forum-page h1, body.zh-2026.forum-page .forum-card h2, body.zh-2026.forum-page .forum-side-section h2 { font-family: var(--zh-head); }
 body.zh-2026.forum-page :is(.forum-card, .forum-sidebar > section, .zh-community-notice) { border-radius: var(--zh-radius); box-shadow: var(--zh-shadow); }
 body.zh-2026.forum-page :is(button, .btn, .forum-button) { min-height: 44px; }
