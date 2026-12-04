@@ -4503,7 +4503,7 @@ Object.assign(window.ZHTranslations.copy, {
   "umbau-gallery-filter": {de:"Galerie filtern",en:"Filter gallery"},
   "umbau-gallery-all": {de:"Alle",en:"All"},
   "umbau-gallery-game": {de:"Spiel heute",en:"The game today"},
-  "umbau-gallery-archive": {de:"Archiv 2013 bis 2021",en:"Archive 2013 to 2021"},
+  "umbau-gallery-archive": {de:"Früher",en:"Earlier"},
   "umbau-gallery-community": {de:"Von euch",en:"From you"},
   "umbau-gallery-videos": {de:"Videos",en:"Videos"},
   "umbau-gallery-more": {de:"Weitere Bilder und Videos",en:"More pictures and videos"},
