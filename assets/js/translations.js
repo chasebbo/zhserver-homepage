@@ -18,6 +18,7 @@ window.ZHTranslations = {
     "gameplay-zh-14-fight-altdorf": {de:"Kampf gegen Zombies in Altdorf",en:"Fighting zombies in Altdorf"},
     "gameplay-zh-15-safezone-north-gate": {de:"Tor Nord der Safezone",en:"North gate of the safe zone"},
     "gameplay-zh-16-airbase-hangar": {de:"Hangar am Fliegerhorst mit Loch im Dach",en:"Hangar at the airbase with a hole in the roof"},
+    "alpha-note": {de:"Hierbei handelt es sich um eine sich stetig verbessernde Alpha. Es kann zu Bugs und weiteren Problemen im aktuellen Spiel kommen.",en:"This is an alpha that keeps improving. You may run into bugs and other problems in the current game."},
     "gameplay-development-note": {de:"Spiel und Grafik werden stetig verbessert.",en:"Gameplay and graphics are continuously being improved."},
     "gameplay-start-4in1": {de:"Vier Szenen aus Zombiehölle Survival: das Portal der Militärbasis Ost hinter Sandsackstellungen, eine Horde vor Tor Nord, Gestrandete am Lagerfeuer und der Steinbruch Ost",en:"Four scenes from Zombiehölle Survival: the portal at Military Base East behind sandbag positions, a horde outside North Gate, stranded survivors at the campfire and the east quarry"},
     "gameplay-market-day": {de:"Handelsplatz der Safezone am Tag mit Ständen und Händlern",en:"The safe-zone marketplace by day with stalls and traders"},
