@@ -611,3 +611,12 @@ body.zh-home .zh-lage-sec { padding-top: 22px; }
     .zh-lage-field.zh-world-card { border-bottom: 0; }
     .zh-lage-foot { text-align: left; }
 }
+/* Startseite: Hintergrundbild (Hand, Abendhimmel) reicht bis unter Lagezentrum und Changelog-Kachel und läuft weich ins Dunkle aus */
+body.zh-home::before { content: none; }
+body.zh-home .zh-home-top { position: relative; }
+body.zh-home .zh-home-top::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: calc(-1 * (var(--zh-head-h) + 24px)); bottom: 0; background: url("../images/umbau/hero-1600.webp") center top/auto max(1100px, 100%) no-repeat; opacity: .2; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 25%, transparent 100%); mask-image: linear-gradient(180deg, #000 25%, transparent 100%); }
+body.zh-home .zh-home-top::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 180px; background: linear-gradient(180deg, transparent, #111a18); pointer-events: none; }
+body.zh-home .zh-lage-sec { background: none; }
+@media (max-width: 900px) { body.zh-home .zh-home-top::before { top: calc(-1 * (var(--zh-head-h) + 19px)); } }
+@media (min-width: 1956px) { body.zh-home .zh-home-top::before { background-size: 100% auto; } }
+body.zh-home .zh-lage-sec::before { content: none; }
