@@ -61,18 +61,7 @@
             time.dateTime = entry.date;
             meta.append(time);
         }
-        if (entry.views !== null) {
-            const views = text('span', 'home-changelog-views', '');
-            views.setAttribute('role', 'img');
-            views.setAttribute('aria-label', lang.t('forum.viewCount', {count: entry.views.toLocaleString(lang.locale)}));
-            const eye = document.createElement('i');
-            eye.className = 'fa-solid fa-eye';
-            eye.setAttribute('aria-hidden', 'true');
-            const count = text('span', '', entry.views.toLocaleString(lang.locale));
-            count.setAttribute('aria-hidden', 'true');
-            views.append(eye, count);
-            meta.append(views);
-        }
+        // Keine Anzeige der Aufrufe in der Kachel (Auftrag Sebastian 5.12.2026).
         link.append(lead, meta);
         band.replaceChildren(link);
     }
