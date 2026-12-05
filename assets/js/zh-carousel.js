@@ -12,6 +12,8 @@
             let d = (i - front + items.length) % items.length;
             if (d > 2) d -= items.length;
             el.setAttribute("aria-hidden", String(d !== 0));
+            // Unsichtbare Sätze ganz ausblenden, damit der Browser nur die drei sichtbaren Ebenen zeichnet (sonst am Handy ein langes Bild beim ersten Erscheinen)
+            el.style.visibility = Math.abs(d) > (reduced.matches ? 0 : 1) ? "hidden" : "visible";
             if (reduced.matches) {
                 el.style.transform = "none";
                 el.style.filter = "none";
