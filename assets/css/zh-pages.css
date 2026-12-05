@@ -70,16 +70,15 @@ body.zh-2026 { --zh-w-militaer: #7fd38a; --zh-w-ueberlebende: #4fc3a8; --zh-w-in
 .zh-wave span { display: block; width: 4px; height: 20px; background: var(--zh-red); border-radius: 2px; transform-origin: bottom; animation: zhWave .9s ease-in-out infinite; }
 .zh-wave span:nth-child(2) { animation-delay: .15s; } .zh-wave span:nth-child(3) { animation-delay: .3s; } .zh-wave span:nth-child(4) { animation-delay: .45s; } .zh-wave span:nth-child(5) { animation-delay: .6s; }
 
-/* Neu dabei (community-stats.js) */
-.zh-newest { grid-column: span 2; border-color: rgba(143, 184, 232, .35) !important; background: radial-gradient(ellipse 60% 120px at 20% 0, rgba(143, 184, 232, .1), transparent 80%), linear-gradient(145deg, rgba(22, 28, 36, .9), rgba(14, 19, 25, .95)) !important; }
-.zh-newest .zh-eyebrow { color: var(--zh-blue); }
+/* Platz der Kachel "Das gibt es im Spiel" (früher Neu dabei); Aussehen wie die Nachbarkacheln */
+.zh-newest { grid-column: span 2; }
 .zh-newest-name { align-self: flex-start; font: 700 var(--zh-size-value)/1 var(--zh-head); text-transform: uppercase; letter-spacing: .02em; color: #9fc6f5; text-decoration: none; animation: zhBlueGlow 2.6s ease-in-out infinite; overflow-wrap: anywhere; }
 .zh-newest-link { align-self: flex-start; margin-top: auto; color: var(--zh-blue); border-bottom-color: rgba(169, 196, 230, .45); }
 .zh-newest-name:not([href]), .zh-newest-link:not([href]) { pointer-events: none; }
 .zh-newest-link:not([href]) { display: none; }
 /* Das gibt es im Spiel: steht seit 05.12.2026 an der Stelle von "Neu dabei", gleiche Gestaltung */
-.zh-ingame-list { margin: 0; padding: 0 0 0 1.1em; display: grid; gap: 6px; list-style: disc; color: var(--zh-ink); font-size: 15px; line-height: 1.4; }
-.zh-ingame-list li::marker { color: var(--zh-blue); }
+.zh-ingame-list { margin: 0; padding: 0 0 0 1.1em; display: grid; gap: 5px; list-style: disc; color: var(--zh-ink-soft); font-size: 14px; line-height: 1.4; }
+.zh-ingame-list li::marker { color: var(--zh-ink-soft); }
 /* Wenn Tore und Funk später eingeschaltet sind, steht "Neu dabei" als Leiste über die ganze Breite */
 .zh-lage-grid:has(.zh-gates.is-on) .zh-newest { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 18px; }
 
