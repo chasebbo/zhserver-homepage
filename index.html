@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="assets/css/header.css?v=20261001-original-logo">
     <link rel="stylesheet" href="assets/css/community-stats.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/identity.css?v=20261027-google1">
-    <script src="assets/js/translations.js?v=20261205-ingame3"></script>
+    <script src="assets/js/translations.js?v=20261205-start1"></script>
     <link rel="stylesheet" href="assets/css/community-pulse.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/homepage-chapters.css?v=20261025-band1">
     <link rel="stylesheet" href="assets/css/home-community.css?v=20261025-band1">
@@ -39,7 +39,7 @@
       href="assets/vendor/fontawesome-6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="assets/css/zh-2026.css?v=20261130-kopf2">
-    <link rel="stylesheet" href="assets/css/zh-pages.css?v=20261205-mitte1">
+    <link rel="stylesheet" href="assets/css/zh-pages.css?v=20261205-start1">
     <link rel="stylesheet" href="assets/css/zh-kopf.css?v=20261122-stimmig1">
     <script>
         // Abschnitte der früheren Startseite liegen jetzt im Archiv: alte Links und Anker weiterleiten.
@@ -110,34 +110,35 @@
                     <span class="zh-pill zh-pill-gold" data-live-release data-i18n-ignore hidden></span>
                     <span class="zh-pill">Alpha · sofort spielbar, ohne Download</span>
                 </div>
-                <p class="zh-hero-note">Hierbei handelt es sich um eine sich stetig verbessernde Alpha. Es kann zu Bugs und weiteren Problemen im aktuellen Spiel kommen.</p>
+                <p class="zh-hero-note">Hierbei handelt es sich um eine sich stetig verbessernde Version. Es kann zu Bugs und weiteren Problemen im aktuellen Spiel kommen.</p>
                 <h1 id="era-title" class="zh-hero-title"><span data-zh-msg="brand.main">Zombiehölle</span> <span class="zh-hero-title-sub" data-zh-msg="brand.sub">Survival</span></h1>
-                <p class="zh-copy zh-hero-lead">Draußen warten Zombies und Dinge, die keiner erklären kann. Allein kommst du nicht weit. Such dir Leute, mit denen du überlebst.</p>
                 <div class="zh-hero-actions">
                     <a href="game.html" class="zh-btn zh-btn-gold zh-btn-big">Jetzt spielen</a>
                     <a href="forum/#category/changelog" class="zh-btn zh-btn-dark zh-btn-big" data-home-whats-new>Was ist neu?</a>
                 </div>
                 <span class="zh-small" data-zh-release="v131">Laden dauert am PC etwa eine Minute, auf Handys länger.</span>
             </div>
+            <div class="zh-car" id="zhCar">
+                <div>Allein oder in der Gruppe überleben</div>
+                <div>Unheimliche Orte erkunden und ihre Geschichte aufdecken</div>
+                <div>Aufträge erledigen oder einfach drauflos überleben</div>
+                <div>Ein Haus besetzen oder eine eigene Basis bauen</div>
+                <div>Fahrzeuge finden, reparieren und sichern</div>
+                <div>Hacke Holz und verdiene damit Geld oder verkaufe Sachen, die du gefunden hast</div>
+                <div>Die Händler in der Safezone besuchen</div>
+                <div>Halte dich an die Regeln oder auch nicht</div>
+            </div>
         </div>
     </div>
 </section>
 
-<section id="lage" class="zh-sec zh-sec-a" aria-labelledby="lage-title">
+<section id="lage" class="zh-sec zh-sec-a zh-lage-sec" aria-labelledby="lage-title">
     <div class="zh-wrap">
-        <div class="zh-sec-head">
-            <div><span class="zh-eyebrow">Zombiehölle Survival</span><h2 id="lage-title" class="zh-h2">Lagezentrum</h2></div>
-        </div>
-        <div class="zh-lage-grid">
-            <div class="zh-panel zh-hov zh-pad-s zh-server-card" data-live-server data-state="checking" data-nosnippet>
-                <span class="zh-eyebrow">Spielserver</span>
-                <span class="zh-server-state"><span class="zh-dot zh-dot-big" aria-hidden="true"></span><span data-live-server-word data-i18n-ignore>Wird geprüft</span></span>
-                <span class="zh-server-meta"><span>Version</span> <span data-live-release-text data-i18n-ignore></span><span data-zh-feature="serverPing"> · Ping <span class="zh-num" data-live-ping></span></span></span>
-                <span class="zh-small" data-zh-feature="serverUptime">Läuft seit <span data-live-uptime></span></span>
-            </div>
-
-            <div class="zh-panel zh-hov zh-warm zh-pad-s zh-world-card" data-zh-feature="worldStatus" data-world-card aria-labelledby="world-title">
-                <span id="world-title" class="zh-eyebrow">AKTUELLE WELTLAGE</span>
+        <h2 id="lage-title" class="zh-eyebrow zh-lage-head">Lagezentrum</h2>
+        <div class="zh-panel zh-lage-box" data-nosnippet>
+            <div class="zh-lage-field zh-world-card" data-zh-feature="worldStatus" data-world-card aria-labelledby="world-title">
+                <span id="world-title" class="zh-lage-label">Weltlage</span>
+                <div class="zh-wl-bar" aria-hidden="true" hidden><span data-world-share="militaer"></span><span data-world-share="ueberlebende"></span><span data-world-share="infiziert"></span><span data-world-share="umkaempft"></span></div>
                 <dl class="zh-wl-values" hidden>
                     <div data-world-value="militaer"><dt>Militär</dt><dd class="zh-wl-num" data-i18n-ignore></dd></div>
                     <div data-world-value="ueberlebende"><dt>Überlebende</dt><dd class="zh-wl-num" data-i18n-ignore></dd></div>
@@ -145,9 +146,22 @@
                     <div data-world-value="umkaempft"><dt>Umkämpft</dt><dd class="zh-wl-num" data-i18n-ignore></dd></div>
                 </dl>
                 <p class="zh-wl-status" data-world-status role="status" data-i18n-ignore hidden></p>
-                <div class="zh-wl-bar" aria-hidden="true" hidden><span data-world-share="militaer"></span><span data-world-share="ueberlebende"></span><span data-world-share="infiziert"></span><span data-world-share="umkaempft"></span></div>
-                <a class="zh-link zh-wl-link" href="game.html#weltlage">Weltlage ansehen</a>
             </div>
+
+            <div class="zh-lage-field zh-zombie-total" data-zh-feature="worldZombieTotal" aria-labelledby="zombie-total-title">
+                <span id="zombie-total-title" class="zh-lage-label">Zombies erledigt</span>
+                <span class="zh-zombie-number" data-zombie-total data-i18n-ignore aria-live="polite"></span>
+                <p class="zh-wl-status" data-zombie-status role="status" data-i18n-ignore hidden></p>
+            </div>
+
+            <div class="zh-lage-field zh-kaldraner-total" data-zh-feature="worldKaldranerTotal" aria-labelledby="kaldraner-total-title" hidden>
+                <span id="kaldraner-total-title" class="zh-lage-label">Kaldraner erledigt</span>
+                <span class="zh-zombie-number" data-kaldraner-total data-i18n-ignore aria-live="polite"></span>
+            </div>
+        </div>
+        <p class="zh-lage-foot"><span>Zahlen gelten für den ganzen Server</span> <span aria-hidden="true">·</span> <a class="zh-link" href="game.html#weltlage">Weltlage ansehen</a></p>
+
+        <div class="zh-lage-grid">
 
             <div class="zh-panel zh-hov zh-pad-s zh-gates" data-zh-feature="gates" aria-labelledby="gates-title">
                 <span id="gates-title" class="zh-eyebrow">Tore der Safezone</span>
@@ -162,30 +176,6 @@
                 <span class="zh-h3" data-horde-place></span>
                 <span class="zh-num zh-horde-time" data-horde-countdown></span>
                 <span class="zh-horde-message" data-horde-message></span>
-            </div>
-
-            <div class="zh-panel zh-hov zh-pad-s zh-zombie-total" data-zh-feature="worldZombieTotal" aria-labelledby="zombie-total-title">
-                <span id="zombie-total-title" class="zh-eyebrow">Zombies erledigt</span>
-                <span class="zh-zombie-number" data-zombie-total data-i18n-ignore aria-live="polite"></span>
-                <span class="zh-small" data-zombie-scope hidden>auf dem ganzen Server</span>
-                <p class="zh-small" data-zombie-status role="status" data-i18n-ignore hidden></p>
-            </div>
-
-            <div class="zh-panel zh-hov zh-pad-s zh-kaldraner-total" data-zh-feature="worldKaldranerTotal" aria-labelledby="kaldraner-total-title" hidden>
-                <span id="kaldraner-total-title" class="zh-eyebrow">Kaldraner erledigt</span>
-                <span class="zh-zombie-number" data-kaldraner-total data-i18n-ignore aria-live="polite"></span>
-                <span class="zh-small" data-kaldraner-scope>auf dem ganzen Server</span>
-            </div>
-
-            <div class="zh-panel zh-hov zh-pad-s zh-newest zh-ingame" aria-labelledby="ingame-title">
-                <span id="ingame-title" class="zh-eyebrow">Das gibt es im Spiel</span>
-                <ul class="zh-ingame-list">
-                    <li>Allein oder in der Gruppe überleben</li>
-                    <li>Unheimliche Orte erkunden und ihre Geschichte aufdecken</li>
-                    <li>Aufträge erledigen oder einfach drauflos überleben</li>
-                    <li>Ein Haus besetzen oder eine eigene Basis bauen</li>
-                    <li>Fahrzeuge finden, reparieren und sichern</li>
-                </ul>
             </div>
 
             <div class="zh-panel zh-pad-s zh-funk" data-zh-feature="radioTicker" data-radio-panel aria-labelledby="funk-title">
@@ -435,6 +425,7 @@
 <script src="assets/js/zh-ui.js?v=20261202-kaldraner1"></script>
 <script src="assets/js/zh-ranks.js?v=20261202-kaldraner1"></script>
 <script src="assets/js/zh-live.js?v=20261122-stimmig1"></script>
+<script src="assets/js/zh-carousel.js?v=20261205-start1"></script>
 
 </body>
 
