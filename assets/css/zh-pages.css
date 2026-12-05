@@ -77,6 +77,9 @@ body.zh-2026 { --zh-w-militaer: #7fd38a; --zh-w-ueberlebende: #4fc3a8; --zh-w-in
 .zh-newest-link { align-self: flex-start; margin-top: auto; color: var(--zh-blue); border-bottom-color: rgba(169, 196, 230, .45); }
 .zh-newest-name:not([href]), .zh-newest-link:not([href]) { pointer-events: none; }
 .zh-newest-link:not([href]) { display: none; }
+/* Das gibt es im Spiel: steht seit 05.12.2026 an der Stelle von "Neu dabei", gleiche Gestaltung */
+.zh-ingame-list { margin: 0; padding: 0 0 0 1.1em; display: grid; gap: 6px; list-style: disc; color: var(--zh-ink); font-size: 15px; line-height: 1.4; }
+.zh-ingame-list li::marker { color: var(--zh-blue); }
 /* Wenn Tore und Funk später eingeschaltet sind, steht "Neu dabei" als Leiste über die ganze Breite */
 .zh-lage-grid:has(.zh-gates.is-on) .zh-newest { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 18px; }
 
