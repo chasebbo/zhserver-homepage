@@ -231,12 +231,12 @@
 
     // Serverstatus im Fuß
     // All existing normal homepage surfaces load this script, including Wiki.
-    // Game server, current release and newest forum topic; independent of the visitor widget above.
+    // Game server and current release; independent of the visitor widget above.
     async function loadGlobalCommunity() {
         if (!counterScriptUrl) return;
         const load = (name) => new Promise((resolve, reject) => {
             const script = document.createElement("script");
-            script.src = new URL(name + "?v=20261103-umbau2", counterScriptUrl).href;
+            script.src = new URL(name + "?v=20261205-ingame1", counterScriptUrl).href;
             script.onload = resolve;
             script.onerror = reject;
             document.head.append(script);
@@ -253,10 +253,6 @@
         }
         if (!window.ZHFooterStatus) await load("footer-status.js");
         window.ZHFooterStatus.start({ url: SUPABASE_URL, key: SUPABASE_KEY });
-        // Newest member line: existing read-only community figures, no presence report.
-        if (!window.ZHCommunityConfig) await load("community-config.js");
-        if (!window.ZHCommunityStats) await load("community-stats.js");
-        await window.ZHCommunityStats.start({ url: SUPABASE_URL, key: SUPABASE_KEY });
     }
     loadGlobalCommunity().catch(() => { /* The static unavailable state stays honest. */ });
 })();

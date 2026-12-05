@@ -63,11 +63,47 @@
         serverRun();
     }
     document.addEventListener('visibilitychange', serverRun);
+    // Kachel Neueste Mitglieder: Daten nur über get_zh_admin_newest_members, die Rolle prüft die Datenbank.
+    // Abruf erst nach bestandener Adminprüfung, einmal beim Öffnen; ohne Adminrolle liefert der Server nichts.
+    const newest = { status: document.getElementById('admin-newest-status'), list: document.getElementById('admin-newest-list'), ticket: 0, rows: null };
+    function newestDraw() {
+        if (!newest.rows) return;
+        const items = newest.rows.map(row => {
+            const li = document.createElement('li'), name = document.createElement('span'), date = document.createElement('span');
+            name.className = 'admin-hub-newest-name'; date.className = 'admin-hub-newest-date';
+            name.textContent = row.name || language.t(row.pending ? 'admin.newestPending' : 'admin.newestNoName');
+            date.textContent = row.at.toLocaleDateString(language.locale, { day: '2-digit', month: '2-digit', year: 'numeric' });
+            li.append(name, date); return li;
+        });
+        newest.list.replaceChildren(...items);
+        newest.list.hidden = !items.length; newest.status.hidden = !!items.length;
+        if (!items.length) language.bind(newest.status, 'admin.newestEmpty');
+    }
+    function newestShow(key) {
+        newest.rows = null; newest.list.replaceChildren(); newest.list.hidden = true; newest.status.hidden = false;
+        language.bind(newest.status, key);
+    }
+    async function newestLoad(client) {
+        const ticket = ++newest.ticket;
+        newestShow('admin.serverLoading');
+        try {
+            const { data, error } = await client.rpc('get_zh_admin_newest_members');
+            if (ticket !== newest.ticket) return;
+            if (error || !Array.isArray(data)) return newestShow('admin.serverUnavailable');
+            const rows = data.slice(0, 5).map(item => ({ name: typeof item?.name === 'string' && item.name.trim() ? item.name.trim().slice(0, 80) : '',
+                pending: item?.name_pending === true, at: new Date(item?.registered_at) })).filter(row => Number.isFinite(row.at.getTime()));
+            newest.rows = rows; newestDraw();
+        } catch (_) {
+            if (ticket === newest.ticket) newestShow('admin.serverUnavailable');
+        }
+    }
+    function newestStop() { newest.ticket++; newestShow('admin.serverLoading'); }
+    document.addEventListener('zh:languagechange', newestDraw);
     document.querySelectorAll('[data-admin-i18n]').forEach(node => language.bind(node,
         node.dataset.adminI18n, {}, node.hasAttribute('data-admin-label') ? 'aria-label' : 'textContent'));
     async function render(identity, state) {
         const ticket = ++revision;
-        serverStop();
+        serverStop(); newestStop();
         content.hidden = true; gate.hidden = false;
         document.body.removeAttribute('data-zh-admin-verified');
         login.hidden = state.status !== 'guest';
@@ -90,6 +126,7 @@
             { name: state.displayName || language.t('account.title') });
         gate.hidden = true; content.hidden = false;
         serverStart(identity.client);
+        newestLoad(identity.client);
     }
     window.ZHAccount.ready.then(identity => {
         login.href = window.ZHAccount.authUrl('login', new URL('./', location.href));
