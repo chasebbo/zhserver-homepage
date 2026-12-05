@@ -54,7 +54,7 @@
         link.setAttribute('aria-label', lang.t('home.changelog.label', {title: entry.title}));
         const lead = text('span', 'home-changelog-lead', '');
         lead.append(text('span', 'home-changelog-new', lang.t('home.changelog.new')), text('span', 'home-changelog-title', entry.title),
-            text('span', 'home-changelog-more', lang.t('home.changelog.more')), text('span', 'home-changelog-arrow', '→'));
+            text('span', 'home-changelog-more', lang.t('home.changelog.more')));
         const meta = text('span', 'home-changelog-meta', '');
         if (entry.date) {
             const time = text('time', '', new Intl.DateTimeFormat(lang.locale, {dateStyle: 'medium', timeZone: 'Europe/Berlin'}).format(new Date(entry.date + 'T12:00:00Z')));
