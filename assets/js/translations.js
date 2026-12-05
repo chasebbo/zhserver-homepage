@@ -514,12 +514,12 @@ window.ZHTranslations = {
       "en": "Forum"
     },
     "forum-page-title": {
-      "de": "Forum | Zombiehölle",
-      "en": "Forum | Zombiehölle"
+      "de": "Forum und Changelog | Zombiehölle",
+      "en": "Forum and changelog | Zombiehölle"
     },
     "forum-page-description": {
-      "de": "Das Zombiehölle-Forum befindet sich im Aufbau. Eine erste Vorschau der geplanten Community-Kategorien.",
-      "en": "The Zombiehölle forum is under construction. A first preview of its planned community categories."
+      "de": "Forum der Zombiehölle-Community mit dem Changelog aller Updates von Zombiehölle Survival, Ankündigungen, Ideen und Hilfe. Lesen ohne Anmeldung, Schreiben mit ZHServer-Konto.",
+      "en": "Forum of the Zombiehölle community with the changelog of every Zombiehölle Survival update, announcements, ideas and help. Read without signing in, write with a ZHServer account."
     },
     "forum-heading": {
       "de": "ZOMBIEHÖLLE FORUM",
@@ -3606,7 +3606,7 @@ window.ZHTranslations = {
     "forum.reportFeedback": { "de": "Bugs melden & Ideen teilen", "en": "Report bugs & share ideas" },
     "forum.openWiki": { "de": "Im Wiki nachlesen", "en": "Browse the wiki" },
     "forum.openGame": { "de": "Zum Spiel", "en": "Visit the game page" },
-    "forum.noScript": { "de": "Die Kategorieübersicht ist eine Vorschau. Aktiviere JavaScript für die Themenansichten und die Suche.", "en": "This category overview is a preview. Enable JavaScript to explore topic views and use search." },
+    "forum.noScript": { "de": "Das Forum braucht JavaScript. Lesen geht ohne Anmeldung, auch der Changelog mit allen Updates. Zum Schreiben brauchst du ein ZHServer-Konto.", "en": "The forum needs JavaScript. You can read it without signing in, including the changelog with all updates. To write you need a ZHServer account." },
     "forum.yourDraft": { "de": "Dein lokaler Entwurf", "en": "Your local draft" },
     "forum.notPublished": { "de": "Nicht veröffentlicht", "en": "Not published" },
     "forum.prepareDraft": { "de": "Entwurf vorbereiten", "en": "Prepare a draft" },
@@ -4024,8 +4024,8 @@ Object.assign(window.ZHTranslations.messages, {
     "en": "You can also open the wiki and game from here."
   },
   "forum.noScript": {
-    "de": "Aktiviere JavaScript, um öffentliche Themen zu laden und Beiträge zu schreiben.",
-    "en": "Enable JavaScript to load topics and write posts."
+    "de": "Das Forum braucht JavaScript. Lesen geht ohne Anmeldung, auch der Changelog mit allen Updates. Zum Schreiben brauchst du ein ZHServer-Konto.",
+    "en": "The forum needs JavaScript. You can read it without signing in, including the changelog with all updates. To write you need a ZHServer account."
   },
   "forum.loading": {
     "de": "Wird geladen …",
