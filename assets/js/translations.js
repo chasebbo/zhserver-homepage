@@ -3885,8 +3885,8 @@ window.ZHTranslations = {
       "en": "Total"
     },
     "visitor.stats.none": {
-      "de": "keine",
-      "en": "none"
+      "de": "nicht verfügbar",
+      "en": "not available"
     },
     "visitor.stats.minimum": {
       "de": "Mindestens {count} Besucher. Bisher ist nur der heutige Wert verfügbar.",

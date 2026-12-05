@@ -129,7 +129,10 @@
         }
     }
 
+    // Suchmaschinen können den Spielserver nicht prüfen; der Status bleibt dann neutral statt "offline".
+    const crawler = /Googlebot|Google-|GoogleOther|Storebot|bingbot|DuckDuckBot|YandexBot|Applebot|Baiduspider|crawler|spider|Lighthouse/i.test(navigator.userAgent || "");
     function probeServer() {
+        if (crawler) return;
         const revision = ++probeRevision;
         cancelProbe();
         // Keep the last result during refreshes; the checking feedback changes layout.

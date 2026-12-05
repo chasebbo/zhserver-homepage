@@ -55,7 +55,7 @@
         if (!counterScriptUrl) return false;
         return new Promise((resolve) => {
             const script = document.createElement("script");
-            script.src = new URL("translations.js?v=20261103-umbau2", counterScriptUrl).href;
+            script.src = new URL("translations.js?v=20261205-seo1", counterScriptUrl).href;
             script.onload = () => resolve(translationsReady());
             script.onerror = () => resolve(false);
             document.head.append(script);
@@ -72,10 +72,11 @@
         visitorWidget = document.createElement("section");
         visitorWidget.className = "visitor-stats";
         visitorWidget.setAttribute("data-i18n-ignore", "");
+        visitorWidget.setAttribute("data-nosnippet", "");
         visitorWidget.setAttribute("aria-labelledby", "visitor-stats-title");
         visitorWidget.innerHTML = `<h4 id="visitor-stats-title" class="visitor-stats-title"></h4>
             <dl class="visitor-stats-grid">${statFields.map((field) => `<div class="visitor-stat visitor-stat-${field}">
-                <dt data-visitor-label="${field}"></dt><dd data-visitor-value="${field}">—</dd>
+                <dt data-visitor-label="${field}"></dt><dd data-visitor-value="${field}"></dd>
             </div>`).join("")}</dl>`;
         const totalValue = visitorWidget.querySelector('[data-visitor-value="total"]');
         totalValue.removeAttribute("data-visitor-value");
