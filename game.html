@@ -3,8 +3,8 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Zombiehölle Survival spielen: 3D-Multiplayer-Welt, sofort spielbar ohne Download.">
-        <title>Zombiehoelle Survival | ZHServer Community</title>
+        <meta name="description" content="Zombiehölle Survival im Browser spielen: Zombie-Survival in einer 3D-Multiplayer-Welt, ohne Download, derzeit in der Alpha. Zum Spielen brauchst du ein ZHServer-Konto.">
+        <title>Zombiehölle Survival | ZHServer Community</title>
         <link rel="icon" type="image/x-icon" href="favicon.ico">
         <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
         <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicon-16x16.png">
@@ -18,7 +18,7 @@
         <link rel="stylesheet" href="assets/css/style.css?v=20261103-umbau10">
         <link rel="stylesheet" href="assets/css/i18n.css?v=20260930-de-en">
         <link rel="stylesheet" href="assets/css/header.css?v=20261001-original-logo">
-        <script src="assets/js/translations.js?v=20261204-alpha1">
+        <script src="assets/js/translations.js?v=20261205-seo1">
         </script>
         <script src="assets/js/i18n.js?v=20261122-name1">
         </script>
@@ -112,12 +112,12 @@
                 <p class="zh-copy zh-play-load" data-zh-until="v131">Der erste Start kann ein paar Minuten dauern, danach geht es schneller. Lass den Tab dabei offen.</p>
                 <p class="zh-copy zh-play-load" data-zh-release="v131">Der Start dauert am PC etwa eine Minute, auf Handys länger, weil dein Browser die Grafik vorbereitet. Lass den Tab dabei offen.</p>
                 <div class="zh-play-pills">
-                    <span class="zh-pill zh-pill-green" data-live-server data-state="checking"><span class="zh-dot" aria-hidden="true"></span><span data-live-server-text data-i18n-ignore>Server wird geprüft</span></span>
+                    <span class="zh-pill zh-pill-green" data-live-server data-state="checking" data-nosnippet><span class="zh-dot" aria-hidden="true"></span><span data-live-server-text data-i18n-ignore>Server wird geprüft</span></span>
                     <span class="zh-pill zh-pill-gold" data-live-release data-i18n-ignore hidden></span>
                     <a class="zh-pill zh-play-news" href="forum/#category/changelog">Was ist neu?</a>
                 </div>
                 <div class="zh-play-server">
-            <div class="landing-server-bar">
+            <div class="landing-server-bar" data-nosnippet>
                 <div class="landing-server-heading"><strong id="game-server-title" data-game-copy="game.entry.productTitle">ZOMBIEHÖLLE SURVIVAL</strong><span class="game-server-status" data-game-server-status data-state="checking" role="status" data-i18n-ignore>SERVERSTATUS WIRD GEPRÜFT</span></div>
                 <p class="landing-server-meta" data-game-copy="game.presentation.serverMeta">Browser-Client · Multiplayer · Persistenter Fortschritt</p>
                 <div class="landing-server-worlds">
@@ -232,8 +232,8 @@
                     </p>
 
                     <p class="zh-footer-history"><a href="archiv.html#history">Community-Geschichte</a></p>
-                    <p class="footer-visitor">
-                        <span id="total-visitors">0</span> Besucher insgesamt</p>
+                    <p class="footer-visitor" data-nosnippet>
+                        <span id="total-visitors"></span> Besucher insgesamt</p>
                 </div>
                 <div>
                     <a href="pages/impressum.html">
@@ -269,7 +269,7 @@
         </script>
         <script src="assets/js/game-auth-bridge.js?v=20261008-release1">
         </script>
-        <script src="assets/js/game-entry.js?v=20261122-vollbild1">
+        <script src="assets/js/game-entry.js?v=20261205-seo1">
         </script>
         <script src="assets/js/game-home-hint.js?v=20261102-app2"></script>
         <script src="assets/js/visitor-counter.js?v=20261205-ingame1">

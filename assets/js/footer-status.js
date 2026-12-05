@@ -11,6 +11,8 @@
     const root = new URL('../../', document.currentScript?.src || location.href);
     let settings, server = 'checking', release = null, releaseState = 'checking';
     let timer, probing = false;
+    // Suchmaschinen können den Spielserver nicht prüfen. Sie bekommen keinen Wert, statt eines falschen "offline".
+    const crawler = /Googlebot|Google-|GoogleOther|Storebot|bingbot|DuckDuckBot|YandexBot|Applebot|Baiduspider|crawler|spider|Lighthouse/i.test(navigator.userAgent || '');
 
     const language = () => window.ZHLanguage?.language || (() => {
         try { return localStorage.getItem('zh_language') === 'en' ? 'en' : 'de'; } catch (_) { return 'de'; }
@@ -64,7 +66,7 @@
         return null;
     }
     function probe() {
-        if (probing || document.hidden) return;
+        if (crawler || probing || document.hidden) return;
         const cached = readCache();
         if (cached) { server = cached.state; render(); return; }
         probing = true;

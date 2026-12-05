@@ -25,6 +25,7 @@
         const section = document.createElement('section');
         section.className = 'zh-community zh-footer-community';
         section.setAttribute('data-footer-status', '');
+        section.setAttribute('data-nosnippet', '');
         section.setAttribute('data-i18n-ignore', '');
         section.setAttribute('aria-labelledby', 'zh-footer-community-title');
         // Filled by footer-status.js: game server and current release.
