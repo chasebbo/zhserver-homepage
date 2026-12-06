@@ -205,3 +205,12 @@ form > .account-status { margin: 0 0 17px; overflow-wrap: anywhere; }
     .account-entry .account-intro { text-align: left; }
     .account-entry .account-panel { padding: 24px 18px; border-radius: 16px; }
 }
+/* Google-Abschluss: abgemeldet Hinweis und Knopf Anmelden mit Abstand; am Handy Knopf und Abbrechen sauber untereinander */
+.account-panel > #finish-check { margin: 0; }
+.account-panel > #finish-signin { margin-top: 16px; }
+@media (max-width: 600px) {
+    .account-finish-actions { flex-direction: column; align-items: stretch; gap: 10px; }
+    .account-finish-actions .account-submit { width: 100%; }
+    .account-finish-cancel { align-self: center; min-height: 44px; }
+    .account-panel > #finish-signin { display: block; width: 100%; text-align: center; }
+}
