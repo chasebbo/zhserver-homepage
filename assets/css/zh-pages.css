@@ -715,3 +715,11 @@ body.zh-home .zh-car-line { display: none; }
     body.zh-home .zh-car div { left: 0; right: 0; width: auto; white-space: normal; text-align: left; font-size: 19px; }
 }
 @media (max-width: 640px) { body.zh-home .zh-car { margin: 6px 20px 20px; } }
+/* PC: Titel, SURVIVAL und Jetzt spielen stehen ganz im unteren linken Bild (Vorlage vom 6.12.2026, 20:04).
+   Die Titelgröße folgt der Höhe dieses Bildes (38 % der Startbildhöhe), damit keine Schrift über die Fuge ragt. Ecke unten links dunkler für gute Lesbarkeit. */
+@media (min-width: 981px) {
+    body.zh-home .zh-hero-copy { bottom: 40px; gap: 14px; }
+    body.zh-2026.zh-home .zh-hero-title { font-size: clamp(38px, calc(((clamp(560px, 70vh, 700px) - 8px) * .38 - 140px) / 1.6), 74px); }
+    body.zh-home .zh-car { bottom: 47px; }
+    body.zh-home .zh-mosaik-eagle::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 12, 15, .82) 0%, rgba(9, 12, 15, .55) 40%, rgba(9, 12, 15, 0) 72%), linear-gradient(0deg, rgba(9, 12, 15, .55), rgba(9, 12, 15, 0) 75%); pointer-events: none; }
+}
