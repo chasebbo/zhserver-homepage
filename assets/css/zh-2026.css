@@ -358,9 +358,8 @@ body.zh-2026 .site-footer.zh-global-footer .zh-footer-release a { color: #e6cd8e
 
 /* Abstand zum flacheren Kopf (fest am PC, im Fluss am Handy), für alle umgebauten Seiten. Gleicher sichtbarer Abstand wie vorher. */
 @media (min-width: 901px) {
-    body.zh-2026 .zh-start, body.zh-2026 .zh-story { padding-top: calc(var(--zh-head-h) + 24px); }
+    body.zh-2026 .zh-start, body.zh-2026 .zh-story, body.zh-2026.zh-play-page .zh-play { padding-top: calc(var(--zh-head-h) + 24px); } /* Spielseite: Bild beginnt auf derselben Höhe wie das Startbild */
     body.zh-2026.zh-archive-page .history { padding-top: calc(var(--zh-head-h) + 40px); }
-    body.zh-2026.zh-play-page .zh-play { padding-top: calc(var(--zh-head-h) + 46px); }
     body.zh-2026.forum-page .forum-preparation { padding-top: calc(var(--zh-head-h) + 54px); }
     body.zh-2026.forum-page .forum-workspace { scroll-margin-top: calc(var(--zh-head-h) + 34px); }
     html body.zh-2026.gallery-page:not(.wiki-page) .zh-gallery-hero { padding-top: calc(var(--zh-head-h) + 50px); }
