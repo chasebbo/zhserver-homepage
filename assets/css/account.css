@@ -214,3 +214,8 @@ form > .account-status { margin: 0 0 17px; overflow-wrap: anywhere; }
     .account-finish-cancel { align-self: center; min-height: 44px; }
     .account-panel > #finish-signin { display: block; width: 100%; text-align: center; }
 }
+/* Google-Abschluss im Aufbau der Anmeldeseite: Karte in der Mitte. Abgemeldet nur Hinweis und Knopf Anmelden, ohne Einleitung */
+.account-entry.account-finish-page .account-promise { display: block; }
+.account-entry.account-finish-page .account-intro p + p { margin-top: 8px; }
+.account-finish-page:has(#zh-finish-form[hidden]) .account-intro { display: none; }
+@media (min-width: 601px) { .account-entry.account-finish-page .account-finish-actions .account-submit { display: inline-flex; width: auto; } }
