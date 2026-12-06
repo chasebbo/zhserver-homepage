@@ -186,7 +186,9 @@ form > .account-status { margin: 0 0 17px; overflow-wrap: anywhere; }
 .account-entry .account-intro p { margin: 0; color: #c3ccd3; font-size: .95rem; }
 .account-entry .account-layout { display: block; max-width: 500px; margin: 0 auto; }
 .account-entry .account-panel { padding: 32px 34px; border: 1px solid rgba(217, 189, 124, .4); border-radius: 18px; background: rgba(11, 16, 21, .84); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 30px 70px rgba(0, 0, 0, .45), 0 0 40px rgba(212, 168, 74, .08); }
-.account-entry .account-promise { display: none; margin: 0 0 24px; padding: 14px 16px; border: 1px solid rgba(212, 168, 74, .35); border-radius: 12px; background: rgba(212, 168, 74, .08); color: #efe3c2; font-size: .9rem; line-height: 1.65; }
+.account-promise { margin: 0 0 24px; padding: 14px 16px; border: 1px solid rgba(212, 168, 74, .35); border-radius: 12px; background: rgba(212, 168, 74, .08); color: #efe3c2; font-size: .9rem; line-height: 1.65; }
+/* Auf der Anmeldeseite nur beim Registrieren, auf der Google-Abschlussseite immer */
+.account-entry .account-promise { display: none; }
 .account-entry:has(#zh-account-form:not([hidden]) #account-register-fields:not([hidden])) .account-promise { display: block; }
 .account-entry .account-field label { color: #e4e8ea; font-size: .86rem; font-weight: 500; }
 .account-entry .account-field :is(input, select) { padding: 13px 14px; border-radius: 10px; background: rgba(7, 11, 15, .9); }
