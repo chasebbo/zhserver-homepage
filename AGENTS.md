@@ -173,7 +173,9 @@ umgangssprachlich und direkt, aber nicht künstlich lässig.
   vorbereitet.
 - Funkgerät-Knopf ist von allen Homepage-Seiten entfernt (Sebastian 06.12.2026): kein Markup, kein Skript, keine
   Stilregeln, keine Übersetzungen mehr. `assets/js/radio.js`, `assets/audio/funk-stimmen.wav` und
-  `assets/audio/README.md` (Quellen und Lizenz der Aufnahmen) liegen noch im Repo, werden aber nirgends geladen.
+  `assets/audio/README.md` (Quellen und Lizenz der Aufnahmen) sind gelöscht.
+  Das Funkgerät ist seit 6.12.2026 auf Sebastians Wunsch vorerst entfernt, der letzte Stand mit allen Dateien liegt in Commit 5662104, von dort kann es wiederhergestellt werden.
+  Auf den Seiten eingebunden (Markup, Skriptzeilen, Stilregeln, Übersetzungen) war es zuletzt in Commit f2f970f.
 - Kopf: auf allen 17 umgebauten Seiten gleiches Markup, flache Leiste nach `vorlage-kopf-startbild.png`: links Hand und
   Schriftzug ZOMBIEHÖLLE / SURVIVAL (Barlow Condensed, selbst gehostet), Mitte Menü, rechts Konto und DE/EN; am Handy
   Menüknopf, Konto und Sprache im Menü. Gestaltung nur in `zh-2026.css`, Kopfhöhe in `--zh-head-h` (nicht `--zh-head`, das ist
