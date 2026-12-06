@@ -216,7 +216,7 @@ body.zh-2026 .legal-section h2 { text-transform: none; letter-spacing: 0; }
 .zh-2026 .site-footer h3, .zh-2026 .site-footer h4 { font-family: var(--zh-head); }
 .zh-2026 .site-footer a { min-height: 24px; }
 
-/* Unten rechts "NACH OBEN", unten links das Funkgerät */
+/* Unten rechts "NACH OBEN" */
 .zh-to-top {
     position: fixed;
     right: 20px;
@@ -245,32 +245,11 @@ body.zh-2026 .legal-section h2 { text-transform: none; letter-spacing: 0; }
 .zh-to-top:hover { box-shadow: 0 14px 30px rgba(0, 0, 0, .45), 0 0 22px rgba(217, 189, 124, .28); }
 .zh-to-top:focus-visible { outline: 2px solid var(--zh-gold); outline-offset: 3px; }
 .zh-2026 #backToTop { display: none !important; }
-.zh-2026 .survival-radio-widget { left: 20px; bottom: 20px; right: auto; z-index: 900; }
-.zh-2026 .radio-toggle-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 48px;
-    padding: 0 16px;
-    border: 1px solid rgba(217, 189, 124, .5);
-    border-radius: 999px;
-    background: rgba(12, 15, 18, .92);
-    color: #e6cd8e;
-    font: 700 12px var(--zh-text);
-    letter-spacing: .14em;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, .4);
-}
-.zh-2026 .radio-toggle-btn > .fa-walkie-talkie,
-.zh-2026 .radio-toggle-btn > .radio-wave-bars { display: none; }
-.zh-2026 .radio-toggle-btn::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #e09a48; animation: zhEmber 2.2s ease-in-out infinite; }
-.zh-2026 .radio-drawer button { min-height: 44px; }
 @media (max-width: 640px) {
     .zh-wrap { padding: 0 16px; }
     .zh-sec { padding: 56px 0; }
     .zh-pad { padding: 22px 18px; }
     .zh-to-top { right: 12px; bottom: 12px; padding: 0 14px; font-size: 12px; }
-    .zh-2026 .survival-radio-widget { left: 12px; bottom: 12px; }
-    .zh-2026 .radio-toggle-btn { padding: 0 14px; font-size: 11px; }
     .zh-btn { white-space: normal; text-align: center; }
 }
 
@@ -327,7 +306,7 @@ body.zh-2026 .legal-section h2 { text-transform: none; letter-spacing: 0; }
 
 /* Fuß: links Logo und Name, rechts Werte und Besucher, unten Copyright und Links. Daten aus global-footer.js, visitor-counter.js, footer-status.js und community-stats.js. */
 body.zh-2026 .site-footer.zh-global-footer { padding: 40px 0 48px; background: #0a0e12; border-top: 0; }
-/* Handy: Funkgerät und "Nach oben" schweben unten (12 px Abstand, 48 px hoch). Unten im Fuß genug Platz, damit sich jede Zeile darüber scrollen lässt */
+/* Handy: "Nach oben" schwebt unten (12 px Abstand, 48 px hoch). Unten im Fuß genug Platz, damit sich jede Zeile darüber scrollen lässt */
 @media (max-width: 640px) { body.zh-2026 .site-footer.zh-global-footer, body.zh-2026 .site-footer { padding-bottom: 88px; } }
 body.zh-2026 .site-footer.zh-global-footer .footer { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "brand stats" "legal legal"; gap: 26px 24px; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 32px; }
 body.zh-2026 .site-footer.zh-global-footer .zh-footer-brand { grid-area: brand; display: grid; grid-template-columns: 54px auto; column-gap: 16px; align-items: center; }
