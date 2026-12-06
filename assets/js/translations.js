@@ -1237,45 +1237,9 @@ window.ZHTranslations = {
       "de": "Datenschutz",
       "en": "Privacy policy"
     },
-    "survival-funkgeraet": {
-      "de": "Survival Funkgerät",
-      "en": "Survival radio"
-    },
-    "survival-funkgeraet-oeffnen": {
-      "de": "Survival-Funkgerät öffnen",
-      "en": "Open survival radio"
-    },
-    "survival-funkgeraet-einblenden": {
-      "de": "Survival-Funkgerät einblenden",
-      "en": "Show survival radio"
-    },
-    "funkgeraet": {
-      "de": "FUNKGERÄT",
-      "en": "RADIO"
-    },
-    "zh-notfunk-94-2-mhz": {
-      "de": "ZH-NOTFUNK 94.2 MHz",
-      "en": "ZH EMERGENCY RADIO 94.2 MHz"
-    },
     "schliessen": {
       "de": "Schließen",
       "en": "Close"
-    },
-    "status-standby-aus": {
-      "de": "Status: Standby (Aus)",
-      "en": "Status: Standby (Off)"
-    },
-    "starten": {
-      "de": "STARTEN",
-      "en": "START"
-    },
-    "lautstaerke-anpassen": {
-      "de": "Lautstärke anpassen",
-      "en": "Adjust volume"
-    },
-    "lautstaerke": {
-      "de": "Lautstärke",
-      "en": "Volume"
     },
     "spiele-das-zh-game-der-zhserver-community": {
       "de": "Spiele das ZH Game der ZHServer Community.",
@@ -3028,14 +2992,6 @@ window.ZHTranslations = {
     "zuerst-einbauen": {
       "de": "Zuerst einbauen",
       "en": "Add this first"
-    },
-    "stoppen": {
-      "de": "STOPPEN",
-      "en": "STOP"
-    },
-    "status-empfange-notfunk": {
-      "de": "Status: Empfange Notfunk",
-      "en": "Status: Receiving emergency radio"
     },
     "vollbild-verlassen": {
       "de": "VOLLBILD VERLASSEN",
