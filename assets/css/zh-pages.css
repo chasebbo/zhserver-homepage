@@ -190,7 +190,7 @@ body.zh-2026 .zh-talk-grid .home-forum-link { align-self: flex-start; margin-top
     body.zh-2026 .zh-event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-    body.zh-2026 .zh-start { padding-top: 18px; }
+    body.zh-2026 .zh-start, body.zh-2026.zh-play-page .zh-play { padding-top: 18px; }
     body.zh-2026 .zh-archive-page .history { padding-top: 40px; }
 }
 @media (max-width: 640px) {
@@ -647,6 +647,17 @@ body.zh-home .zh-hero-slides .zh-hero-image.is-current { animation: zhHeroZoom 2
     body.zh-2026.zh-home .zh-hero-copy { padding-top: 62%; }
 }
 @media (max-width: 640px) { body.zh-2026.zh-home .zh-hero-title { font-size: clamp(42px, 13vw, 54px); } }
+/* Handy hochkant: eine gemeinsame Höhe für das Startbild der Startseite und das Bild vor dem Start auf game.html.
+   Abgeleitet aus dem Aufbau des Startbilds: Bildstreifen 62 % der Breite (Breite = Fenster minus 2 x 16 px) plus rund 418 px für Hinweise, Titel, Knopf und Karussell.
+   Ändert sich der Inhalt des Startbilds, hier den Wert 418px anpassen; beide Seiten gehen dann mit. Quer bleibt alles wie bisher. */
+@media (max-width: 640px) and (orientation: portrait) {
+    body.zh-2026 { --zh-startbild-handy-h: calc((100vw - 32px) * .62 + 418px); }
+    body.zh-home .zh-hero { min-height: var(--zh-startbild-handy-h); }
+    body.zh-play-page .zh-play-frame:not(:fullscreen):not(:has(#game-wrapper:not([hidden]))) { height: var(--zh-startbild-handy-h); }
+    body.zh-play-page .zh-play-frame:not(:fullscreen):not(:has(#game-wrapper:not([hidden]))) .landing-play-stage { height: 100%; }
+}
+/* Spielseite: Alpha-Hinweis steht unter dem Bild in der Reihe mit Server, Version und Was ist neu */
+body.zh-play-page .zh-play-pills .zh-play-alpha-note { margin: 0; align-self: center; }
 /* Karussell: Glaskarte unten rechts, Satz steigt sanft auf, dünne Linie zeigt die Zeit bis zum nächsten Satz */
 body.zh-home .zh-car { right: 36px; bottom: 44px; width: 440px; height: 82px; perspective: none; border: 1px solid rgba(255, 255, 255, .12); border-radius: 14px; background: rgba(9, 12, 15, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); overflow: hidden; }
 body.zh-home .zh-car div { left: 20px; right: 20px; top: 50%; width: auto; text-align: left; font-size: 15px; line-height: 1.4; white-space: normal; text-shadow: none; opacity: 0; filter: blur(2px); transform: translateY(calc(-50% + var(--d, 0) * 22px)); transform-origin: 50% 50%; transition: transform .9s cubic-bezier(.2, .7, .2, 1), opacity .9s ease, filter .9s ease, visibility .9s; }
