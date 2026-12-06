@@ -631,8 +631,13 @@ body.zh-home .zh-hero-slides .zh-hero-image.is-current { animation: zhHeroZoom 2
 @keyframes zhHeroZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
 @media (prefers-reduced-motion: reduce) { body.zh-home .zh-hero-slides .zh-hero-image.is-current { animation: none; } }
 @media (min-width: 981px) {
-    body.zh-home .zh-hero-sec .zh-wrap { max-width: 1440px; }
-    body.zh-home .zh-hero { height: clamp(560px, 70vh, 700px); border-radius: 22px; }
+    /* Gleiche Regel für das Startbild der Startseite und das Bild vor dem Start auf game.html: höchstens 1440 px breit samt 32 px Rand, Höhe 70 % des Fensters zwischen 560 und 700 px.
+       Auf der Spielseite gilt das nur vor dem Start und nicht im Vollbild; darunter bleibt alles bei 1136 px. */
+    body.zh-home .zh-hero-sec .zh-wrap, body.zh-play-page .zh-play { max-width: 1440px; }
+    body.zh-play-page .zh-play > :not(.zh-play-stage-sec) { max-width: 1136px; margin-left: auto; margin-right: auto; }
+    body.zh-home .zh-hero, body.zh-play-page .zh-play-frame:not(:fullscreen):not(:has(#game-wrapper:not([hidden]))) { height: clamp(560px, 70vh, 700px); border-radius: 22px; }
+    body.zh-play-page .zh-play-frame:not(:fullscreen):not(:has(#game-wrapper:not([hidden]))) { animation-name: zhFrame; }
+    body.zh-play-page .zh-play-frame:not(:fullscreen):not(:has(#game-wrapper:not([hidden]))) .landing-play-stage { height: 100%; aspect-ratio: auto; }
     body.zh-home .zh-hero-shade { background: linear-gradient(90deg, rgba(9, 12, 15, .9) 0%, rgba(9, 12, 15, .55) 34%, rgba(9, 12, 15, 0) 62%), linear-gradient(0deg, rgba(9, 12, 15, .72), transparent 42%); }
     body.zh-home .zh-hero-copy { left: 64px; bottom: 60px; max-width: 660px; gap: 22px; }
     body.zh-2026.zh-home .zh-hero-title { font-size: clamp(60px, 6.6vw, 104px); }
