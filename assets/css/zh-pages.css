@@ -723,3 +723,11 @@ body.zh-home .zh-car-line { display: none; }
     body.zh-home .zh-car { bottom: 47px; }
     body.zh-home .zh-mosaik-eagle::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 12, 15, .82) 0%, rgba(9, 12, 15, .55) 40%, rgba(9, 12, 15, 0) 72%), linear-gradient(0deg, rgba(9, 12, 15, .55), rgba(9, 12, 15, 0) 75%); pointer-events: none; }
 }
+/* PC: der wechselnde Satz bleibt auf der rechten Seite über Ritter und Schuss und läuft nie über die senkrechte Fuge; lange Sätze brechen in zwei Zeilen um.
+   Die Schriftgröße folgt der Breite der rechten Seite (höchstens 22 px), damit auch der längste Satz nie mehr als zwei Zeilen braucht.
+   Rechte Seite = 36 % der Rasterbreite (Startbild minus 2 x 4 px Fuge) plus 4 px; davon 34 px Rand rechts und 24 px Abstand zur Fuge. */
+@media (min-width: 981px) {
+    body.zh-home .zh-car { width: calc((100% - 8px) * .36 - 54px); height: 40px; }
+    body.zh-home .zh-car div { left: 0; right: 0; top: auto; bottom: 0; width: auto; white-space: normal; text-wrap: balance; font-size: clamp(13px, calc(((min(100vw, 1440px) - 72px) * .36 - 54px) / 20), 22px); transform: translateY(calc(var(--d, 0) * 22px)); }
+}
+@media (min-width: 981px) and (prefers-reduced-motion: reduce) { body.zh-home .zh-car div { transform: none; } }
