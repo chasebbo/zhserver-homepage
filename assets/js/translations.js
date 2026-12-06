@@ -3758,7 +3758,7 @@ window.ZHTranslations = {
     "account.passwordHint": { "de": "Mindestens 10 Zeichen.", "en": "At least 10 characters." },
     "account.needAccount": { "de": "Noch keinen Account? Registrieren", "en": "Need an account? Register" },
     "account.alreadyRegistered": { "de": "Bereits registriert? Anmelden", "en": "Already registered? Sign in" },
-    "account.intro": { "de": "Ein Account für die ZHServer-Homepage, das Forum und später deinen Spielcharakter.", "en": "One account for the ZHServer website, forum and, in time, your game character." },
+    "account.intro": { "de": "Mit einem ZHServer-Account nutzt du die Homepage, das Forum und das Spiel. Du meldest dich einmal an und bist überall dabei.", "en": "One ZHServer account for the homepage, the forum and the game. Sign in once and you're in everywhere." },
     "account.existingTitle": { "de": "Dein bestehender Zugang", "en": "Your existing account" },
     "account.existingNote": { "de": "Wenn du bereits einen ZHServer-Account hast, verwende denselben Zugang. Eine zweite Registrierung ist nicht nötig.", "en": "If you already have a ZHServer account, use the same sign-in details. You do not need to register again." },
     "account.privacyLink": { "de": "Datenschutzhinweise", "en": "Privacy information" },
