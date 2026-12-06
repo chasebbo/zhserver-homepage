@@ -4614,6 +4614,8 @@ Object.assign(window.ZHTranslations.copy, {
   "start-car-traders": {de:"Die Händler in der Safezone besuchen",en:"Visit the traders in the safe zone"},
   "start-car-rules": {de:"Halte dich an die Regeln oder auch nicht",en:"Stick to the rules or don't"},
   "start-lage-foot": {de:"Zahlen gelten für den ganzen Server",en:"Figures cover the whole server"},
+  "start-car-armor": {de:"Kämpfe in einer Ritterrüstung oder mit normalen Waffen",en:"Fight in knight's armour or with regular weapons"},
+  "start-alpha-pill": {de:"Alpha · sofort spielbar, ohne Download · Das Spiel befindet sich noch in der Entwicklung, es kann zu Fehlern kommen",en:"Alpha · play now, no download · The game is still in development, so you may run into bugs"},
   "umbau-test-version": {de:"Testversion v134-21 · nicht öffentlich · Stand 3.12.2026",en:"Test version v134-21 · not public · as of 3.12.2026"},
   "umbau-story-backstory": {de:"Die Vorgeschichte",en:"The backstory"},
   "umbau-box-1": {de:"Vier Bergsteiger waren in den deutschen Alpen unterwegs.",en:"Four climbers were out in the German Alps."},
