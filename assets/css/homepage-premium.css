@@ -668,26 +668,6 @@ body.home-page > .support-section {
         padding-block: 36px;
     }
 
-    /* Keep the existing radio accessible without covering mobile CTA labels. */
-    .home-page .survival-radio-widget {
-        left: 12px;
-        bottom: 12px;
-    }
-
-    .home-page .radio-toggle-btn {
-        width: 44px;
-        height: 44px;
-        padding: 10px;
-        justify-content: center;
-        color: var(--home-gold);
-        box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
-    }
-
-    .home-page .radio-btn-label,
-    .home-page .radio-wave-bars {
-        display: none;
-    }
-
     .home-page .back-to-top {
         right: 12px;
         bottom: 12px;
