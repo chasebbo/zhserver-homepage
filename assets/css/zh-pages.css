@@ -620,3 +620,41 @@ body.zh-home .zh-lage-sec { background: none; }
 @media (max-width: 900px) { body.zh-home .zh-home-top::before { top: calc(-1 * (var(--zh-head-h) + 19px)); } }
 @media (min-width: 1956px) { body.zh-home .zh-home-top::before { background-size: 100% auto; } }
 body.zh-home .zh-lage-sec::before { content: none; }
+/* Startseite 6.12.2026: Hintergrundbild ganz sichtbar und ohne grünen Übergang, Startbereich größer, Karussell als ruhige Glaskarte */
+body.zh-home .zh-home-top::before { bottom: 0; background: linear-gradient(180deg, rgba(11, 16, 21, .45), rgba(11, 16, 21, .6)), url("../images/umbau/hero-1600.webp") center top/cover no-repeat; opacity: 1; -webkit-mask-image: linear-gradient(180deg, #000 85%, transparent); mask-image: linear-gradient(180deg, #000 85%, transparent); }
+body.zh-home .zh-home-top::after { content: none; }
+body.zh-home .zh-home-top + .zh-sec-c { background: radial-gradient(ellipse at 50% 0, rgba(195, 164, 103, .05), transparent 58%), linear-gradient(180deg, var(--zh-bg), #10161b); }
+@media (max-width: 980px) { body.zh-home .zh-home-top::before { background-position: center, 78% top; } }
+.zh-pill-alpha { line-height: 1.35; border-radius: 14px; }
+body.zh-home .zh-hero { box-shadow: 0 40px 90px rgba(0, 0, 0, .55), 0 0 70px rgba(212, 168, 74, .1); }
+body.zh-home .zh-hero-slides .zh-hero-image.is-current { animation: zhHeroZoom 26s ease-in-out infinite alternate; }
+@keyframes zhHeroZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
+@media (prefers-reduced-motion: reduce) { body.zh-home .zh-hero-slides .zh-hero-image.is-current { animation: none; } }
+@media (min-width: 981px) {
+    body.zh-home .zh-hero-sec .zh-wrap { max-width: 1440px; }
+    body.zh-home .zh-hero { height: clamp(560px, 70vh, 700px); border-radius: 22px; }
+    body.zh-home .zh-hero-shade { background: linear-gradient(90deg, rgba(9, 12, 15, .9) 0%, rgba(9, 12, 15, .55) 34%, rgba(9, 12, 15, 0) 62%), linear-gradient(0deg, rgba(9, 12, 15, .72), transparent 42%); }
+    body.zh-home .zh-hero-copy { left: 64px; bottom: 60px; max-width: 660px; gap: 22px; }
+    body.zh-2026.zh-home .zh-hero-title { font-size: clamp(60px, 6.6vw, 104px); }
+}
+@media (max-width: 980px) {
+    body.zh-home .zh-hero-slides { aspect-ratio: 4 / 3; }
+    body.zh-2026.zh-home .zh-hero-copy { padding-top: 62%; }
+}
+@media (max-width: 640px) { body.zh-2026.zh-home .zh-hero-title { font-size: clamp(42px, 13vw, 54px); } }
+/* Karussell: Glaskarte unten rechts, Satz steigt sanft auf, dünne Linie zeigt die Zeit bis zum nächsten Satz */
+body.zh-home .zh-car { right: 36px; bottom: 44px; width: 440px; height: 82px; perspective: none; border: 1px solid rgba(255, 255, 255, .12); border-radius: 14px; background: rgba(9, 12, 15, .45); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); overflow: hidden; }
+body.zh-home .zh-car div { left: 20px; right: 20px; top: 50%; width: auto; text-align: left; font-size: 15px; line-height: 1.4; white-space: normal; text-shadow: none; opacity: 0; filter: blur(2px); transform: translateY(calc(-50% + var(--d, 0) * 22px)); transform-origin: 50% 50%; transition: transform .9s cubic-bezier(.2, .7, .2, 1), opacity .9s ease, filter .9s ease, visibility .9s; }
+body.zh-home .zh-car div.is-front, body.zh-home .zh-car:not(.is-ready) div:first-child { opacity: 1; filter: none; }
+body.zh-home .zh-car-line { position: absolute; left: 20px; right: 20px; bottom: 10px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+body.zh-home .zh-car-line::after { content: ""; position: absolute; inset: 0; background: var(--zh-gold); opacity: .8; transform: scaleX(0); transform-origin: left; }
+body.zh-home .zh-car-line.is-run::after { animation: zhCarRun 3.2s linear forwards; }
+@keyframes zhCarRun { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { body.zh-home .zh-car div { transform: translateY(-50%); filter: none; } body.zh-home .zh-car-line { display: none; } }
+@media (max-width: 1180px) { body.zh-home .zh-car { width: 360px; } }
+@media (max-width: 980px) { body.zh-home .zh-car { position: relative; right: auto; bottom: auto; width: auto; height: 100px; margin: 6px 52px 30px; } }
+@media (max-width: 640px) { body.zh-home .zh-car { margin: 6px 20px 22px; } }
+/* Lagezentrum: Überschrift Weltlage führt zur Weltlage auf der Spielseite */
+a.zh-lage-label-link { align-self: flex-start; text-decoration: none; border-bottom: 1px solid rgba(212, 168, 74, .35); transition: color .2s, border-color .2s; }
+a.zh-lage-label-link:hover { color: var(--zh-gold); border-bottom-color: var(--zh-gold); }
+a.zh-lage-label-link:focus-visible { outline: 2px solid var(--zh-gold); outline-offset: 3px; }
