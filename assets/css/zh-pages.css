@@ -648,14 +648,19 @@ body.zh-home .zh-hero-slides .zh-hero-image.is-current { animation: zhHeroZoom 2
 }
 @media (max-width: 640px) { body.zh-2026.zh-home .zh-hero-title { font-size: clamp(42px, 13vw, 54px); } }
 /* Handy hochkant: eine gemeinsame Höhe für das Startbild der Startseite und das Bild vor dem Start auf game.html.
-   Abgeleitet aus dem Aufbau des Startbilds: Bildstreifen 62 % der Breite (Breite = Fenster minus 2 x 16 px) plus rund 418 px für Hinweise, Titel, Knopf und Karussell.
-   Ändert sich der Inhalt des Startbilds, hier den Wert 418px anpassen; beide Seiten gehen dann mit. Quer bleibt alles wie bisher. */
+   Abgeleitet aus dem Aufbau des Startbilds: Bildstreifen 62 % der Breite (Breite = Fenster minus 2 x 16 px) plus rund 296 px für Titel, Knopf und Karussell
+   (die Hinweise stehen oben im Bild). Mindestens 522 px, damit Logo, Titel und Spiel starten auf game.html ganz Platz haben.
+   Ändert sich der Inhalt des Startbilds, hier den Wert 296px anpassen; beide Seiten gehen dann mit. Quer bleibt alles wie bisher. */
 @media (max-width: 640px) and (orientation: portrait) {
-    body.zh-2026 { --zh-startbild-handy-h: calc((100vw - 32px) * .62 + 418px); }
+    body.zh-2026 { --zh-startbild-handy-h: max(522px, calc((100vw - 32px) * .62 + 296px)); }
     body.zh-home .zh-hero { min-height: var(--zh-startbild-handy-h); }
     body.zh-play-page .zh-play-frame:not(:fullscreen):not(:has(#game-wrapper:not([hidden]))) { height: var(--zh-startbild-handy-h); }
     body.zh-play-page .zh-play-frame:not(:fullscreen):not(:has(#game-wrapper:not([hidden]))) .landing-play-stage { height: 100%; }
 }
+/* Startbild: Server, Version und Alpha-Hinweis oben links im Bild, gleicher Randabstand wie der Titel links */
+body.zh-home .zh-hero > .zh-hero-pills { position: absolute; z-index: 1; top: 52px; left: 52px; right: 52px; }
+@media (min-width: 981px) { body.zh-home .zh-hero > .zh-hero-pills { top: 64px; left: 64px; right: 64px; } }
+@media (max-width: 640px) { body.zh-home .zh-hero > .zh-hero-pills { top: 20px; left: 20px; right: 20px; gap: 8px; } }
 /* Spielseite: Alpha-Hinweis steht unter dem Bild in der Reihe mit Server, Version und Was ist neu */
 body.zh-play-page .zh-play-pills .zh-play-alpha-note { margin: 0; align-self: center; }
 /* Karussell: Glaskarte unten rechts, Satz steigt sanft auf, dünne Linie zeigt die Zeit bis zum nächsten Satz */
