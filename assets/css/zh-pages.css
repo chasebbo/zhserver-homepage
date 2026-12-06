@@ -625,7 +625,8 @@ body.zh-home .zh-home-top::before { bottom: 0; background: linear-gradient(180de
 body.zh-home .zh-home-top::after { content: none; }
 body.zh-home .zh-home-top + .zh-sec-c { background: radial-gradient(ellipse at 50% 0, rgba(195, 164, 103, .05), transparent 58%), linear-gradient(180deg, var(--zh-bg), #10161b); }
 @media (max-width: 980px) { body.zh-home .zh-home-top::before { background-position: center, 78% top; } }
-.zh-pill-alpha { line-height: 1.35; border-radius: 14px; }
+/* Alpha-Hinweis oben links: sieht aus wie das Kästchen mit der Version (zh-pill-gold); bricht er am Handy um, bleibt der Zeilenabstand ruhig */
+.zh-pill-alpha { line-height: 1.35; }
 body.zh-home .zh-hero { box-shadow: 0 40px 90px rgba(0, 0, 0, .55), 0 0 70px rgba(212, 168, 74, .1); }
 body.zh-home .zh-hero-slides .zh-hero-image.is-current { animation: zhHeroZoom 26s ease-in-out infinite alternate; }
 @keyframes zhHeroZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
