@@ -49,8 +49,11 @@
             target?.focus({ preventScroll: true });
         });
         document.body.append(button);
-        const update = () => button.classList.toggle("is-visible", window.scrollY > 500);
+        // Startseite: erst zeigen, wenn das Startbild samt Satzkarte ganz aus dem Bild gescrollt ist; sonst ab 500 px
+        const hero = document.querySelector(".zh-start .zh-hero-sec");
+        const update = () => button.classList.toggle("is-visible", hero ? hero.getBoundingClientRect().bottom <= 0 : window.scrollY > 500);
         window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update, { passive: true });
         update();
     }
 
