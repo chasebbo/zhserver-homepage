@@ -2,7 +2,7 @@
 window.ZHTranslations = {
   "copy": {
     "gameplay-screenshots": {de:"Spielscreenshots",en:"Gameplay screenshots"},
-    "gameplay-zh-01-safezone-campfire-evening": {de:"Lagerfeuer in der Safezone am Abend",en:"Campfire in the safe zone in the evening"},
+    "gameplay-zh-01-safezone-campfire-evening": {de:"Lagerfeuer im Handelsdistrikt am Abend",en:"Campfire in the trade district in the evening"},
     "gameplay-zh-02-fight-convoy-day": {de:"Spieler schießt am Tag auf Zombies an der Straße",en:"Player shooting zombies on the road by day"},
     "gameplay-zh-03-airbase-c130-wreck": {de:"Wrack der abgestürzten C-130 am Fliegerhorst",en:"Wreck of the crashed C-130 at the airbase"},
     "gameplay-zh-04-weststadt-cafe": {de:"Café in der Weststadt",en:"Café in Weststadt"},
@@ -16,7 +16,7 @@ window.ZHTranslations = {
     "gameplay-zh-12-airbase-tower": {de:"Tower am Fliegerhorst",en:"Control tower at the airbase"},
     "gameplay-zh-13-prison": {de:"Das Gefängnis",en:"The prison"},
     "gameplay-zh-14-fight-altdorf": {de:"Kampf gegen Zombies in Altdorf",en:"Fighting zombies in Altdorf"},
-    "gameplay-zh-15-safezone-north-gate": {de:"Tor Nord der Safezone",en:"North gate of the safe zone"},
+    "gameplay-zh-15-safezone-north-gate": {de:"Tor Nord des Handelsdistrikts",en:"North gate of the trade district"},
     "gameplay-zh-16-airbase-hangar": {de:"Hangar am Fliegerhorst mit Loch im Dach",en:"Hangar at the airbase with a hole in the roof"},
     "alpha-note": {de:"Hierbei handelt es sich um eine sich stetig verbessernde Alpha. Es kann zu Bugs und weiteren Problemen im aktuellen Spiel kommen.",en:"This is an alpha that keeps improving. You may run into bugs and other problems in the current game."},
     "gameplay-development-note": {de:"Spiel und Grafik werden stetig verbessert.",en:"Gameplay and graphics are continuously being improved."},
@@ -455,14 +455,6 @@ window.ZHTranslations = {
     "game-development-title": {
         "de": "Was gerade entsteht.",
         "en": "What is taking shape."
-    },
-    "game-development-intro": {
-        "de": "Weltgrafik, modulare Gebäude und Basenbau stehen im Mittelpunkt. Die Arbeiten werden für den nächsten öffentlichen Testlauf am 24. Oktober vorbereitet.",
-        "en": "World artwork, modular buildings and base building are the current focus. The work is being prepared for the next public playtest on October 24."
-    },
-    "game-version-peek-summary": {
-        "de": "Letzte Änderungen in Alpha 0.2.3",
-        "en": "Latest changes in Alpha 0.2.3"
     },
     "game-roadmap-kicker": {
         "de": "DIE NÄCHSTEN SCHRITTE",
@@ -1280,10 +1272,6 @@ window.ZHTranslations = {
       "de": "Fortschritt: 14 von 20 Punkten (70%)",
       "en": "Progress: 14 of 20 updates (70%)"
     },
-    "14-von-20-punkten-fuer-alpha-0-2-3": {
-      "de": "14 von 20 Punkten für Alpha 0.2.3",
-      "en": "14 of 20 updates for Alpha 0.2.3"
-    },
     "testlauf-ab-24-oktober": {
       "de": "TESTLAUF AB 24. OKTOBER",
       "en": "PLAYTEST FROM 24 OCTOBER"
@@ -1344,17 +1332,9 @@ window.ZHTranslations = {
       "de": "Bausystem-Wiki",
       "en": "Building system wiki"
     },
-    "zweite-testphase-in-vorbereitung": {
-      "de": "ZWEITE TESTPHASE IN VORBEREITUNG",
-      "en": "SECOND PLAYTEST IN PREPARATION"
-    },
     "zweiter-playtest-startet-in": {
       "de": "Zweiter Playtest startet in",
       "en": "Second playtest starts in"
-    },
-    "countdown-bis-zum-testlauf-am-24-oktober": {
-      "de": "Countdown bis zum Testlauf am 24. Oktober",
-      "en": "Countdown to the playtest on 24 October"
     },
     "tage": {
       "de": "TAGE",
@@ -1391,10 +1371,6 @@ window.ZHTranslations = {
     "tests-fuer-den-24-oktober": {
       "de": "Tests für den 24. Oktober",
       "en": "Getting ready for 24 October"
-    },
-    "das-gesamte-bausystem-und-das-gemeinsame-spielen-werden-gruendlich-get": {
-      "de": "Das gesamte Bausystem und das gemeinsame Spielen werden gründlich getestet, damit zum nächsten Testlauf am 24.10. alles rund läuft.",
-      "en": "The entire building system and multiplayer gameplay are being thoroughly tested so that everything runs smoothly when the next playtest opens on 24 October."
     },
     "ich-entwickle-dieses-spiel-komplett-alleine-die-pause-wird-genutzt-um": {
       "de": "Ich entwickle dieses Spiel komplett alleine. Die Pause wird genutzt, um das bisherige Feedback gründlich abzuarbeiten und das Spiel sichtbar zu verbessern, damit der 2-monatige Testlauf ab dem ersten Tag stabil und rund für alle spielbar ist :) <3 bis dann",
@@ -1632,10 +1608,6 @@ window.ZHTranslations = {
       "de": "ENTWICKLUNGSSTAND",
       "en": "DEVELOPMENT PROGRESS"
     },
-    "aenderungen-alpha-0-2-3": {
-      "de": "ÄNDERUNGEN: Alpha 0.2.3",
-      "en": "UPDATES: Alpha 0.2.3"
-    },
     "aktuelle-arbeiten-fuer-den-naechsten-testlauf-am": {
       "de": "Aktuelle Arbeiten für den nächsten Testlauf am",
       "en": "Current work for the next playtest on"
@@ -1643,10 +1615,6 @@ window.ZHTranslations = {
     "vollstaendige-versionsprotokolle": {
       "de": "Vollständige Versionsprotokolle",
       "en": "Full version history"
-    },
-    "aktueller-changelog-alpha-0-2-3": {
-      "de": "Aktueller Changelog Alpha 0.2.3",
-      "en": "Current changelog for Alpha 0.2.3"
     },
     "aktuell-2": {
       "de": "AKTUELL",
@@ -3165,7 +3133,7 @@ window.ZHTranslations = {
     "game.presentation.multiplayerNote": {"de":"Spiel mit anderen in einer Gruppe und sprich dich im Chat ab.","en":"Team up with others in a group and coordinate in chat."},
     "game.presentation.building": {"de":"Basenbau","en":"Base building"},
     "game.presentation.buildingNote": {"de":"Bau dir aus einzelnen Bauteilen eine eigene Basis, mit Platz für deine Vorräte.","en":"Build your own base with modular parts and make room for your supplies."},
-    "game.presentation.persistence": {"de":"Persistente Welt","en":"Persistent world"},
+    "game.presentation.persistence": {"de":"Dein Fortschritt bleibt","en":"Your progress stays"},
     "game.presentation.persistenceNote": {"de":"Dein Charakter und dein Fortschritt bleiben mit deinem ZHServer-Account erhalten.","en":"Your character and progress are saved to your ZHServer account."},
     "game.presentation.loot": {"de":"Fahrzeuge & Loot","en":"Vehicles & loot"},
     "game.presentation.lootNote": {"de":"Finde Fahrzeuge, durchsuche verlassene Orte und stell deine Ausrüstung zusammen.","en":"Find vehicles, search abandoned places and put together your equipment."},
@@ -3196,7 +3164,7 @@ window.ZHTranslations = {
     "game.landing.multiplayerNote": {"de":"Gemeinsam überleben","en":"Survive together"},
     "game.landing.building": {"de":"BASENBAU","en":"BASE BUILDING"},
     "game.landing.buildingNote": {"de":"Deinen eigenen Platz aufbauen","en":"Build a place of your own"},
-    "game.landing.persistence": {"de":"PERSISTENTE WELT","en":"PERSISTENT WORLD"},
+    "game.landing.persistence": {"de":"DEIN FORTSCHRITT BLEIBT","en":"YOUR PROGRESS STAYS"},
     "game.landing.persistenceNote": {"de":"Fortschritt bleibt gespeichert","en":"Keep your progress"},
     "game.landing.loot": {"de":"FAHRZEUGE & LOOT","en":"VEHICLES & LOOT"},
     "game.landing.lootNote": {"de":"Erkunden, sammeln, ausrüsten","en":"Explore, gather, gear up"},
@@ -3226,7 +3194,7 @@ window.ZHTranslations = {
     "game.landing.vote": {"de":"ABSTIMMEN","en":"VOTE"},
     "game.entry.pageTitle": { "de": "Zombiehölle Survival | ZHServer", "en": "Zombiehölle Survival | ZHServer" },
     "game.entry.featureMultiplayer": {"de":"Online Multiplayer","en":"Online multiplayer"},
-    "game.entry.featurePersistence": {"de":"Persistente Welt","en":"Persistent world"},
+    "game.entry.featurePersistence": {"de":"Dein Fortschritt bleibt","en":"Your progress stays"},
     "game.entry.featureBuilding": {"de":"Basenbau","en":"Base building"},
     "game.entry.featureLoot": {"de":"Loot & Ausrüstung","en":"Loot & equipment"},
     "game.entry.featureVehicles": {"de":"Fahrzeuge","en":"Vehicles"},
@@ -3319,9 +3287,9 @@ window.ZHTranslations = {
     "game.entry.alphaNote": { "de": "Zombiehölle befindet sich in einer frühen Alpha und wird aktiv weiterentwickelt. Inhalte, Balancing und Spielstände können während der Entwicklung angepasst werden.", "en": "Zombiehölle is in early alpha and is being actively developed. Content, balancing and saved progress may change during development." },
     "game.entry.access": { "de": "Dein Einstieg in Zombiehölle", "en": "Start playing Zombiehölle" },
     "game.entry.detailTitle": { "de": "Entwicklung & Community", "en": "Development & community" },
-    "game.entry.detailIntro": { "de": "Hier findest du aktuelle Arbeiten an der 3D-Umstellung, geplante Inhalte und bisherige Änderungen.", "en": "Here you can find current work on the transition to 3D, planned features and past changes." },
+    "game.entry.detailIntro": { "de": "Hier steht, woran gerade gearbeitet wird, was als Nächstes kommt und was sich zuletzt geändert hat.", "en": "Here you can see what is being worked on, what comes next and what changed recently." },
     "game.entry.back": { "de": "ZUR SPIELSEITE", "en": "BACK TO THE GAME" },
-    "game.entry.detailWork": { "de": "Zombiehölle Survival wird als persistente 3D-Multiplayer-Welt mit fester, geneigter 75°-Kamera entwickelt. 3D-Charaktere, Fahrzeuge und begehbare Gebäude sind bereits vorhanden. Erste Gebäude haben mehrere Stockwerke.", "en": "Zombiehölle Survival is being developed as a persistent 3D multiplayer world with a fixed camera tilted at 75°. 3D characters, vehicles and enterable buildings are already present. Some buildings now have multiple floors." },
+    "game.entry.detailWork": { "de": "Zombiehölle Survival ist eine 3D-Multiplayer-Welt in der Alpha. Mit jedem Update kommen neue Orte, Gegenstände und Aufträge dazu.", "en": "Zombiehölle Survival is a 3D multiplayer world in alpha. Every update adds new places, items and quests." },
     "navigation.game": { "de": "Spiel", "en": "Game" },
     "language.label": {
       "de": "Sprache wählen",
@@ -4232,7 +4200,7 @@ Object.assign(window.ZHTranslations.messages, {
 Object.assign(window.ZHTranslations.messages, {
   "welcome.dialog": {de:"Willkommen bei Zombiehölle",en:"Welcome to Zombiehölle"},
   "welcome.title": {de:"Willkommen bei Zombiehölle",en:"Welcome to Zombiehölle"},
-  "welcome.text": {de:"Du kannst dich als Gast umsehen oder kostenlos einen Account anlegen.",en:"You can look around as a guest or create a free account."},
+  "welcome.text": {de:"Schau dich in Ruhe um. Zum Spielen brauchst du einen kostenlosen Account.",en:"Take a look around. To play, you need a free account."},
   "welcome.benefits": {de:"Mit einem Account kannst du:",en:"With an account you can:"},
   "welcome.game": {de:"Zombiehölle mit deinem eigenen Spielkonto starten, direkt von der Homepage und ohne zweiten Login",en:"start Zombiehölle with your own game account, straight from the website and without a second login"},
   "welcome.forum": {de:"im Forum Themen eröffnen und antworten",en:"start topics and reply in the forum"},
@@ -4332,7 +4300,7 @@ Object.assign(window.ZHTranslations.copy, {
   "umbau-game-server": {de:"Spielserver",en:"Game server"},
   "umbau-version": {de:"Version",en:"Version"},
   "umbau-running-since": {de:"Läuft seit",en:"Running since"},
-  "umbau-gates": {de:"Tore der Safezone",en:"Safe zone gates"},
+  "umbau-gates": {de:"Tore des Handelsdistrikts",en:"Trade district gates"},
   "umbau-gate-north": {de:"Nord",en:"North"},
   "umbau-gate-west": {de:"West",en:"West"},
   "umbau-gate-east": {de:"Ost",en:"East"},
@@ -4343,7 +4311,7 @@ Object.assign(window.ZHTranslations.copy, {
   "umbau-view-profile": {de:"Profil ansehen",en:"View profile"},
   "umbau-world-grows": {de:"Eine Welt, die weiterwächst",en:"A world that keeps growing"},
   "umbau-chapter": {de:"Kapitel",en:"Chapter"},
-  "umbau-safezone-title": {de:"Die Safezone",en:"The safe zone"},
+  "umbau-safezone-title": {de:"Der Handelsdistrikt",en:"The trade district"},
   "umbau-safezone-copy": {de:"Hier fängst du an. Es gibt Händler, Aufträge und ein Lagerfeuer, an dem sich alle treffen.",en:"This is where you start. There are traders, jobs and a campfire where everyone meets."},
   "umbau-gates-title": {de:"Die Tore",en:"The gates"},
   "umbau-gates-copy": {de:"Nachts drücken die Horden gegen die Tore. Die Wachen halten, solange die Vorräte reichen.",en:"At night the hordes push against the gates. The guards hold as long as the supplies last."},
@@ -4487,7 +4455,7 @@ Object.assign(window.ZHTranslations.copy, {
   "umbau-ingame-vehicles": {de:"Fahrzeuge finden, reparieren und sichern",en:"Find, repair and secure vehicles"},
   "start-alpha-note-version": {de:"Hierbei handelt es sich um eine sich stetig verbessernde Version. Es kann zu Bugs und weiteren Problemen im aktuellen Spiel kommen.",en:"This is a version that keeps improving. You may run into bugs and other problems in the current game."},
   "start-car-wood": {de:"Hacke Holz und verdiene damit Geld oder verkaufe Sachen, die du gefunden hast",en:"Chop wood to earn money or sell things you have found"},
-  "start-car-traders": {de:"Die Händler in der Safezone besuchen",en:"Visit the traders in the safe zone"},
+  "start-car-traders": {de:"Die Händler im Handelsdistrikt besuchen",en:"Visit the traders in the trade district"},
   "start-car-rules": {de:"Halte dich an die Regeln oder auch nicht",en:"Stick to the rules or don't"},
   "start-lage-foot": {de:"Zahlen gelten für den ganzen Server",en:"Figures cover the whole server"},
   "start-car-armor": {de:"Kämpfe in einer Ritterrüstung oder mit normalen Waffen",en:"Fight in knight's armour or with regular weapons"},
