@@ -187,6 +187,7 @@ body.zh-2026 .legal-section h2 { text-transform: none; letter-spacing: 0; }
 
 .zh-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px; font-size: 13px; font-weight: 500; background: rgba(10, 14, 17, .72); border: 1px solid rgba(255, 255, 255, .1); color: #d7d9d3; }
 .zh-pill-green { border-color: rgba(110, 195, 90, .45); color: #b6e3a6; }
+.zh-pill[data-live-server][data-state="checking"] { display: none; }
 .zh-pill-gold { border-color: rgba(217, 189, 124, .45); color: #e6cd8e; }
 .zh-pill[data-state="offline"] { border-color: rgba(232, 96, 74, .45); color: #f0a08f; }
 .zh-pill[data-state="checking"] { color: var(--zh-muted); }

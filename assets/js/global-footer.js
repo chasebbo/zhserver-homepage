@@ -33,8 +33,8 @@
                 <h4 class="zh-community-group-title" id="zh-footer-community-title" data-footer-text="title">Aktuell</h4>
             </div>
             <dl>
-                <div class="zh-community-line"><dt data-footer-text="server">Spielserver</dt><dd class="zh-footer-server" data-footer-server data-state="checking"><span>wird geprüft</span></dd></div>
-                <div class="zh-community-line zh-community-name"><dt data-footer-text="version">Version</dt><dd class="zh-footer-release" data-footer-release>wird geprüft</dd></div>
+                <div class="zh-community-line"><dt data-footer-text="server">Spielserver</dt><dd class="zh-footer-server" data-footer-server data-state="checking"><span></span></dd></div>
+                <div class="zh-community-line zh-community-name"><dt data-footer-text="version">Version</dt><dd class="zh-footer-release" data-footer-release></dd></div>
             </dl>`;
         return section;
     }

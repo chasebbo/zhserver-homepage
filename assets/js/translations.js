@@ -505,12 +505,12 @@ window.ZHTranslations = {
       "en": "Forum"
     },
     "forum-page-title": {
-      "de": "Forum und Changelog | Zombiehölle",
-      "en": "Forum and changelog | Zombiehölle"
+      "de": "Zombiehölle Forum | Changelog, Ideen und Hilfe",
+      "en": "Zombiehölle Forum | Changelog, ideas and help"
     },
     "forum-page-description": {
-      "de": "Forum der Zombiehölle-Community mit dem Changelog aller Updates von Zombiehölle Survival, Ankündigungen, Ideen und Hilfe. Lesen ohne Anmeldung, Schreiben mit ZHServer-Konto.",
-      "en": "Forum of the Zombiehölle community with the changelog of every Zombiehölle Survival update, announcements, ideas and help. Read without signing in, write with a ZHServer account."
+      "de": "Zombiehölle Forum mit dem Changelog aller Updates, Ankündigungen, Ideen und Hilfe. Lesen ohne Anmeldung, Schreiben mit ZHServer-Konto.",
+      "en": "Zombiehölle Forum with the changelog of every update, announcements, ideas and help. Read without signing in, write with a ZHServer account."
     },
     "forum-heading": {
       "de": "ZOMBIEHÖLLE FORUM",
@@ -573,8 +573,8 @@ window.ZHTranslations = {
       "en": "© 2013 to 2026 ZHServer Community"
     },
     "zhserver-community-seit-2013": {
-      "de": "Zombiehölle Survival | ZHServer",
-      "en": "Zombiehölle Survival | ZHServer"
+      "de": "Zombiehölle Survival | Sofort spielbar, ohne Download",
+      "en": "Zombiehölle Survival | Play now, no download"
     },
     "die-geschichte-der-zhserver-community-gegruendet-2013-als-zombiehoelle": {
       "de": "ZHServer seit 2013: Community-Archiv und die 3D-Entwicklung von Zombiehölle Survival.",
@@ -3037,12 +3037,40 @@ window.ZHTranslations = {
       "en": "Completed"
     },
     "gallery.title": {
-      "de": "Galerie | Zombiehölle (ZHServer)",
-      "en": "Gallery | Zombiehölle (ZHServer)"
+      "de": "Zombiehölle Galerie | Bilder aus Spiel und Community",
+      "en": "Zombiehölle Gallery | Pictures from the game and the community"
     },
     "gallery.meta": {
-      "de": "Community-Screenshots und Erinnerungen aus der Geschichte der Zombiehölle (ZHServer).",
-      "en": "Community screenshots and memories from the history of Zombiehölle (ZHServer)."
+      "de": "Zombiehölle Galerie: Bilder aus Zombiehölle Survival, Erinnerungen der ZHServer Community und Videos. Eigene Screenshots kannst du hochladen.",
+      "en": "Zombiehölle Gallery: pictures from Zombiehölle Survival, memories of the ZHServer Community and videos. You can upload your own screenshots."
+    },
+    "seo.start.meta": {
+      "de": "Zombiehölle Survival ist eine 3D-Multiplayer-Welt, sofort spielbar und ohne Download. Du suchst Ausrüstung, baust dir eine Basis und überlebst zusammen mit anderen.",
+      "en": "Zombiehölle Survival is a 3D multiplayer world you can play right away with no download. You look for gear, build a base and survive together with others."
+    },
+    "seo.wiki.title": {
+      "de": "Zombiehölle Wiki | Waffen, Ausrüstung, Bauen und Orte",
+      "en": "Zombiehölle Wiki | Weapons, gear, building and places"
+    },
+    "seo.wiki.meta": {
+      "de": "Zombiehölle Wiki: alle Waffen, Ausrüstung, Bauteile, Orte und Rohstoffe aus Zombiehölle Survival mit den Werten aus dem Spiel. Stand Alpha 0.3.0.",
+      "en": "Zombiehölle Wiki: all weapons, gear, building parts, places and resources from Zombiehölle Survival with the values from the game. As of Alpha 0.3.0."
+    },
+    "seo.geschichte.title": {
+      "de": "Zombiehölle Geschichte | Die Vorgeschichte des Spiels",
+      "en": "Zombiehölle Story | The backstory of the game"
+    },
+    "seo.geschichte.meta": {
+      "de": "Zombiehölle Geschichte: was damals in der Zeitung stand und die drei Teile Die Bergsteiger, Die Portale und Der Rückkehrer.",
+      "en": "Zombiehölle Story: what the newspaper said back then and the three parts The Climbers, The Portals and The Returner."
+    },
+    "seo.archiv.title": {
+      "de": "Zombiehölle Archiv | Timeline und Gästebuch seit 2013",
+      "en": "Zombiehölle Archive | Timeline and guestbook since 2013"
+    },
+    "seo.archiv.meta": {
+      "de": "Zombiehölle Archiv der ZHServer Community seit 2013: Timeline, Gästebuch, Events und alte Bilder von DayZ, Epoch, Arma 3 und Exile.",
+      "en": "Zombiehölle archive of the ZHServer Community since 2013: timeline, guestbook, events and old pictures from DayZ, Epoch, Arma 3 and Exile."
     },
     "gallery.heading": {
       "de": "Screenshot Galerie",
@@ -3192,7 +3220,7 @@ window.ZHTranslations = {
     "game.landing.communityTitle": {"de":"Zombiehölle entsteht mit der Community","en":"Building Zombiehölle with its community"},
     "game.landing.communityNote": {"de":"Stimme über kommende Inhalte ab, melde Bugs oder bring deine Ideen ein.","en":"Vote on upcoming content, report bugs or share your ideas."},
     "game.landing.vote": {"de":"ABSTIMMEN","en":"VOTE"},
-    "game.entry.pageTitle": { "de": "Zombiehölle Survival | ZHServer", "en": "Zombiehölle Survival | ZHServer" },
+    "game.entry.pageTitle": { "de": "Zombiehölle Survival spielen | ZHServer", "en": "Play Zombiehölle Survival | ZHServer" },
     "game.entry.featureMultiplayer": {"de":"Online Multiplayer","en":"Online multiplayer"},
     "game.entry.featurePersistence": {"de":"Dein Fortschritt bleibt","en":"Your progress stays"},
     "game.entry.featureBuilding": {"de":"Basenbau","en":"Base building"},
@@ -3205,7 +3233,7 @@ window.ZHTranslations = {
 
     "game.entry.brand": { "de": "ZOMBIEHÖLLE", "en": "ZOMBIEHÖLLE" },
     "game.entry.status": { "de": "Web-Alpha jetzt spielbar", "en": "Web alpha now playable" },
-    "game.entry.intro": { "de": "Zombiehölle Survival spielen: 3D-Multiplayer-Welt, sofort spielbar ohne Download.", "en": "Play Zombiehölle Survival: a 3D multiplayer world, play now with no download." },
+    "game.entry.intro": { "de": "Zombiehölle Survival jetzt spielen: 3D-Multiplayer-Welt, sofort spielbar und ohne Download. Zum Spielen brauchst du ein ZHServer-Konto.", "en": "Play Zombiehölle Survival now: a 3D multiplayer world, play right away with no download. You need a ZHServer account to play." },
     "game.entry.welcome": { "de": "Willkommen zurück, {name}.", "en": "Welcome back, {name}." },
     "game.entry.saved": { "de": "Dein Fortschritt wird mit deinem ZHServer-Account gespeichert.", "en": "Your progress is saved to your ZHServer account." },
     "game.entry.signInNote": { "de": "Kostenlos anmelden und deinen Fortschritt dauerhaft speichern.", "en": "Sign in for free to save your progress." },
@@ -3245,18 +3273,18 @@ window.ZHTranslations = {
     "game.entry.productTitle": { "de": "ZOMBIEHÖLLE SURVIVAL", "en": "ZOMBIEHÖLLE SURVIVAL" },
     "game.entry.worlds": { "de": "SERVERWELTEN", "en": "SERVER WORLDS" },
     "game.entry.worldsOnline": { "de": "{online} VON {total} SERVERN ONLINE", "en": "{online} OF {total} SERVERS ONLINE" },
-    "game.entry.worldsChecking": { "de": "STATUS WIRD GEPRÜFT", "en": "CHECKING STATUS" },
+    "game.entry.worldsChecking": { "de": "", "en": "" },
     "game.entry.worldState.online": { "de": "ZHServer {number}: online", "en": "ZHServer {number}: online" },
     "game.entry.worldState.offline": { "de": "ZHServer {number}: nicht erreichbar", "en": "ZHServer {number}: unavailable" },
-    "game.entry.worldState.checking": { "de": "ZHServer {number}: Status wird geprüft", "en": "ZHServer {number}: checking status" },
+    "game.entry.worldState.checking": { "de": "ZHServer {number}", "en": "ZHServer {number}" },
     "game.entry.worldState.planned": { "de": "ZHServer {number}: geplant", "en": "ZHServer {number}: planned" },
     "game.entry.online": { "de": "SERVER ONLINE", "en": "SERVER ONLINE" },
     "game.entry.offline": { "de": "SERVER OFFLINE", "en": "SERVER OFFLINE" },
-    "game.entry.checking": { "de": "SERVERSTATUS WIRD GEPRÜFT", "en": "CHECKING SERVER STATUS" },
+    "game.entry.checking": { "de": "", "en": "" },
     "game.entry.early": { "de": "Frühe Alpha", "en": "Early alpha" },
     "game.entry.serverReady": { "de": "ZHServer1 · Bereit zum Spielen", "en": "ZHServer1 · Ready to play" },
     "game.entry.serverOffline": { "de": "Der Spielserver ist momentan nicht erreichbar.", "en": "The game server is currently unavailable." },
-    "game.entry.serverChecking": { "de": "Verfügbarkeit wird geprüft.", "en": "Checking server availability." },
+    "game.entry.serverChecking": { "de": "", "en": "" },
     "game.entry.retry": { "de": "Erneut prüfen", "en": "Check again" },
     "game.entry.offlineNote": { "de": "Meistens läuft gerade eine Wartung oder ein Update. In der Regel ist der Server nach ein paar Minuten wieder da.", "en": "Usually this means maintenance or an update is running. The server is normally back within a few minutes." },
     "game.entry.lastCheck": { "de": "Letzte Statusprüfung: {time} Uhr", "en": "Last status check: {time}" },
@@ -3700,7 +3728,7 @@ window.ZHTranslations = {
     "footer.status.server": { "de": "Spielserver", "en": "Game server" },
     "footer.status.online": { "de": "online", "en": "online" },
     "footer.status.offline": { "de": "offline", "en": "offline" },
-    "footer.status.checking": { "de": "wird geprüft", "en": "checking" },
+    "footer.status.checking": { "de": "", "en": "" },
     "footer.status.version": { "de": "Version", "en": "Version" },
     "footer.status.updated": { "de": "aktualisiert am {date}", "en": "updated {date}" },
     "footer.status.unavailable": { "de": "nicht verfügbar", "en": "not available" },
@@ -4353,7 +4381,7 @@ Object.assign(window.ZHTranslations.copy, {
 Object.assign(window.ZHTranslations.messages, {
   "footer.status.liveOnline": {de:"Server online",en:"Server online"},
   "footer.status.liveOffline": {de:"Server offline",en:"Server offline"},
-  "footer.status.liveChecking": {de:"Server wird geprüft",en:"Checking server"}
+  "footer.status.liveChecking": {de:"",en:""}
 });
 Object.assign(window.ZHTranslations.copy, {
   "umbau-gallery-kicker": {de:"Bilder aus dem Spiel und von früher",en:"Pictures from the game and from the old days"},

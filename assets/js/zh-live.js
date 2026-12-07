@@ -114,7 +114,9 @@
         if (!panel) return;
         const messages = radioExample ? EXAMPLES.map(([min, de, enText]) => ({ at: Date.now() - min * 60000, de, en: enText })) : (ui.features.radioTicker ? world?.radio || [] : []);
         panel.classList.toggle("is-on", messages.length > 0);
-        panel.querySelector("[data-radio-example]").hidden = !radioExample;
+        const exampleNote = panel.querySelector("[data-radio-example]");
+        exampleNote.hidden = !radioExample;
+        exampleNote.textContent = radioExample ? (en() ? "Example messages, no live data yet" : "Beispielmeldungen, noch keine echten Daten") : "";
         const ago = at => { const min = Math.max(0, Math.round((Date.now() - at) / 60000)); return en() ? (min < 1 ? "just now" : min + " min ago") : (min < 1 ? "gerade eben" : "vor " + min + " Min."); };
         panel.querySelector("[data-radio-list]").replaceChildren(...messages.map(m => {
             const item = document.createElement("li"), time = document.createElement("span"), text = document.createElement("span");
