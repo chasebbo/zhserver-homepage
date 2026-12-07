@@ -31,6 +31,8 @@ body[data-zh-admin-protected]:not([data-zh-admin-verified]) .admin-hub-content {
 .admin-hub-newest-date { flex: none; color: #9cacbb; font-size: .8rem; font-variant-numeric: tabular-nums; }
 /* Kachel Besuche und Personen (07.12.2026) */
 .admin-hub-visits { grid-column: 1 / -1; }
+#admin-visits-body { width: 100%; overflow-x: auto; }
+.admin-hub-visits-table th, .admin-hub-visits-table td { white-space: nowrap; }
 .admin-hub-visits-table { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
 .admin-hub-visits-table th, .admin-hub-visits-table td { padding: 6px 8px; border-bottom: 1px solid rgba(178, 192, 205, .12); text-align: right; }
 .admin-hub-visits-table th:first-child, .admin-hub-visits-table td:first-child { text-align: left; }

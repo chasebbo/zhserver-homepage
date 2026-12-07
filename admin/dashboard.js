@@ -106,17 +106,23 @@
         if (!data || !visits.body) return;
         const table = document.createElement('table'), head = document.createElement('tr');
         table.className = 'admin-hub-visits-table';
-        for (const key of ['admin.visitsMonth', 'admin.visitsAll', 'admin.visitsHumans', 'admin.visitsBots', 'admin.visitsSearch', 'admin.visitsPeople']) {
+        // Spalte vor der Trennung nur, solange es Besuche ohne Art gibt (vor dem 07.12.2026 gezählt).
+        const months = Array.isArray(data.monate) ? data.monate : [];
+        const showUnknown = months.some(month => Number(month.besuche_ohne_art) > 0);
+        const keys = ['admin.visitsMonth', 'admin.visitsAll', 'admin.visitsHumans', 'admin.visitsBots', 'admin.visitsSearch'];
+        if (showUnknown) keys.push('admin.visitsUnknown');
+        keys.push('admin.visitsPeople');
+        for (const key of keys) {
             const th = document.createElement('th'); th.textContent = language.t(key); head.append(th);
         }
         table.append(head);
-        for (const month of Array.isArray(data.monate) ? data.monate : []) {
+        for (const month of months) {
             const tr = document.createElement('tr');
-            const unknown = Number(month.besuche_ohne_art) || 0;
             const cells = [month.monat, visitsCount(month.besuche), visitsCount(month.besuche_menschen), visitsCount(month.besuche_bots),
-                visitsCount(month.besuche_suchmaschinen), visitsCount(month.personen)];
-            cells.forEach((value, index) => { const td = document.createElement('td'); td.textContent = value; tr.append(td);
-                if (index === 1 && unknown) td.title = visitsCount(unknown) + ' ' + language.t('admin.visitsUnknown'); });
+                visitsCount(month.besuche_suchmaschinen)];
+            if (showUnknown) cells.push(visitsCount(month.besuche_ohne_art));
+            cells.push(visitsCount(month.personen));
+            cells.forEach(value => { const td = document.createElement('td'); td.textContent = value; tr.append(td); });
             table.append(tr);
         }
         const title = document.createElement('p'), list = document.createElement('ul'), note = document.createElement('p');
