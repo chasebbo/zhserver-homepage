@@ -384,12 +384,6 @@ body.game-product-page {
     line-height: 1.7;
 }
 
-.game-product-page .game-development-grid {
-    display: grid;
-    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-    gap: 32px;
-    align-items: start;
-}
 
 .game-product-page .pulse-card {
     height: auto;
@@ -410,9 +404,7 @@ body.game-product-page {
     font-size: 1.3rem;
     line-height: 1.45;
 }
-
-.game-product-page .pulse-badge-header,
-.game-product-page .pulse-progress-labels {
+.game-product-page .pulse-badge-header {
     flex-wrap: wrap;
     gap: 10px;
 }
@@ -423,27 +415,9 @@ body.game-product-page {
     background: #a3bb91;
 }
 
-.game-product-page .pulse-recent-patch {
-    flex-grow: 0;
-}
 
-.game-product-page .pulse-patch-list li {
-    display: block;
-    position: relative;
-    padding-left: 22px;
-    line-height: 1.75;
-}
 
-.game-product-page .pulse-patch-list li i {
-    position: absolute;
-    left: 0;
-    top: .3em;
-    color: var(--game-green);
-}
 
-.game-product-page .pulse-progress-fill {
-    box-shadow: none;
-}
 
 .game-product-page .pulse-actions {
     flex-wrap: wrap;
@@ -460,56 +434,13 @@ body.game-product-page {
     padding: 13px 18px;
 }
 
-.game-product-page .terminal-missions-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    margin: 0;
-}
 
-.game-product-page .terminal-mission-card {
-    padding: 18px 0;
-    border: 0;
-    border-top: 1px solid var(--game-border);
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-}
 
-.game-product-page .terminal-mission-card:hover {
-    transform: none;
-    background: none;
-}
 
-.game-product-page .mission-card-num {
-    color: #a5b29e;
-    font-size: .72rem;
-    letter-spacing: .06em;
-}
 
-.game-product-page .terminal-mission-card h4 {
-    color: #e9eae1;
-    font-size: 1rem;
-    margin: 12px 0;
-}
 
-.game-product-page .terminal-mission-card p {
-    font-size: .9rem;
-}
 
-.game-product-page .terminal-dev-note {
-    margin: 24px 0;
-    padding: 20px 0 0;
-    border: 0;
-    border-top: 1px solid var(--game-border);
-    border-radius: 0;
-    background: none;
-}
 
-.game-product-page .terminal-dev-note p {
-    font-size: .86rem;
-    font-style: normal;
-}
 
 .game-product-page .game-status-card {
     min-width: 0;
@@ -789,11 +720,7 @@ body.game-product-page {
     .game-product-page .game-page :is(section, [id]) {
         scroll-margin-top: 24px;
     }
-
-    .game-product-page .game-product-hero,
-    .game-product-page .game-overview-heading,
-    .game-product-page .game-visual-layout,
-    .game-product-page .game-development-grid {
+.game-product-page .game-product-hero, .game-product-page .game-overview-heading, .game-product-page .game-visual-layout {
         grid-template-columns: minmax(0, 1fr);
         gap: 28px;
     }
@@ -836,13 +763,7 @@ body.game-product-page {
     .game-product-page .game-chapter {
         padding-block: 48px;
     }
-
-    .game-product-page .survival-features,
-    .game-product-page .terminal-missions-grid,
-    .game-product-page .voting-options,
-    .game-product-page .game-community-records .game-status-grid,
-    .game-product-page .game-feature-columns,
-    .game-product-page .game-roadmap-grid {
+.game-product-page .survival-features, .game-product-page .voting-options, .game-product-page .game-community-records .game-status-grid, .game-product-page .game-feature-columns, .game-product-page .game-roadmap-grid {
         grid-template-columns: minmax(0, 1fr);
     }
 

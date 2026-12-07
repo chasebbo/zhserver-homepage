@@ -35,7 +35,6 @@ window.ZHTranslations = {
     "gameplay-north-gate-horde-turned": {de:"Tor Nord aus schräger Sicht: Zombies drängen auf die Überlebenden vor dem Tor",en:"North Gate from an angle: zombies press in on the survivors in front of the gate"},
     "gameplay-campfire": {de:"Spieler am Lagerfeuer im Camp",en:"Players gathered around the campfire"},
     "home-game-current": { "de": "Zombiehölle Survival · 3D-Entwicklung", "en": "Zombiehölle Survival · 3D development" },
-    "development-3d-label": { "de": "04 / 3D-ENTWICKLUNG", "en": "04 / 3D DEVELOPMENT" },
 
     "world-status-example": {
       "de": "BEISPIELWERTE",
@@ -677,10 +676,6 @@ window.ZHTranslations = {
       "de": "Geschichte entdecken",
       "en": "Discover the history"
     },
-    "entwicklungs-status": {
-      "de": "Entwicklungs-Status",
-      "en": "Development status"
-    },
     "ich-ueberarbeite-das-spiel-aktuell-anhand-der-bisher-gesammelten-punkt": {
       "de": "Ich überarbeite das Spiel aktuell anhand der bisher gesammelten Punkte und Bugs. Nächster 2-monatiger Testlauf:",
       "en": "I'm currently reworking the game using the feedback and bugs reported so far. The next two-month playtest starts on"
@@ -688,46 +683,6 @@ window.ZHTranslations = {
     "24-oktober": {
       "de": "24. Oktober",
       "en": "24 October"
-    },
-    "alpha-0-2-3-14-20-punkte": {
-      "de": "Alpha 0.2.3 • 14/20 Punkte",
-      "en": "Alpha 0.2.3 • 14/20 updates"
-    },
-    "noch-6-punkte-bis-0-2-4": {
-      "de": "Noch 6 Punkte bis 0.2.4",
-      "en": "6 more updates until 0.2.4"
-    },
-    "fortschritt-in-alpha-0-2-3-14-von-20-punkten": {
-      "de": "Fortschritt in Alpha 0.2.3: 14 von 20 Punkten",
-      "en": "Alpha 0.2.3 progress: 14 of 20 updates"
-    },
-    "im-aktuellen-stand": {
-      "de": "IM AKTUELLEN STAND:",
-      "en": "IN THE CURRENT BUILD:"
-    },
-    "bausystem-stark-erweitert": {
-      "de": "Bausystem stark erweitert:",
-      "en": "Expanded building system:"
-    },
-    "neue-mauern-passende-ecken-fensterwaende-werkbank": {
-      "de": "Neue Mauern, passende Ecken, Fensterwände & Werkbank",
-      "en": "New walls, matching corners, window walls and a workbench"
-    },
-    "schoenere-spielwelt": {
-      "de": "Schönere Spielwelt:",
-      "en": "A better-looking world:"
-    },
-    "staedte-und-gebaeude-bekommen-schrittweise-neue-grafiken": {
-      "de": "Städte und Gebäude bekommen schrittweise neue Grafiken",
-      "en": "Cities and buildings are gradually getting new artwork"
-    },
-    "sichere-zone": {
-      "de": "Sichere Zone:",
-      "en": "Safe zone:"
-    },
-    "die-neue-adminbasis-safezone-wird-als-treffpunkt-vorbereitet": {
-      "de": "Die neue Adminbasis / Safezone wird als Treffpunkt vorbereitet",
-      "en": "The new admin base / safe zone is being prepared as a meeting place"
     },
     "naechster-test-24-oktober": {
       "de": "Nächster Test: 24. Oktober",
@@ -898,8 +853,8 @@ window.ZHTranslations = {
       "en": "Players travelled through Chernarus together in a convoy of vehicles. Planning and teamwork were what mattered most."
     },
     "video-ansehen": {
-      "de": "▶ Video ansehen",
-      "en": "▶ Watch video"
+      "de": "Video ansehen",
+      "en": "Watch video"
     },
     "der-helikopter-wettbewerb": {
       "de": "Der Helikopter-Wettbewerb",
@@ -1425,37 +1380,9 @@ window.ZHTranslations = {
       "de": "SAMSTAG, 24. OKTOBER 2026 • 18:00 UHR",
       "en": "SATURDAY, 24 OCTOBER 2026 • 18:00 CEST"
     },
-    "01-grafik": {
-      "de": "01 / GRAFIK",
-      "en": "01 / ARTWORK"
-    },
-    "grafik-spielwelt": {
-      "de": "Grafik & Spielwelt",
-      "en": "Artwork & game world"
-    },
-    "staedte-und-gebaeude-werden-schrittweise-grafisch-ueberarbeitet-die-sp": {
-      "de": "Städte und Gebäude bekommen nach und nach neue, schönere Grafiken.",
-      "en": "Cities and buildings are getting new, better-looking artwork bit by bit."
-    },
-    "02-bausystem": {
-      "de": "02 / BAUSYSTEM",
-      "en": "02 / BUILDING"
-    },
     "erweitertes-bausystem": {
       "de": "Erweitertes Bausystem",
       "en": "Expanded building system"
-    },
-    "das-bausystem-wird-stark-erweitert-neue-mauern-passende-ecken-fensterw": {
-      "de": "Das Bausystem wird stark erweitert: Neue Mauern, passende Ecken, Fensterwände, Werkbänke und Lagerkisten für mehr Abwechslung beim Bauen.",
-      "en": "The building system is being expanded with new walls, matching corners, window walls, workbenches and storage crates, giving you more ways to build."
-    },
-    "adminbasis-treffpunkt": {
-      "de": "Adminbasis & Treffpunkt",
-      "en": "Admin base & meeting place"
-    },
-    "die-neue-adminbasis-safezone-wird-als-geschuetzter-bereich-fuer-spiele": {
-      "de": "Die neue Adminbasis / Safezone wird als geschützter Bereich für Spieler, Händler und gemeinsamen Austausch vorbereitet.",
-      "en": "The new admin base / safe zone is being prepared as a protected area for players, traders and community gatherings."
     },
     "04-testlauf": {
       "de": "04 / TESTLAUF",
@@ -2902,12 +2829,12 @@ window.ZHTranslations = {
       "en": "Your entry could not be saved."
     },
     "zurueck": {
-      "de": "← Zurück",
-      "en": "← Previous"
+      "de": "Zurück",
+      "en": "Previous"
     },
     "weiter": {
-      "de": "Weiter →",
-      "en": "Next →"
+      "de": "Weiter",
+      "en": "Next"
     },
     "freigeschaltet-am": {
       "de": "Freigeschaltet am",
@@ -3395,9 +3322,6 @@ window.ZHTranslations = {
     "game.entry.detailIntro": { "de": "Hier findest du aktuelle Arbeiten an der 3D-Umstellung, geplante Inhalte und bisherige Änderungen.", "en": "Here you can find current work on the transition to 3D, planned features and past changes." },
     "game.entry.back": { "de": "ZUR SPIELSEITE", "en": "BACK TO THE GAME" },
     "game.entry.detailWork": { "de": "Zombiehölle Survival wird als persistente 3D-Multiplayer-Welt mit fester, geneigter 75°-Kamera entwickelt. 3D-Charaktere, Fahrzeuge und begehbare Gebäude sind bereits vorhanden. Erste Gebäude haben mehrere Stockwerke.", "en": "Zombiehölle Survival is being developed as a persistent 3D multiplayer world with a fixed camera tilted at 75°. 3D characters, vehicles and enterable buildings are already present. Some buildings now have multiple floors." },
-    "game.entry.detailTesting": { "de": "Neue Inhalte werden anhand von Feedback und Fehlermeldungen weiter überarbeitet.", "en": "New content is being refined using feedback and bug reports." },
-    "game.entry.detailAlphaTitle": { "de": "3D-Umstellung", "en": "Transition to 3D" },
-    "game.entry.detailAlpha": { "de": "Die große zusammenhängende Welt wird clusterweise nachgeladen. Der persistente Online-Multiplayer ist auf einen gemeinsamen Dedicated Server ausgelegt. Die 3D-Umstellung läuft noch. Einzelne Bestandteile nutzen weiterhin 2D-Darstellungen. 3D-Zombies und eine überarbeitete Spawnlogik sind geplant.", "en": "The large continuous world loads in clusters. Persistent online multiplayer is designed around a shared dedicated server. The transition to 3D is still underway. Some elements still use 2D visuals. 3D zombies and revised spawning logic are planned." },
     "navigation.game": { "de": "Spiel", "en": "Game" },
     "language.label": {
       "de": "Sprache wählen",

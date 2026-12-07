@@ -348,43 +348,16 @@ body.home-page > #community-pulse {
     line-height: 1.7;
 }
 
-.home-page .pulse-recent-patch {
-    flex-grow: 0;
-    background: rgba(8, 14, 17, .25);
-}
 
-.home-page .pulse-patch-list {
-    gap: 12px;
-}
 
-.home-page .pulse-patch-list li {
-    display: block;
-    position: relative;
-    padding-left: 22px;
-    line-height: 1.65;
-}
 
-.home-page .pulse-patch-list li i {
-    position: absolute;
-    top: .2em;
-    left: 0;
-    color: #a3bb91;
-}
 
 .home-page .pulse-dot {
     background: #a3bb91;
     box-shadow: 0 0 0 3px rgba(163, 187, 145, .1);
 }
 
-.home-page .pulse-progress-labels {
-    flex-wrap: wrap;
-    gap: 6px 12px;
-    line-height: 1.5;
-}
 
-.home-page .pulse-progress-fill {
-    box-shadow: none;
-}
 
 .home-page .pulse-actions .btn {
     gap: 8px;
