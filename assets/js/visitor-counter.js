@@ -1,12 +1,34 @@
 (function() {
     const SUPABASE_URL = "https://yawadxzeyyrozmlrokun.supabase.co";
     const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlhd2FkeHpleXlyb3ptbHJva3VuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzMzQ4MTIsImV4cCI6MjEwMDkxMDgxMn0.B53O3gHURnfxUkVGKaZJ5ssx27Bj9FNMU70Yn85tfxE";
-    const totalVisitors = document.querySelector("#total-visitors");
+    // Der Fuß ist beim Laden im Kopf der Seite noch nicht da, deshalb erst beim Start der Anzeige suchen.
+    let totalVisitors = null;
     // Counting keeps nothing in the browser. Entries of the former browser-based count are removed once.
     for (const store of ["localStorage", "sessionStorage"]) {
         try {
             ["zhserver_last_visit", "zhserver_device_id"].forEach((key) => window[store].removeItem(key));
         } catch (_) { /* Storage blocked: nothing to remove. */ }
+    }
+
+    // Zählen sofort beim Laden, ohne auf Fuß und Übersetzungen zu warten (07.12.2026).
+    // keepalive: die Anfrage geht auch noch raus, wenn die Seite gleich wieder verlassen wird.
+    function registerVisit() {
+        return fetch(`${SUPABASE_URL}/rest/v1/rpc/register_visitor_today`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "apikey": SUPABASE_KEY },
+            body: "{}",
+            keepalive: true
+        }).catch(() => null);
+    }
+    let registeredDay = null;
+    let registered = null;
+    function registerOncePerDay() {
+        const day = berlinDate();
+        if (registeredDay !== day) {
+            registeredDay = day;
+            registered = registerVisit();
+        }
+        return registered;
     }
 
     // Besucherstatistik im Fuß
@@ -196,7 +218,7 @@
         renderVisitorStats();
         const fetchStats = async () => {
             // The server counts each visitor once per Berlin calendar day (daily one-way value, see Datenschutz).
-            await callVisitorStats("register_visitor_today");
+            await registerOncePerDay();
             legacyStats = await callVisitorStats("get_visitor_stats");
             periodStats = await callVisitorStats("get_visitor_period_stats");
         };
@@ -210,6 +232,7 @@
     }
 
     async function initVisitorStats() {
+        totalVisitors = document.querySelector("#total-visitors");
         if (!totalVisitors || !await loadVisitorTranslations()) return;
         createVisitorWidget();
         document.addEventListener("zh:languagechange", renderVisitorStats);
@@ -225,10 +248,15 @@
         await refreshVisitorStats();
     }
 
-    initVisitorStats().catch(() => {
-        statsLoading = false;
-        renderVisitorStats();
-    });
+    // Zählen sofort, die Anzeige im Fuß erst, wenn die Seite fertig aufgebaut ist.
+    registerOncePerDay();
+    function startFooter() {
+        initVisitorStats().catch(() => {
+            statsLoading = false;
+            renderVisitorStats();
+        });
+        loadGlobalCommunity().catch(() => { /* The static unavailable state stays honest. */ });
+    }
 
     // Serverstatus im Fuß
     // All existing normal homepage surfaces load this script, including Wiki.
@@ -255,5 +283,6 @@
         if (!window.ZHFooterStatus) await load("footer-status.js");
         window.ZHFooterStatus.start({ url: SUPABASE_URL, key: SUPABASE_KEY });
     }
-    loadGlobalCommunity().catch(() => { /* The static unavailable state stays honest. */ });
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", startFooter, { once: true });
+    else startFooter();
 })();

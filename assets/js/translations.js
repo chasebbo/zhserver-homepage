@@ -1173,8 +1173,8 @@ window.ZHTranslations = {
       "en": "Since 2013"
     },
     "besucher-insgesamt": {
-      "de": "Besucher insgesamt",
-      "en": "total visitors"
+      "de": "Besuche insgesamt",
+      "en": "visits in total"
     },
     "impressum": {
       "de": "Impressum",
@@ -3705,8 +3705,8 @@ window.ZHTranslations = {
     "footer.status.updated": { "de": "aktualisiert am {date}", "en": "updated {date}" },
     "footer.status.unavailable": { "de": "nicht verfügbar", "en": "not available" },
     "visitor.stats.title": {
-      "de": "Besucher",
-      "en": "Visitors"
+      "de": "Besuche",
+      "en": "Visits"
     },
     "visitor.stats.today": {
       "de": "Heute",
@@ -3733,12 +3733,12 @@ window.ZHTranslations = {
       "en": "not available"
     },
     "visitor.stats.minimum": {
-      "de": "Mindestens {count} Besucher. Bisher ist nur der heutige Wert verfügbar.",
-      "en": "At least {count} visitors. Only today's count is available."
+      "de": "Mindestens {count} Besuche. Bisher ist nur der heutige Wert verfügbar.",
+      "en": "At least {count} visits. Only today's count is available."
     },
     "visitor.stats.partial": {
-      "de": "Mindestens {count} Besucher. Erfassung seit {date} (Berlin); der Zeitraum ist noch nicht vollständig.",
-      "en": "At least {count} visitors. Tracking started on {date} (Berlin); this period is not yet fully covered."
+      "de": "Mindestens {count} Besuche. Erfassung seit {date} (Berlin), der Zeitraum ist noch nicht vollständig.",
+      "en": "At least {count} visits. Tracking started on {date} (Berlin), this period is not yet fully covered."
     }
   }
 };
@@ -4160,6 +4160,16 @@ Object.assign(window.ZHTranslations.messages, {
   "admin.serverSilent": {"de":"Server meldet sich nicht","en":"Server is not reporting"},
   "admin.serverUnavailable": {"de":"Nicht verfügbar","en":"Not available"},
   "admin.newest": {"de":"Neueste Mitglieder","en":"Newest members"},
+  "admin.visits": {"de":"Besuche und Personen","en":"Visits and people"},
+  "admin.visitsMonth": {"de":"Monat","en":"Month"},
+  "admin.visitsAll": {"de":"Besuche","en":"Visits"},
+  "admin.visitsHumans": {"de":"Menschen","en":"Humans"},
+  "admin.visitsBots": {"de":"Bots","en":"Bots"},
+  "admin.visitsSearch": {"de":"Suchmaschinen","en":"Search engines"},
+  "admin.visitsUnknown": {"de":"vor der Trennung","en":"before split"},
+  "admin.visitsPeople": {"de":"Personen","en":"People"},
+  "admin.visitsReturn": {"de":"Wie oft echte Personen diesen Monat kommen","en":"How often real people visit this month"},
+  "admin.visitsNote": {"de":"Besuch heißt: ein Gerät an einem Tag. Personen zählen einmal im Monat. Bots ohne JavaScript erscheinen hier nicht.","en":"A visit is one device on one day. People count once per month. Bots without JavaScript do not appear here."},
   "admin.newestEmpty": {"de":"Noch keine Mitglieder","en":"No members yet"},
   "admin.newestPending": {"de":"Anmeldung noch offen","en":"Sign-up not finished"},
   "admin.newestNoName": {"de":"Ohne Namen","en":"No name"},
