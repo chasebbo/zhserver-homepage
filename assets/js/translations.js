@@ -4568,7 +4568,7 @@ Object.assign(window.ZHTranslations.copy, {
   "start-lage-foot": {de:"Zahlen gelten für den ganzen Server",en:"Figures cover the whole server"},
   "start-car-armor": {de:"Kämpfe in einer Ritterrüstung oder mit normalen Waffen",en:"Fight in knight's armour or with regular weapons"},
   "start-alpha-pill": {de:"Sofort spielbar · Noch in Entwicklung, Fehler möglich",en:"Play now · Still in development, bugs possible"},
-  "umbau-test-version": {de:"Testversion v134-21 · nicht öffentlich · Stand 3.12.2026",en:"Test version v134-21 · not public · as of 3.12.2026"},
+  "umbau-test-version": {de:"Testversion v134-23 · nicht öffentlich · Stand 06.12.2026",en:"Test version v134-23 · not public · as of 06.12.2026"},
   "umbau-story-backstory": {de:"Die Vorgeschichte",en:"The backstory"},
   "umbau-box-1": {de:"Vier Bergsteiger waren in den deutschen Alpen unterwegs.",en:"Four climbers were out in the German Alps."},
   "umbau-box-2": {de:"Tief unten schimmerte Wasser, und darüber stand ein gelber Ring. Ein Portal.",en:"Far below, water glimmered, and above it stood a yellow ring. A portal."},

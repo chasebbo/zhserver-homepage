@@ -222,7 +222,7 @@ umgangssprachlich und direkt, aber nicht künstlich lässig.
 - Auf `index.html` (Freigabe Sebastian, 21.10.2026) steht nur noch
   „Web-Alpha jetzt spielbar“; Katalogeinträge ebenfalls ohne Datum.
 - Nicht verlinkte Testseiten dürfen ihre Testversion und ihren Stand nennen.
-- Hauptversion für `game.html`: v134-21 mit den Paketen `pc` und `handy` (veröffentlicht am 3.12.2026, Hotfix zu Alpha 0.3.0).
+- Hauptversion für `game.html`: v134-23 mit den Paketen `pc` und `handy` (Stand 06.12.2026, Zwischen-Release zusammen mit Server v134-23).
 
 ## Spiel-Builds online (Dauerregel, Sebastian 22.10.2026)
 
@@ -245,14 +245,15 @@ umgangssprachlich und direkt, aber nicht künstlich lässig.
   melden.
 - Nach dem Deployment die Größe des Pages-Artefakts messen und berichten. Ziel
   deutlich unter 1 GB.
-- Stand 3.12.2026 (Hotfix v134-21 zu Alpha 0.3.0, Spiel und Server zusammen): Hauptversion v134-21 mit den Paketen `pc` und `handy`
+- Stand 06.12.2026 (Zwischen-Release v134-23, Spiel und Server zusammen): Hauptversion v134-23 mit den Paketen `pc` und `handy`
   auf `game.html`, `game-test-v130.html` und `game-test-handy.html` (`gamePackageSource` in `game-entry.js` wählt
-  das Paket, Apple-Mobilgeräte mit ETC2 bekommen `handy`). Server v134-21.
-- Rückweg v134-20, alle drei Seiten in einem Commit, gleichzeitig mit dem Server zurück auf v134-20
-  (Sebastian 3.12.2026): `game.html`, `game-test-v130.html` und `game-test-handy.html` auf
-  `game/survival-v134-20-pc.html?build=v134-20-pc-20261203` und `game/survival-v134-20-handy.html?build=v134-20-handy-20261203`.
-  In `game/` liegen nur v134-21 und v134-20.
-- Archiviert und entfernt: v134-19 (`C:\ZHServer-Archiv\homepage-builds\v134-19\`, 3.12.2026, Hotfix v134-21),
+  das Paket, Apple-Mobilgeräte mit ETC2 bekommen `handy`). Server v134-23.
+- Rückweg v134-21, alle drei Seiten in einem Commit, gleichzeitig mit dem Server zurück auf v134-21
+  (Sebastian 06.12.2026): `game.html`, `game-test-v130.html` und `game-test-handy.html` auf
+  `game/survival-v134-21-pc.html?build=v134-21-pc-20261203` und `game/survival-v134-21-handy.html?build=v134-21-handy-20261203`.
+  In `game/` liegen nur v134-23 und v134-21.
+- Archiviert und entfernt: v134-20 (`C:\ZHServer-Archiv\homepage-builds\v134-20\`, 07.12.2026, Zwischen-Release v134-23),
+  v134-19 (`C:\ZHServer-Archiv\homepage-builds\v134-19\`, 3.12.2026, Hotfix v134-21),
   v134-18 (`C:\ZHServer-Archiv\homepage-builds\v134-18\`, 3.12.2026, Release v134-20),
   v134-17 (`C:\ZHServer-Archiv\homepage-builds\v134-17\`, 29.11.2026, Hotfix v134-19),
   v134-16 (`C:\ZHServer-Archiv\homepage-builds\v134-16\`, 29.11.2026, Release v134-18),
