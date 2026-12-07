@@ -34,15 +34,7 @@
             if (topic.views !== null) {
                 const views = document.createElement('span');
                 views.className = 'home-forum-topic-views';
-                views.setAttribute('role', 'img');
-                views.setAttribute('aria-label', lang.t('forum.viewCount', {count: topic.views.toLocaleString(lang.locale)}));
-                const eye = document.createElement('i');
-                eye.className = 'fa-solid fa-eye';
-                eye.setAttribute('aria-hidden', 'true');
-                const count = document.createElement('span');
-                count.textContent = topic.views.toLocaleString(lang.locale);
-                count.setAttribute('aria-hidden', 'true');
-                views.append(eye, count);
+                views.textContent = lang.t('forum.viewCount', {count: topic.views.toLocaleString(lang.locale)});
                 meta.append(document.createTextNode(' · '), views);
             }
             link.append(title, meta);

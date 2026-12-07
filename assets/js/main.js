@@ -137,14 +137,14 @@ if (guestbookEntries) {
             return button;
         };
 
-        guestbookPagination.append(createPageButton("← Zurück", guestbookPage - 1, guestbookPage === 1, "guestbook-page-previous"));
+        guestbookPagination.append(createPageButton("Zurück", guestbookPage - 1, guestbookPage === 1, "guestbook-page-previous"));
         for (let page = 1; page <= totalPages; page += 1) {
             const button = createPageButton(String(page), page, page === guestbookPage, "guestbook-page-number");
             button.classList.toggle("is-current", page === guestbookPage);
             button.setAttribute("aria-current", page === guestbookPage ? "page" : "false");
             guestbookPagination.append(button);
         }
-        guestbookPagination.append(createPageButton("Weiter →", guestbookPage + 1, guestbookPage === totalPages, "guestbook-page-next"));
+        guestbookPagination.append(createPageButton("Weiter", guestbookPage + 1, guestbookPage === totalPages, "guestbook-page-next"));
     }
 
     async function loadGuestbookEntries(requestedPage = 1) {
@@ -191,7 +191,6 @@ if (guestbookEntries) {
                         <h3 data-i18n-ignore>${escapeHtml(entry.name)}</h3>
                         <div class="guestbook-pending-notice">
                             <div class="guestbook-pending-title">
-                                <span>⚠️</span>
                                 <strong>FUNKSPRUCH IN SICHERHEITSPRÜFUNG</strong>
                             </div>
                             <p class="guestbook-pending-text">
@@ -504,7 +503,6 @@ async function loadLatestGallery() {
                     <div class="gallery-image gallery-image--pending">
 
                         <div class="gallery-pending-placeholder">
-                            <div class="gallery-pending-icon">📷 ⏳</div>
                             <span class="gallery-pending-badge">IN QUARANTÄNE</span>
                             <small class="gallery-pending-hint">Screenshot wartet auf Freigabe</small>
                         </div>

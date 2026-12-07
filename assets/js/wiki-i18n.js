@@ -281,8 +281,8 @@
     "en": "Subcategories"
   },
   "wiki-67": {
-    "de": "Wissen für die Zombiehölle",
-    "en": "Knowledge for Zombiehölle"
+    "de": "Alles zum Nachschlagen",
+    "en": "Everything to look up"
   },
   "wiki-68": {
     "de": "DER KATALOG",
@@ -293,12 +293,12 @@
     "en": "Player building pieces and world modules are separate. Entries retain their values, images and design references."
   },
   "wiki-70": {
-    "de": "Gemeinsame Bau- und Weltmodule ansehen →",
-    "en": "Browse the shared building and world modules →"
+    "de": "Gemeinsame Bau- und Weltmodule ansehen",
+    "en": "Browse the shared building and world modules"
   },
   "wiki-71": {
-    "de": "Ein Kategorienwechsel setzt Suche und Unterfilter zurück.",
-    "en": "Changing category resets the search and secondary filters."
+    "de": "Wenn du die Kategorie wechselst, werden Suche und Filter zurückgesetzt.",
+    "en": "If you change the category, search and filters are reset."
   },
   "wiki-72": {
     "de": "Keine passenden Einträge",

@@ -138,7 +138,7 @@
       '<p class="recipe-description">' + escapeHtml(publicSummary(entry)) + "</p>" +
       '<p class="wiki-card-role">' + translated(roleNames[presentation(entry).role] || "Gegenstand") + '</p>' +
       '<div class="wiki-card-meta"><span class="wiki-status-pill ' + availabilityClass(entry) + '">' + escapeHtml(availabilityName(entry)) +
-      '</span><span class="wiki-card-open">' + translated("Eintrag ansehen") + ' <span aria-hidden="true">↗</span></span></div></a></article>';
+      '</span><span class="wiki-card-open">' + translated("Eintrag ansehen") + '</span></div></a></article>';
   }
   function fieldRow(label, value) {
     const text = textValue(value);
@@ -154,7 +154,7 @@
     const stats = fieldRow("Verwendung", entry.usage) + (entry.stats || []).map(function (stat) { return fieldRow(stat.label, stat.value); }).join("");
     const related = (view.related_entries || []).slice(0, 6).map(referenceLink).join("");
     const tags = (entry.tags || []).length ? '<div class="recipe-tools">' + entry.tags.map(function (tag) { return '<span class="tool-badge">' + escapeHtml(tag) + '</span>'; }).join('') + '</div>' : '';
-    return '<a class="wiki-back-btn" id="wikiBackBtn" href="' + escapeHtml(listHash()) + '"><span aria-hidden="true">←</span> ' + translated("Zurück zum Katalog") + '</a>' +
+    return '<a class="wiki-back-btn" id="wikiBackBtn" href="' + escapeHtml(listHash()) + '">' + translated("Zurück zum Katalog") + '</a>' +
       '<div class="wiki-detail-layout">' + imageBlock(entry, true) + '<div class="wiki-detail-copy"><p class="wiki-kicker">' +
       escapeHtml(categoryLabel(entry.category)) + ' / ' + escapeHtml(subLabel(entry.subcategory)) + '</p><h2 id="wikiDetailTitle" tabindex="-1" lang="de">' + escapeHtml(entry.name) +
       '</h2><span class="wiki-status-pill ' + availabilityClass(entry) + '">' + escapeHtml(availabilityName(entry)) + '</span><p class="wiki-card-role">' + translated(roleNames[view.role] || "Gegenstand") + '</p>' +
@@ -228,8 +228,8 @@
     if (els.grid) els.grid.innerHTML = visible.length ? visible.map(renderCard).join('') : '<div class="wiki-no-results"><h3>' + translated('Keine passenden Einträge') + '</h3><p>' +
       (state.query ? escapeHtml(message('wiki.noMatches', { query: state.query })) : translated('Für diesen Filter liegen noch keine Einträge vor.')) + '</p><a href="' + escapeHtml('#' + (state.main === 'all' ? 'katalog' : state.main)) + '">' + translated('Filter zurücksetzen') + '</a> · <a href="#katalog">' + translated('Alle Einträge ansehen') + '</a></div>';
     if (els.count) els.count.textContent = message(visible.length === 1 ? 'wiki.entry' : 'wiki.entries', { count: visible.length });
-    if (els.status) els.status.textContent = (state.main === 'all' ? label('Alle Kategorien') : categoryLabel(state.main)) + (state.sub === 'all' ? '' : ' › ' + subLabel(state.sub)) +
-      (state.variant === 'all' ? '' : ' › ' + label(meta.variants[state.variant])) + (state.availability === 'all' ? '' : ' · ' + label(availabilityNames[state.availability])) + (state.query ? ' · ' + label('Suche') + ': „' + state.query + '“' : '');
+    if (els.status) els.status.textContent = (state.main === 'all' ? label('Alle Kategorien') : categoryLabel(state.main)) + (state.sub === 'all' ? '' : ' · ' + subLabel(state.sub)) +
+      (state.variant === 'all' ? '' : ' · ' + label(meta.variants[state.variant])) + (state.availability === 'all' ? '' : ' · ' + label(availabilityNames[state.availability])) + (state.query ? ' · ' + label('Suche') + ': „' + state.query + '“' : '');
     if (els.clear) els.clear.hidden = !state.query;
   }
   function renderView() {

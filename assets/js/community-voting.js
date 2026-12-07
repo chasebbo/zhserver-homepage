@@ -54,7 +54,7 @@
                     }
                     if (votingNoticeEl) {
                         votingNoticeEl.innerHTML = hasVoted
-                            ? '<span class="vote-confirmed-msg"><i class="fa-solid fa-circle-check"></i> Deine Stimme wurde gezählt! Danke.</span>'
+                            ? '<span class="vote-confirmed-msg">Deine Stimme wurde gezählt! Danke.</span>'
                             : '1 Stimme pro Spieler &bull; Echtzeit';
                     }
 

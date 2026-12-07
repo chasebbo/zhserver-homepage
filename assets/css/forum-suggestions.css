@@ -5,7 +5,6 @@
 .forum-page .forum-suggestion-badge[data-suggestion-status="reviewing"] { color: #c3cbd2; background: rgba(160, 172, 182, .1); border-color: rgba(180, 190, 198, .35); }
 .forum-page .forum-suggestion-badge[data-suggestion-status="in_progress"] { color: #a9cdf2; background: rgba(82, 136, 196, .14); border-color: rgba(120, 166, 220, .45); }
 .forum-page .forum-suggestion-badge[data-suggestion-status="done"] { color: #9fe0b3; background: rgba(78, 160, 104, .14); border-color: rgba(116, 196, 140, .45); }
-.forum-page .forum-suggestion-badge[data-suggestion-status="done"]::before { content: "✓"; }
 .forum-page .forum-active-topic .forum-suggestion-badge { margin: 4px 0 2px; justify-self: start; }
 .forum-page .forum-thread-suggestion-slot { padding: 0 24px 14px; }
 .forum-page .forum-suggestion-thread .forum-suggestion-badge { margin: 0; font-size: .74rem; padding: 5px 12px; }
