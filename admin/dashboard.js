@@ -98,12 +98,64 @@
         }
     }
     function newestStop() { newest.ticket++; newestShow('admin.serverLoading'); }
+    // Kachel Besuche und Personen: Daten nur über get_zh_admin_visitor_stats, die Rolle prüft die Datenbank.
+    const visits = { status: document.getElementById('admin-visits-status'), body: document.getElementById('admin-visits-body'), ticket: 0, data: null };
+    function visitsCount(value) { return Number.isFinite(Number(value)) ? Number(value).toLocaleString(language.locale) : '0'; }
+    function visitsDraw() {
+        const data = visits.data;
+        if (!data || !visits.body) return;
+        const table = document.createElement('table'), head = document.createElement('tr');
+        table.className = 'admin-hub-visits-table';
+        for (const key of ['admin.visitsMonth', 'admin.visitsAll', 'admin.visitsHumans', 'admin.visitsBots', 'admin.visitsSearch', 'admin.visitsPeople']) {
+            const th = document.createElement('th'); th.textContent = language.t(key); head.append(th);
+        }
+        table.append(head);
+        for (const month of Array.isArray(data.monate) ? data.monate : []) {
+            const tr = document.createElement('tr');
+            const unknown = Number(month.besuche_ohne_art) || 0;
+            const cells = [month.monat, visitsCount(month.besuche), visitsCount(month.besuche_menschen), visitsCount(month.besuche_bots),
+                visitsCount(month.besuche_suchmaschinen), visitsCount(month.personen)];
+            cells.forEach((value, index) => { const td = document.createElement('td'); td.textContent = value; tr.append(td);
+                if (index === 1 && unknown) td.title = visitsCount(unknown) + ' ' + language.t('admin.visitsUnknown'); });
+            table.append(tr);
+        }
+        const title = document.createElement('p'), list = document.createElement('ul'), note = document.createElement('p');
+        title.className = 'admin-hub-visits-sub'; title.textContent = language.t('admin.visitsReturn');
+        list.className = 'admin-hub-newest-list';
+        for (const [stufe, personen] of Object.entries(data.wiederkehr || {})) {
+            const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('span');
+            a.className = 'admin-hub-newest-name'; b.className = 'admin-hub-newest-date';
+            a.textContent = stufe; b.textContent = visitsCount(personen); li.append(a, b); list.append(li);
+        }
+        note.className = 'admin-hub-visits-note'; note.textContent = language.t('admin.visitsNote');
+        visits.body.replaceChildren(table, title, list, note);
+        visits.body.hidden = false; visits.status.hidden = true;
+    }
+    function visitsShow(key) {
+        visits.data = null; if (visits.body) { visits.body.replaceChildren(); visits.body.hidden = true; }
+        visits.status.hidden = false; language.bind(visits.status, key);
+    }
+    async function visitsLoad(client) {
+        if (!visits.status) return;
+        const ticket = ++visits.ticket;
+        visitsShow('admin.serverLoading');
+        try {
+            const { data, error } = await client.rpc('get_zh_admin_visitor_stats', { p_months: 6 });
+            if (ticket !== visits.ticket) return;
+            if (error || !data || typeof data !== 'object') return visitsShow('admin.serverUnavailable');
+            visits.data = data; visitsDraw();
+        } catch (_) {
+            if (ticket === visits.ticket) visitsShow('admin.serverUnavailable');
+        }
+    }
+    function visitsStop() { visits.ticket++; if (visits.status) visitsShow('admin.serverLoading'); }
+    document.addEventListener('zh:languagechange', visitsDraw);
     document.addEventListener('zh:languagechange', newestDraw);
     document.querySelectorAll('[data-admin-i18n]').forEach(node => language.bind(node,
         node.dataset.adminI18n, {}, node.hasAttribute('data-admin-label') ? 'aria-label' : 'textContent'));
     async function render(identity, state) {
         const ticket = ++revision;
-        serverStop(); newestStop();
+        serverStop(); newestStop(); visitsStop();
         content.hidden = true; gate.hidden = false;
         document.body.removeAttribute('data-zh-admin-verified');
         login.hidden = state.status !== 'guest';
@@ -127,6 +179,7 @@
         gate.hidden = true; content.hidden = false;
         serverStart(identity.client);
         newestLoad(identity.client);
+        visitsLoad(identity.client);
     }
     window.ZHAccount.ready.then(identity => {
         login.href = window.ZHAccount.authUrl('login', new URL('./', location.href));
