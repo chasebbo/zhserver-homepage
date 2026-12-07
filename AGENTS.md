@@ -110,6 +110,11 @@ Aktueller Homepage-Checkpoint: `docs/HOMEPAGE_CHECKPOINT.md`.
   Vorteil nennen: sofort spielbar, ohne Download. Technische Hinweise zum Browser bleiben erlaubt.)
 - In diesen Absatz keine zusätzlichen Erklärungen zu älteren Testversionen,
   Veröffentlichungen oder dem Stand der 3D-Umstellung aufnehmen.
+- Einfache Begriffe (Dauerregel Sebastian 07.12.2026): Im Wiki und auf der ganzen
+  Homepage nur Wörter, die ein normaler Mensch versteht. Nicht kindisch, aber keine
+  Fachwörter. Also „Werkstatt“ oder „Kfz-Werkstatt“, nicht „Fahrzeughalle“,
+  „Werkhalle“, „Traufe“, „First“ oder „Lichtbänder“. Bei Umbenennungen Sebastian
+  eine Liste alt gegen neu zeigen.
 - Bei jeder künftigen Textänderung diese Regeln prüfen. Eine ausdrückliche
   konkrete Formulierung des Nutzers hat Vorrang.
 
