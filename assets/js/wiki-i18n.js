@@ -45,7 +45,7 @@
     "en": "Equipment"
   },
   "wiki-8": {
-    "de": "Loot & Ressourcen",
+    "de": "Beute & Rohstoffe",
     "en": "Loot & resources"
   },
   "wiki-9": {
@@ -265,7 +265,7 @@
     "en": "Search the wiki"
   },
   "wiki-63": {
-    "de": "Name, Material, Munition oder Referenz suchen",
+    "de": "Name, Material oder Munition suchen",
     "en": "Search by name, material, ammunition or reference"
   },
   "wiki-64": {
@@ -459,6 +459,34 @@
   "wiki-111": {
     "de": "Die Adminbasis gibt Aufbau und Stilrichtung für die spätere Safezone in der Kartenmitte vor. Layout, Eingänge, Innenhof und Funktionsbereiche werden hier als Planungsgrundlage aus gemeinsamen 90°-Modulen beschrieben.",
     "en": "The admin base defines the layout and visual style of the future central safe zone. Entrances, courtyard and functional areas are planned with shared 90° modules."
+  },
+  "wiki-112": {
+    "de": "Hier steht, was es in der aktuellen Alpha gibt. Laufend kommen neue Sachen dazu, und vieles wird noch überarbeitet.",
+    "en": "This is what the current alpha contains. New things are added all the time, and much is still being reworked."
+  },
+  "wiki-113": {
+    "de": "Nachschlagen",
+    "en": "Look up"
+  },
+  "wiki-114": {
+    "de": "Anleitungen",
+    "en": "Guides"
+  },
+  "wiki-115": {
+    "de": "Alles",
+    "en": "Everything"
+  },
+  "wiki-116": {
+    "de": "Handelsdistrikt",
+    "en": "Trade district"
+  },
+  "wiki-117": {
+    "de": "Basenbau (Taste B)",
+    "en": "Base building (key B)"
+  },
+  "wiki-118": {
+    "de": "Überleben",
+    "en": "Survival"
   }
 });
   Object.assign(catalog.messages, {

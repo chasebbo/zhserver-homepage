@@ -120,6 +120,14 @@
     }
     return '<div class="' + cls + ' wiki-media-empty"><span>' + translated("Bild wird nachgereicht") + "</span></div>";
   }
+  // Weitere Bilder eines Eintrags (z. B. Räume im Keller): klein unter dem Hauptbild, Klick öffnet das Bild groß.
+  function galleryBlock(entry) {
+    const list = Array.isArray(entry.images) ? entry.images.filter(Boolean) : [];
+    if (list.length < 2) return "";
+    return '<div class="wiki-detail-gallery">' + list.map(function (src, index) {
+      return '<a href="' + escapeHtml(src) + '" target="_blank" rel="noopener"><img src="' + escapeHtml(src) + '" alt="' + escapeHtml(entry.name) + ', Bild ' + (index + 1) + '" loading="lazy" decoding="async"></a>';
+    }).join("") + "</div>";
+  }
   function renderCard(entry) {
     return '<article class="recipe-card wiki-card" data-id="' + escapeHtml(entry.id) + '">' +
       '<a class="wiki-card-link" href="' + escapeHtml(itemHash(entry.id)) + '">' +
@@ -150,7 +158,7 @@
       '<div class="wiki-detail-layout">' + imageBlock(entry, true) + '<div class="wiki-detail-copy"><p class="wiki-kicker">' +
       escapeHtml(categoryLabel(entry.category)) + ' / ' + escapeHtml(subLabel(entry.subcategory)) + '</p><h2 id="wikiDetailTitle" tabindex="-1" lang="de">' + escapeHtml(entry.name) +
       '</h2><span class="wiki-status-pill ' + availabilityClass(entry) + '">' + escapeHtml(availabilityName(entry)) + '</span><p class="wiki-card-role">' + translated(roleNames[view.role] || "Gegenstand") + '</p>' +
-      '<p class="recipe-description" lang="de">' + escapeHtml(entry.description) + '</p></div></div>' +
+      '<p class="recipe-description" lang="de">' + escapeHtml(entry.description) + '</p></div></div>' + galleryBlock(entry) +
       '<div class="wiki-detail-grid"><section><h3>' + translated(entry.stats_title || "Werte im Spiel") + '</h3>' + (stats ? '<ul class="wiki-kv">' + stats + '</ul>' : '') + '</section>' +
       '<section>' + (related ? '<h3>' + translated("Verwandte Einträge") + '</h3><div class="wiki-composed">' + related + '</div>' : '') + tags + '</section></div>';
   }

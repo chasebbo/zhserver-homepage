@@ -9,7 +9,7 @@
     <title>Wiki: Waffen, Ausr&uuml;stung &amp; Bausystem | Zombieh&ouml;lle</title>
 
     <meta name="description"
-        content="Wiki f&uuml;r Zombieh&ouml;lle Survival: Waffen, Ausr&uuml;stung, Bausystem, Orte und Rohstoffe mit den Werten aus dem Spiel, Stand v134-21.">
+        content="Wiki f&uuml;r Zombieh&ouml;lle Survival: Waffen, Ausr&uuml;stung, Bausystem, Orte und Rohstoffe mit den Werten aus dem Spiel, Stand Alpha 0.3.1.">
 
     <link rel="icon" type="image/x-icon" href="favicon.ico">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
@@ -28,7 +28,7 @@
     <link rel="stylesheet" href="assets/css/wiki-shell.css?v=20261103-umbau4">
     <link rel="stylesheet" href="assets/css/header.css?v=20261001-original-logo">
     <script src="assets/js/translations.js?v=20261205-ingame3"></script>
-    <script src="assets/js/wiki-i18n.js?v=20261203-d13421"></script>
+    <script src="assets/js/wiki-i18n.js?v=20261207-wiki1"></script>
     <script src="assets/js/i18n.js?v=20261103-umbau10"></script>
 
     <link rel="stylesheet"
@@ -63,7 +63,7 @@
     </style>
 
     <link rel="stylesheet" href="assets/css/zh-2026.css?v=20261130-kopf2">
-    <link rel="stylesheet" href="assets/css/zh-pages.css?v=20261103-umbau12">
+    <link rel="stylesheet" href="assets/css/zh-pages.css?v=20261207-wiki1">
 </head>
 
 <body class="gallery-page wiki-page zh-2026">
@@ -88,11 +88,11 @@
                 <li><a href="index.html">Start</a></li>
                 <li><a href="game.html" class="nav-game-link">Spiel</a></li>
                 <li><a href="forum/" data-forum-route>Forum</a></li>
+                <li><a href="wiki.html" aria-current="page">Wiki</a></li>
                 <li><a href="gallery.html">Galerie</a></li>
                 <li><a href="geschichte.html">Geschichte</a></li>
                 <li><a href="archiv.html#timeline">Timeline</a></li>
                 <li><a href="archiv.html#guestbook">Gästebuch</a></li>
-                <li><a href="wiki.html" aria-current="page">Wiki</a></li>
                 <li class="zh-menu-lang">
                     <div class="language-switcher" role="group" aria-label="Sprache wählen">
                         <button type="button" data-language="de" lang="de" aria-pressed="true">DE</button>
@@ -114,7 +114,7 @@
 
             <span class="hero-est">
 
-                WIKI · STAND v134-21
+                WIKI · ALPHA 0.3.1
 
             </span>
 
@@ -127,8 +127,8 @@
             </p>
 
             <aside class="wiki-update-notice" aria-labelledby="wiki-update-title">
-                <h2 id="wiki-update-title">Stand v134-21</h2>
-                <p>Alle Werte stammen aus dem Spielcode. Einige Bilder zeigen noch einen älteren Stand des Spiels.</p>
+                <h2 id="wiki-update-title">Alpha 0.3.1</h2>
+                <p>Hier steht, was es in der aktuellen Alpha gibt. Laufend kommen neue Sachen dazu, und vieles wird noch überarbeitet.</p>
             </aside>
 
         </div>
@@ -141,47 +141,35 @@
 
     <div class="container">
 
-        <!-- Wiki Status Hinweis -->
-        <div class="wiki-notice">
-            <i class="fa-solid fa-triangle-exclamation"></i>
-            <p>
-                <strong>Hinweis:</strong> Jeder Eintrag beschreibt, was es in v134-21 im Spiel gibt. Einige Bilder zeigen noch einen älteren Stand, neue Bilder aus dem Spiel folgen.
-            </p>
-        </div>
-
-        <!-- Quick Switcher Navigation -->
-        <nav class="wiki-quick-nav" aria-label="Wiki-Navigation">
-            <a href="#katalog" class="wiki-quick-btn active" aria-current="location">Katalog</a>
-            <a href="#bausystem" class="wiki-quick-btn">Bausystem</a>
-            <a href="#welt" class="wiki-quick-btn">Welt</a>
-            <a href="#ausruestung" class="wiki-quick-btn">Ausrüstung</a>
-            <a href="#loot" class="wiki-quick-btn">Loot &amp; Ressourcen</a>
-            <a href="#item/world_adminbase_central_01" class="wiki-quick-btn">Safezone</a>
-            <a href="#baumenue" class="wiki-quick-btn">Basenbau (Taste B)</a>
-            <a href="#pvp" class="wiki-quick-btn">PvP</a>
-            <a href="#ueberleben" class="wiki-quick-btn">&Uuml;berleben</a>
-        </nav>
-
-        <aside class="wiki-lead-reference" aria-labelledby="wikiLeadReferenceTitle">
-            <div>
-                <p class="wiki-kicker">Treffpunkt in der Mitte der Karte</p>
-                <h2 id="wikiLeadReferenceTitle">Die Safezone</h2>
-                <p>Von jedem Tor f&uuml;hrt eine Stra&szlig;e zum Kreisel mit der ZH-Fahne. Am Lagerfeuer im Startbereich findest du Auftragsbrett, Funkerin, Boxring und Schie&szlig;stand, am Handelsplatz alle H&auml;ndler. Dazu kommen Schlie&szlig;f&auml;cher, Medizinstation im Krankenhaus und Friseur.</p>
-                <p class="wiki-lead-reference-note">Im Spiel · Das Bild im Eintrag ist ein &auml;lteres Planungsbild</p>
+        <!-- Übersicht: eine Navigation für Katalog und Anleitungen -->
+        <nav class="wiki-quick-nav wiki-overview" aria-label="Wiki-Navigation">
+            <div class="wiki-overview-group">
+                <span class="wiki-overview-label">Nachschlagen</span>
+                <a href="#katalog" class="wiki-quick-btn active" aria-current="location">Alles</a>
+                <a href="#bausystem" class="wiki-quick-btn">Bausystem</a>
+                <a href="#welt" class="wiki-quick-btn">Welt</a>
+                <a href="#ausruestung" class="wiki-quick-btn">Ausrüstung</a>
+                <a href="#loot" class="wiki-quick-btn">Beute &amp; Rohstoffe</a>
             </div>
-            <a class="wiki-ref-link" href="#item/world_adminbase_central_01">Safezone im Katalog ansehen <span aria-hidden="true">&rarr;</span></a>
-        </aside>
+            <div class="wiki-overview-group">
+                <span class="wiki-overview-label">Anleitungen</span>
+                <a href="#item/world_adminbase_central_01" class="wiki-quick-btn">Handelsdistrikt</a>
+                <a href="#baumenue" class="wiki-quick-btn">Basenbau (Taste B)</a>
+                <a href="#pvp" class="wiki-quick-btn">PvP</a>
+                <a href="#ueberleben" class="wiki-quick-btn">&Uuml;berleben</a>
+            </div>
+        </nav>
 
         <p class="wiki-language-note" id="wikiLanguageNote" hidden lang="en">Catalogue entries and design notes are currently in German. Navigation, search controls and visitor statistics are available in English.</p>
         <!-- Katalog -->
         <div id="rezepte" class="wiki-catalog" data-i18n-ignore>
             <span class="section-title" id="katalog">DER KATALOG</span>
             <h2 id="wikiCatalogTitle" tabindex="-1">Wissen f&uuml;r die Zombieh&ouml;lle</h2>
-<p class="wiki-catalog-intro">Bauteile aus dem Baumenü, Orte und Gebäude der Welt, Ausrüstung und Rohstoffe. Alle Werte stammen aus dem Spielcode, Stand v134-21.</p>
+<p class="wiki-catalog-intro">Bauteile aus dem Baumenü, Orte und Gebäude der Welt, Ausrüstung und Rohstoffe. Alle Werte stammen aus dem Spiel.</p>
 
         <div class="wiki-filter-wrapper">
             <div class="wiki-search-container" role="search"><label class="wiki-sr-only" for="wikiSearchInput">Wiki durchsuchen</label>
-                <input type="search" id="wikiSearchInput" class="wiki-search-input" placeholder="Name, Material, Munition oder Referenz suchen" autocomplete="off">
+                <input type="search" id="wikiSearchInput" class="wiki-search-input" placeholder="Name, Material oder Munition suchen" autocomplete="off">
                 <button type="button" id="wikiClearSearch" class="wiki-clear-search" hidden>Suche l&ouml;schen</button><span id="wikiResultCount" class="wiki-result-count" role="status" aria-live="polite">Katalog wird geladen &hellip;</span>
             </div>
 
@@ -210,12 +198,12 @@
 <div><dt>Oberteil</dt><dd>Lederjacke, Jagdjacke, Tarnjacke</dd></div><div><dt>Hose</dt><dd>Tarnhose, Schneehose</dd></div><div><dt>Weste</dt><dd>R&uuml;stungspunkte vor dem Leben</dd></div>
 <div><dt>Helm</dt><dd>15 % weniger Schaden von Spielern</dd></div><div><dt>Rucksack</dt><dd>mehr Pl&auml;tze im Inventar</dd></div><div><dt>Schuhe</dt><dd>Kampfstiefel</dd></div></dl>
 <a class="wiki-ref-link" href="#ausruestung">Ausr&uuml;stung im Katalog</a></details></div>
-<details class="wiki-guide" id="bauleitfaden"><summary>Basenbau <span>Baumenü, Stockwerke, Ausbau, Abreißen und alle Karten (Stand v134-21)</span></summary>
+<details class="wiki-guide" id="bauleitfaden"><summary>Basenbau <span>Baumenü, Stockwerke, Ausbau, Abreißen und alle Karten</span></summary>
         <div id="baumenue" class="baumenue-master-section">
             <div class="baumenue-header">
-                <span class="baumenue-kicker"><i class="fa-solid fa-hammer"></i> BASENBAU · STAND v134-21</span>
+                <span class="baumenue-kicker"><i class="fa-solid fa-hammer"></i> BASENBAU</span>
                 <h3>Das Baumenü (Taste B)</h3>
-                <p>Das Baumenü hat 92 Karten in 6 Reitern. Alle Kosten unten stammen aus dem Spielcode von v134-21.</p>
+                <p>Das Baumenü hat 92 Karten in 6 Reitern. Alle Kosten unten stammen aus dem Spiel.</p>
             </div>
 
             <div class="baumenue-subheading"><i class="fa-solid fa-list-check"></i><span>1. Das Wichtigste</span></div>
@@ -240,12 +228,12 @@
                 <li><strong>Licht ohne Strom:</strong> Petroleumlampe, Kerzen, Laterne und Feuertonne. Die Feuertonne braucht Holz und wärmt wie das Lagerfeuer.</li>
                 <li><strong>Werkstätten:</strong> Schmelzofen, Betonmischer, Nähtisch und Räucherofen. Der Schmelzofen schmilzt Schrott und Erz zu Metall. Die Werkbank stellt jetzt auch die Schaufel her.</li>
                 <li><strong>Rohstoffe:</strong> Schrott, Sand, Kies, Zement und Glas. Sand und Kies gräbst du mit der Schaufel. Neue Rezepte sind zum Beispiel Fenster mit Glas, Sandsäcke aus Sand und Lampen mit Glas.</li>
-                <li><strong>Beton</strong> als vierte Ausbaustufe nach Metall, mit Stahlbetonwand und Betontor.</li>
-                <li><strong>Wasser für die Basis:</strong> Wassertank und Wasserfilter stehen im Reiter VERSORGUNG. Der Wassertank fängt Regen auf, bis 40 Wasser. Neu sind Lagerdusche und Waschwanne. Die Regentonne sieht neu aus und hat jetzt Kollision.</li>
+                <li><strong>Beton</strong> als vierte Stufe nach Metall, mit Stahlbetonwand und Betontor.</li>
+                <li><strong>Wasser für die Basis:</strong> Wassertank und Wasserfilter stehen im Reiter VERSORGUNG. Der Wassertank fängt Regen auf, bis 40 Wasser. Neu sind Lagerdusche und Waschwanne. Die Regentonne sieht neu aus und du läufst nicht mehr hindurch.</li>
                 <li><strong>Clanbasisflagge:</strong> ein Banner in den Farben der Clan-Jacke.</li>
                 <li><strong>Bett:</strong> E am eigenen Bett gibt +10 Leben, auch online. Danach wartest du 5 Minuten. Die 10 Minuten gelten nur für das Krankenbett (+25 Leben).</li>
                 <li><strong><a class="wiki-ref-link" href="#item/build_wood_watchtower_01?category=bausystem&amp;sub=holz">Wachturm</a>:</strong> besteigbar, Plattform 3 m.</li>
-                <li>Werkbank, Lagerfeuer, Lampe und Fallen haben eine Aufgabe (siehe Tabellen). Zombies, die an Fallen oder Stacheldraht sterben, zählen für niemanden als Kill.</li>
+                <li>Werkbank, Lagerfeuer, Lampe und Fallen haben eine Aufgabe (siehe Tabellen). Zombies, die an Fallen oder Stacheldraht sterben, zählen für niemanden als Abschuss.</li>
             </ul>
 
             <div class="baumenue-subheading"><i class="fa-solid fa-table-cells"></i><span>3. Alle 92 Karten im Baumenü</span></div>
@@ -262,8 +250,8 @@
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_residential_corner_timber_01?category=bausystem&amp;sub=aussehen">Wohnhaus-Holzecke</a><br><small>Bild folgt</small></td><td>Holz 3, Nägel 2</td><td>Holzecke wie in den Wohnhäusern. Aussehen der Karte Holzwand, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_wood_wall_window_01?category=bausystem&amp;sub=holz">Fensterwand</a></td><td>Holz 3, Nägel 2, Glas 1</td><td>Wand mit Fenster für deine Basis. Aussehen mit V: Wohnhaus-Holzfensterwand. Ausbau mit U zur Steinfensterwand.</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_residential_window_timber_01?category=bausystem&amp;sub=aussehen">Wohnhaus-Holzfensterwand</a><br><small>Bild folgt</small></td><td>Holz 3, Nägel 2, Glas 1</td><td>Holzfensterwand wie in den Wohnhäusern. Aussehen der Karte Fensterwand, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_wood_door_01?category=bausystem&amp;sub=holz">Holztür</a></td><td>Holz 3, Nägel 2</td><td>Tür für deine Basis, du öffnest sie mit E. Mit L schließt du sie ab. Online öffnet L das Codeschloss: Das Schloss zahlst du einmal (1 Schloss), dann stellst du einen Code ein. Aussehen mit V: Offener Wohnhaus-Türrahmen. Ausbau mit U zur Stahltür.</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_residential_doorframe_timber_01?category=bausystem&amp;sub=aussehen">Offener Wohnhaus-Türrahmen</a><br><small>Bild folgt</small></td><td>Holz 3, Nägel 2</td><td>Offener Türrahmen wie in den Wohnhäusern. Aussehen der Karte Holztür, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_wood_door_01?category=bausystem&amp;sub=holz">Holztür</a></td><td>Holz 3, Nägel 2</td><td>Tür für deine Basis, du öffnest sie mit E. Mit L schließt du sie ab. Online öffnet L das Codeschloss: Das Schloss zahlst du einmal (1 Schloss), dann stellst du einen Code ein. Aussehen mit V: Wohnhaus-Türrahmen. Ausbau mit U zur Stahltür.</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_residential_doorframe_timber_01?category=bausystem&amp;sub=aussehen">Wohnhaus-Türrahmen</a><br><small>Bild folgt</small></td><td>Holz 3, Nägel 2</td><td>Offener Türrahmen wie in den Wohnhäusern. Aussehen der Karte Holztür, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_wood_stairs_01?category=bausystem&amp;sub=holz">Holztreppe</a></td><td>Holz 8, Nägel 4</td><td>Mit der Holztreppe baust du über dem Erdgeschoss noch zwei Stockwerke. Sie baut oben gleich das erste Bodenfeld mit. Du baust immer in dem Stockwerk, in dem deine Figur gerade steht.</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_wood_fence_01?category=bausystem&amp;sub=holz">Holzzaun</a></td><td>Holz 4, Nägel 2</td><td>Zaun für deine Basis. Auf den Zaun kannst du Stacheldraht setzen. Ausbau mit U zum Steinzaun.</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_wood_pillar_01?category=bausystem&amp;sub=holz">Holzpfeiler</a></td><td>Holz 3, Nägel 2</td><td>Pfeiler für deine Basis.</td></tr>
@@ -281,22 +269,22 @@
                 <table class="building-compare-table">
                     <thead><tr><th>Bauteil</th><th>Kosten</th><th>Was es tut</th></tr></thead>
                     <tbody>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_stone_floor_01?category=bausystem&amp;sub=stein">Steinboden</a></td><td>Stein 3</td><td>Boden für deine Basis. Aussehen mit V: Betonboden, Wohnhaus-Steinboden und Dienstgebäude-Fliesenboden. Jedes Aussehen hat eigene Kosten. Ausbau mit U zum Metallboden.</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_stone_floor_01?category=bausystem&amp;sub=stein">Steinboden</a></td><td>Stein 3</td><td>Boden für deine Basis. Aussehen mit V: Betonboden, Wohnhaus-Steinboden und Fliesenboden. Jedes Aussehen hat eigene Kosten. Ausbau mit U zum Metallboden.</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_concrete_floor_01?category=bausystem&amp;sub=aussehen">Betonboden</a><br><small>Bild folgt</small></td><td>Beton 2</td><td>Boden aus Beton. Aussehen der Karte Steinboden, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_residential_floor_stone_01?category=bausystem&amp;sub=aussehen">Wohnhaus-Steinboden</a><br><small>Bild folgt</small></td><td>Stein 3</td><td>Steinboden wie in den Wohnhäusern. Aussehen der Karte Steinboden, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_civic_floor_tile_01?category=bausystem&amp;sub=aussehen">Dienstgebäude-Fliesenboden</a><br><small>Bild folgt</small></td><td>Stein 3</td><td>Fliesenboden wie in Dienstgebäuden. Aussehen der Karte Steinboden, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_civic_floor_tile_01?category=bausystem&amp;sub=aussehen">Fliesenboden</a><br><small>Bild folgt</small></td><td>Stein 3</td><td>Fliesenboden wie in Ämtern und Wachen. Aussehen der Karte Steinboden, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_stone_foundation_01?category=bausystem&amp;sub=stein">Steinfundament</a></td><td>Stein 7, Ziegel 3</td><td>Fundament für deine Basis.</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_stone_wall_01?category=bausystem&amp;sub=stein">Steinwand</a></td><td>Stein 5, Ziegel 2</td><td>Wand für deine Basis. Aussehen mit V: Betonwand, Betonwandecke, Öffentliche Putzwand und Öffentliche Putz-/Steinecke. Jedes Aussehen hat eigene Kosten. Ausbau mit U zur Metallwand.</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_stone_wall_01?category=bausystem&amp;sub=stein">Steinwand</a></td><td>Stein 5, Ziegel 2</td><td>Wand für deine Basis. Aussehen mit V: Betonwand, Betonwandecke, Putzwand und Putzecke. Jedes Aussehen hat eigene Kosten. Ausbau mit U zur Metallwand.</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_concrete_wall_01?category=bausystem&amp;sub=aussehen">Betonwand</a><br><small>Bild folgt</small></td><td>Beton 4</td><td>Wand aus Beton. Aussehen der Karte Steinwand, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_concrete_wall_corner_01?category=bausystem&amp;sub=aussehen">Betonwandecke</a><br><small>Bild folgt</small></td><td>Beton 5</td><td>Wandecke aus Beton. Aussehen der Karte Steinwand, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_civic_wall_plaster_01?category=bausystem&amp;sub=aussehen">Öffentliche Putzwand</a><br><small>Bild folgt</small></td><td>Stein 5, Ziegel 2</td><td>Verputzte Wand wie an öffentlichen Gebäuden. Aussehen der Karte Steinwand, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_civic_corner_plaster_01?category=bausystem&amp;sub=aussehen">Öffentliche Putz-/Steinecke</a><br><small>Bild folgt</small></td><td>Stein 5, Ziegel 2</td><td>Verputzte Ecke wie an öffentlichen Gebäuden. Aussehen der Karte Steinwand, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_stone_wall_window_01?category=bausystem&amp;sub=stein">Steinfensterwand</a></td><td>Stein 6, Ziegel 3, Metall 1, Glas 1</td><td>Wand mit Fenster für deine Basis. Aussehen mit V: Öffentliche Fensterwand.</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_civic_window_plaster_01?category=bausystem&amp;sub=aussehen">Öffentliche Fensterwand</a><br><small>Bild folgt</small></td><td>Stein 6, Ziegel 3, Metall 1, Glas 1</td><td>Fensterwand wie an öffentlichen Gebäuden. Aussehen der Karte Steinfensterwand, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_civic_wall_plaster_01?category=bausystem&amp;sub=aussehen">Putzwand</a><br><small>Bild folgt</small></td><td>Stein 5, Ziegel 2</td><td>Verputzte Wand wie an öffentlichen Gebäuden. Aussehen der Karte Steinwand, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_civic_corner_plaster_01?category=bausystem&amp;sub=aussehen">Putzecke</a><br><small>Bild folgt</small></td><td>Stein 5, Ziegel 2</td><td>Verputzte Ecke wie an öffentlichen Gebäuden. Aussehen der Karte Steinwand, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_stone_wall_window_01?category=bausystem&amp;sub=stein">Steinfensterwand</a></td><td>Stein 6, Ziegel 3, Metall 1, Glas 1</td><td>Wand mit Fenster für deine Basis. Aussehen mit V: Putzwand mit Fenster.</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_civic_window_plaster_01?category=bausystem&amp;sub=aussehen">Putzwand mit Fenster</a><br><small>Bild folgt</small></td><td>Stein 6, Ziegel 3, Metall 1, Glas 1</td><td>Fensterwand wie an öffentlichen Gebäuden. Aussehen der Karte Steinfensterwand, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_stone_pillar_01?category=bausystem&amp;sub=stein">Steinpfeiler</a></td><td>Stein 6, Ziegel 3</td><td>Pfeiler für deine Basis.</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_stone_roof_01?category=bausystem&amp;sub=stein">Steindach</a></td><td>Stein 7, Ziegel 4</td><td>Dach für deine Basis, über deiner eigenen Figur wird es ausgeblendet. Aussehen mit V: Wohnhaus-Schieferdach und Öffentliches Flachdach.</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_stone_roof_01?category=bausystem&amp;sub=stein">Steindach</a></td><td>Stein 7, Ziegel 4</td><td>Dach für deine Basis, über deiner eigenen Figur wird es ausgeblendet. Aussehen mit V: Wohnhaus-Schieferdach und Flachdach.</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_residential_roof_slate_01?category=bausystem&amp;sub=aussehen">Wohnhaus-Schieferdach</a><br><small>Bild folgt</small></td><td>Stein 7, Ziegel 4</td><td>Schieferdach wie auf den Wohnhäusern. Aussehen der Karte Steindach, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_civic_roof_bitumen_01?category=bausystem&amp;sub=aussehen">Öffentliches Flachdach</a><br><small>Bild folgt</small></td><td>Stein 7, Ziegel 4</td><td>Flachdach wie auf öffentlichen Gebäuden. Aussehen der Karte Steindach, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_civic_roof_bitumen_01?category=bausystem&amp;sub=aussehen">Flachdach</a><br><small>Bild folgt</small></td><td>Stein 7, Ziegel 4</td><td>Flachdach wie auf öffentlichen Gebäuden. Aussehen der Karte Steindach, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_stone_fence_01?category=bausystem&amp;sub=stein">Steinzaun</a></td><td>Stein 5, Ziegel 2</td><td>Zaun für deine Basis. Auf den Zaun kannst du Stacheldraht setzen. Ausbau mit U zum Metallzaun.</td></tr>
                     </tbody>
                 </table>
@@ -328,12 +316,12 @@
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_sandbag_corner_01?category=bausystem&amp;sub=abwehr">Sandsackecke</a></td><td>Leerer Sandsack 6, Sand 6</td><td>Ecke aus Sandsäcken für deine Basis.</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_metal_fence_corner_01?category=bausystem&amp;sub=abwehr">Metallzaunecke</a></td><td>Metall 9, Draht 4</td><td>Ecke für den Metallzaun.</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_concrete_barrier_01?category=bausystem&amp;sub=abwehr">Betonbarriere</a></td><td>Beton 4, Metall 1</td><td>Sperre aus Beton für deine Basis.</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_hesco_short_01?category=bausystem&amp;sub=abwehr">HESCO-Kurzsegment</a></td><td>Stoff 3, Sand 3, Metall 2, Draht 2</td><td>Kurzes HESCO-Teil als Sperre.</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_hesco_wall_01?category=bausystem&amp;sub=abwehr">HESCO-Wand</a></td><td>Stoff 6, Sand 6, Metall 4, Draht 4</td><td>HESCO-Sperre, 2 Felder breit.</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_hesco_reinforced_01?category=bausystem&amp;sub=abwehr">HESCO-Verstärkung</a></td><td>Stoff 12, Sand 12, Metall 8, Draht 8</td><td>HESCO-Sperre, 2 Felder breit und doppelt hoch.</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_hesco_corner_01?category=bausystem&amp;sub=abwehr">HESCO-Ecke</a></td><td>Stoff 21, Sand 21, Metall 14, Draht 14</td><td>HESCO-Ecke, 4 mal 4 Felder.</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/trap_spike_01?category=bausystem&amp;sub=abwehr">Stachelfalle</a></td><td>Holz 3, Metall 2, Nägel 3</td><td>Hält einen Zombie 3 Sekunden fest und nimmt ihm 50 % Leben. Nach 5 Zombies ist sie stumpf, E spannt sie mit 2 Nägeln neu. Zombies, die an Fallen sterben, zählen für niemanden als Kill.</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/trap_wire_01?category=bausystem&amp;sub=abwehr">Drahtfalle</a></td><td>Draht 4, Metall 1</td><td>Zombies darin werden 10 Sekunden halb so schnell und verlieren 10 % Leben. Zombies, die an Fallen sterben, zählen für niemanden als Kill.</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_hesco_short_01?category=bausystem&amp;sub=abwehr">Kurze Sandkorbwand</a></td><td>Stoff 3, Sand 3, Metall 2, Draht 2</td><td>Kurzes Stück Sandkorbwand als Sperre.</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_hesco_wall_01?category=bausystem&amp;sub=abwehr">Sandkorbwand</a></td><td>Stoff 6, Sand 6, Metall 4, Draht 4</td><td>Sperre aus Sandkörben, 2 Felder breit.</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_hesco_reinforced_01?category=bausystem&amp;sub=abwehr">Verstärkte Sandkorbwand</a></td><td>Stoff 12, Sand 12, Metall 8, Draht 8</td><td>Sperre aus Sandkörben, 2 Felder breit und doppelt hoch.</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_hesco_corner_01?category=bausystem&amp;sub=abwehr">Sandkorbecke</a></td><td>Stoff 21, Sand 21, Metall 14, Draht 14</td><td>Ecke aus Sandkörben, 4 mal 4 Felder.</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/trap_spike_01?category=bausystem&amp;sub=abwehr">Stachelfalle</a></td><td>Holz 3, Metall 2, Nägel 3</td><td>Hält einen Zombie 3 Sekunden fest und nimmt ihm 50 % Leben. Nach 5 Zombies ist sie stumpf, E spannt sie mit 2 Nägeln neu. Zombies, die an Fallen sterben, zählen für niemanden als Abschuss.</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/trap_wire_01?category=bausystem&amp;sub=abwehr">Drahtfalle</a></td><td>Draht 4, Metall 1</td><td>Zombies darin werden 10 Sekunden halb so schnell und verlieren 10 % Leben. Zombies, die an Fallen sterben, zählen für niemanden als Abschuss.</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_barbed_wire_01?category=bausystem&amp;sub=abwehr">Stacheldraht</a></td><td>Draht 2, Metall 1</td><td>Rolle, die du auf einen Holz-, Stein- oder Metallzaun setzt. Zombies am Draht (bis 1,3 m) werden halb so schnell und verlieren alle 2 Sekunden 15 % ihres Lebens.</td></tr>
                     </tbody>
                 </table>
@@ -385,7 +373,7 @@
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_camp_shower_01?category=bausystem&amp;sub=aussehen">Lagerdusche</a><br><small>Bild folgt</small></td><td>Holz 6, Stoff 2, Metall 1</td><td>Dusche im Lagerstil. Aussehen der Karte Dusche, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_military_interior_washbasin_01?category=bausystem&amp;sub=einrichtung">Waschbecken</a></td><td>Metall 4, Draht 1</td><td>Waschen macht dich etwas sauberer, die Dusche ganz. Aussehen mit V: Waschwanne.</td></tr>
                         <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/build_wash_tub_01?category=bausystem&amp;sub=aussehen">Waschwanne</a><br><small>Bild folgt</small></td><td>Holz 3, Metall 2</td><td>Waschwanne aus Holz und Metall. Aussehen der Karte Waschbecken, du wählst es mit V beim Setzen (am Handy DREHEN).</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_military_interior_rug_01?category=bausystem&amp;sub=einrichtung">Bodenläufer</a></td><td>Stoff 4</td><td>Bodenläufer für deine Basis.</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/world_military_interior_rug_01?category=bausystem&amp;sub=einrichtung">Teppichläufer</a></td><td>Stoff 4</td><td>Teppichläufer für deine Basis.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -399,17 +387,17 @@
                         <tr><td class="col-feature">Holzwand</td><td><a class="wiki-ref-link" href="#item/world_residential_wall_timber_01?category=bausystem&amp;sub=aussehen">Wohnhaus-Holzwand</a></td><td>Holz 3, Nägel 2</td></tr>
                         <tr><td class="col-feature">Holzwand</td><td><a class="wiki-ref-link" href="#item/world_residential_corner_timber_01?category=bausystem&amp;sub=aussehen">Wohnhaus-Holzecke</a></td><td>Holz 3, Nägel 2</td></tr>
                         <tr><td class="col-feature">Fensterwand</td><td><a class="wiki-ref-link" href="#item/world_residential_window_timber_01?category=bausystem&amp;sub=aussehen">Wohnhaus-Holzfensterwand</a></td><td>Holz 3, Nägel 2, Glas 1</td></tr>
-                        <tr><td class="col-feature">Holztür</td><td><a class="wiki-ref-link" href="#item/world_residential_doorframe_timber_01?category=bausystem&amp;sub=aussehen">Offener Wohnhaus-Türrahmen</a></td><td>Holz 3, Nägel 2</td></tr>
+                        <tr><td class="col-feature">Holztür</td><td><a class="wiki-ref-link" href="#item/world_residential_doorframe_timber_01?category=bausystem&amp;sub=aussehen">Wohnhaus-Türrahmen</a></td><td>Holz 3, Nägel 2</td></tr>
                         <tr><td class="col-feature">Steinboden</td><td><a class="wiki-ref-link" href="#item/build_concrete_floor_01?category=bausystem&amp;sub=aussehen">Betonboden</a></td><td>Beton 2</td></tr>
                         <tr><td class="col-feature">Steinboden</td><td><a class="wiki-ref-link" href="#item/world_residential_floor_stone_01?category=bausystem&amp;sub=aussehen">Wohnhaus-Steinboden</a></td><td>Stein 3</td></tr>
-                        <tr><td class="col-feature">Steinboden</td><td><a class="wiki-ref-link" href="#item/world_civic_floor_tile_01?category=bausystem&amp;sub=aussehen">Dienstgebäude-Fliesenboden</a></td><td>Stein 3</td></tr>
+                        <tr><td class="col-feature">Steinboden</td><td><a class="wiki-ref-link" href="#item/world_civic_floor_tile_01?category=bausystem&amp;sub=aussehen">Fliesenboden</a></td><td>Stein 3</td></tr>
                         <tr><td class="col-feature">Steinwand</td><td><a class="wiki-ref-link" href="#item/build_concrete_wall_01?category=bausystem&amp;sub=aussehen">Betonwand</a></td><td>Beton 4</td></tr>
                         <tr><td class="col-feature">Steinwand</td><td><a class="wiki-ref-link" href="#item/build_concrete_wall_corner_01?category=bausystem&amp;sub=aussehen">Betonwandecke</a></td><td>Beton 5</td></tr>
-                        <tr><td class="col-feature">Steinwand</td><td><a class="wiki-ref-link" href="#item/world_civic_wall_plaster_01?category=bausystem&amp;sub=aussehen">Öffentliche Putzwand</a></td><td>Stein 5, Ziegel 2</td></tr>
-                        <tr><td class="col-feature">Steinwand</td><td><a class="wiki-ref-link" href="#item/world_civic_corner_plaster_01?category=bausystem&amp;sub=aussehen">Öffentliche Putz-/Steinecke</a></td><td>Stein 5, Ziegel 2</td></tr>
-                        <tr><td class="col-feature">Steinfensterwand</td><td><a class="wiki-ref-link" href="#item/world_civic_window_plaster_01?category=bausystem&amp;sub=aussehen">Öffentliche Fensterwand</a></td><td>Stein 6, Ziegel 3, Metall 1, Glas 1</td></tr>
+                        <tr><td class="col-feature">Steinwand</td><td><a class="wiki-ref-link" href="#item/world_civic_wall_plaster_01?category=bausystem&amp;sub=aussehen">Putzwand</a></td><td>Stein 5, Ziegel 2</td></tr>
+                        <tr><td class="col-feature">Steinwand</td><td><a class="wiki-ref-link" href="#item/world_civic_corner_plaster_01?category=bausystem&amp;sub=aussehen">Putzecke</a></td><td>Stein 5, Ziegel 2</td></tr>
+                        <tr><td class="col-feature">Steinfensterwand</td><td><a class="wiki-ref-link" href="#item/world_civic_window_plaster_01?category=bausystem&amp;sub=aussehen">Putzwand mit Fenster</a></td><td>Stein 6, Ziegel 3, Metall 1, Glas 1</td></tr>
                         <tr><td class="col-feature">Steindach</td><td><a class="wiki-ref-link" href="#item/world_residential_roof_slate_01?category=bausystem&amp;sub=aussehen">Wohnhaus-Schieferdach</a></td><td>Stein 7, Ziegel 4</td></tr>
-                        <tr><td class="col-feature">Steindach</td><td><a class="wiki-ref-link" href="#item/world_civic_roof_bitumen_01?category=bausystem&amp;sub=aussehen">Öffentliches Flachdach</a></td><td>Stein 7, Ziegel 4</td></tr>
+                        <tr><td class="col-feature">Steindach</td><td><a class="wiki-ref-link" href="#item/world_civic_roof_bitumen_01?category=bausystem&amp;sub=aussehen">Flachdach</a></td><td>Stein 7, Ziegel 4</td></tr>
                         <tr><td class="col-feature">Dusche</td><td><a class="wiki-ref-link" href="#item/build_camp_shower_01?category=bausystem&amp;sub=aussehen">Lagerdusche</a></td><td>Holz 6, Stoff 2, Metall 1</td></tr>
                         <tr><td class="col-feature">Waschbecken</td><td><a class="wiki-ref-link" href="#item/build_wash_tub_01?category=bausystem&amp;sub=aussehen">Waschwanne</a></td><td>Holz 3, Metall 2</td></tr>
                         <tr><td class="col-feature">Ausbau aus Metallwand</td><td><a class="wiki-ref-link" href="#item/build_reinforced_concrete_wall_01?category=bausystem&amp;sub=aussehen">Stahlbetonwand</a></td><td>Beton 6, Metall 2</td></tr>
@@ -422,10 +410,10 @@
             <div class="wiki-media wiki-media-empty"><span>Bild wird nachgereicht</span></div>
         </div>
 </details>
-<details class="wiki-guide" id="pvp"><summary>PvP <span>Kampf zwischen Spielern, Waffen und Rüstung (Stand v134-21)</span></summary>
+<details class="wiki-guide" id="pvp"><summary>PvP <span>Kampf zwischen Spielern, Waffen und Rüstung</span></summary>
         <div class="baumenue-master-section">
             <div class="baumenue-header">
-                <span class="baumenue-kicker"><i class="fa-solid fa-crosshairs"></i> PVP · STAND v134-21</span>
+                <span class="baumenue-kicker"><i class="fa-solid fa-crosshairs"></i> PVP</span>
                 <h3>PvP: Kampf zwischen Spielern</h3>
                 <p>PvP ist für jeden zuerst aus. Schaden zwischen Spielern gibt es nur, wenn beide es eingeschaltet haben.</p>
             </div>
@@ -433,38 +421,38 @@
             <div class="baumenue-subheading"><i class="fa-solid fa-toggle-on"></i><span>1. PvP an und aus</span></div>
             <ul class="wiki-guide-list">
                 <li>Den Schalter findest du im <strong>Charakterfenster</strong>. Am PC öffnest du es mit <strong>K</strong>. Am Handy: MENÜ, CHARAKTER, rechts unter WERTE der Knopf <strong>PVP EINSCHALTEN</strong> oder <strong>PVP AUSSCHALTEN</strong>. Das geht nur online und nur in der <a class="wiki-ref-link" href="#item/world_adminbase_central_01">Safezone</a>. Die Wahl bleibt nach dem Ausloggen gespeichert.</li>
-                <li>Schaden zwischen zwei Spielern gibt es nur, wenn <strong>beide PvP an</strong> haben und beide draußen sind: nicht in der Safezone, nicht im Umkreis von 50 m um ein Safezone-Tor, nicht im Fahrzeug.</li>
+                <li>Schaden zwischen zwei Spielern gibt es nur, wenn <strong>beide PvP an</strong> haben und beide draußen sind: nicht im Handelsdistrikt, nicht im Umkreis von 50 m um ein Tor des Handelsdistrikts, nicht im Fahrzeug.</li>
                 <li><strong>Gruppe und Clan</strong> treffen sich nie gegenseitig.</li>
-                <li><strong>Schutz:</strong> 30 Sekunden nach dem Verlassen der Safezone und nach dem Einloggen. Wer im Schutz selbst angreift, beendet ihn.</li>
+                <li><strong>Schutz:</strong> 30 Sekunden nach dem Verlassen des Handelsdistrikts und nach dem Einloggen. Wer im Schutz selbst angreift, beendet ihn.</li>
                 <li>Spieler mit PvP an haben einen roten Namen mit „PvP“, im Schutz einen blauen Ring. Oben rechts steht der eigene Zustand, zum Beispiel „PvP AN · Schutz 19 s“.</li>
             </ul>
 
-            <div class="baumenue-subheading"><i class="fa-solid fa-gun"></i><span>2. Waffen: Schaden, Abklingzeit und Reichweite</span></div>
+            <div class="baumenue-subheading"><i class="fa-solid fa-gun"></i><span>2. Waffen: Schaden, Pause zwischen Angriffen und Reichweite</span></div>
             <p>Die Werte gelten gegen Zombies und gegen Spieler gleich. Deckung hält Kugeln auf.</p>
             <div class="comparison-wrap" role="region" aria-label="Waffenwerte" tabindex="0">
                 <table class="building-compare-table">
-                    <thead><tr><th>Waffe</th><th>Schaden</th><th>Abklingzeit</th><th>Reichweite</th></tr></thead>
+                    <thead><tr><th>Waffe</th><th>Schaden</th><th>Pause</th><th>Reichweite</th></tr></thead>
                     <tbody>
-                        <tr><td class="col-feature">Faust</td><td>8</td><td>700 ms</td><td>1,5 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/melee_knife_survival_01?category=ausruestung&amp;sub=waffen">Kampfmesser</a></td><td>25</td><td>600 ms</td><td>1,5 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/melee_baton_01?category=ausruestung&amp;sub=waffen">Schlagstock</a></td><td>20</td><td>800 ms</td><td>1,9 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/melee_machete_01?category=ausruestung&amp;sub=waffen">Machete</a></td><td>32</td><td>750 ms</td><td>1,75 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/melee_sword_01?category=ausruestung&amp;sub=waffen">Schwert</a></td><td>40</td><td>1000 ms</td><td>2,25 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/tool_sledgehammer_01?category=ausruestung&amp;sub=werkzeuge">Hammer</a></td><td>30</td><td>1200 ms</td><td>1,9 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/tool_axe_wood_01?category=ausruestung&amp;sub=werkzeuge">Axt</a></td><td>35</td><td>1200 ms, gegen Zombies 800 ms</td><td>2 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/tool_pickaxe_01?category=ausruestung&amp;sub=werkzeuge">Spitzhacke</a></td><td>30</td><td>1300 ms</td><td>2 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/tool_chainsaw_01?category=ausruestung&amp;sub=werkzeuge">Motorsäge</a></td><td>45</td><td>500 ms, braucht Benzin</td><td>1,9 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/pistol_9mm_01?category=ausruestung&amp;sub=waffen">G17</a></td><td>40</td><td>500 ms</td><td>11,25 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/pistol_p30_01?category=ausruestung&amp;sub=waffen">P30</a></td><td>40</td><td>450 ms</td><td>11,25 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/pistol_ppk_01?category=ausruestung&amp;sub=waffen">PPK</a></td><td>30</td><td>350 ms</td><td>9 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/pistol_revolver_357_01?category=ausruestung&amp;sub=waffen">Schwere Pistole</a></td><td>55</td><td>700 ms</td><td>11,25 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/smg_suppressed_01?category=ausruestung&amp;sub=waffen">MP5</a></td><td>25</td><td>100 ms, Dauerfeuer</td><td>14 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/rifle_akm_01?category=ausruestung&amp;sub=waffen">AKM</a></td><td>30</td><td>120 ms, Dauerfeuer</td><td>17,5 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/rifle_assault_mil_01?category=ausruestung&amp;sub=waffen">Sturmgewehr</a></td><td>28</td><td>110 ms, Dauerfeuer</td><td>17,5 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/rifle_g3_01?category=ausruestung&amp;sub=waffen">G3</a></td><td>38</td><td>160 ms, Dauerfeuer</td><td>17,5 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/rifle_dmr_01?category=ausruestung&amp;sub=waffen">SVD</a></td><td>95</td><td>1600 ms</td><td>25 m</td></tr>
-                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/rifle_sniper_legendary_01?category=ausruestung&amp;sub=waffen">Legendary Scharfschütze</a></td><td>130</td><td>1800 ms</td><td>30 m</td></tr>
-                        <tr><td class="col-feature">Fahrzeug-MG</td><td>30</td><td>95 ms, Dauerfeuer</td><td>22,5 m</td></tr>
+                        <tr><td class="col-feature">Faust</td><td>8</td><td>0,7 s</td><td>1,5 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/melee_knife_survival_01?category=ausruestung&amp;sub=waffen">Kampfmesser</a></td><td>25</td><td>0,6 s</td><td>1,5 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/melee_baton_01?category=ausruestung&amp;sub=waffen">Schlagstock</a></td><td>20</td><td>0,8 s</td><td>1,9 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/melee_machete_01?category=ausruestung&amp;sub=waffen">Machete</a></td><td>32</td><td>0,75 s</td><td>1,75 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/melee_sword_01?category=ausruestung&amp;sub=waffen">Schwert</a></td><td>40</td><td>1 s</td><td>2,25 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/tool_sledgehammer_01?category=ausruestung&amp;sub=werkzeuge">Hammer</a></td><td>30</td><td>1,2 s</td><td>1,9 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/tool_axe_wood_01?category=ausruestung&amp;sub=werkzeuge">Axt</a></td><td>35</td><td>1,2 s, gegen Zombies 0,8 s</td><td>2 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/tool_pickaxe_01?category=ausruestung&amp;sub=werkzeuge">Spitzhacke</a></td><td>30</td><td>1,3 s</td><td>2 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/tool_chainsaw_01?category=ausruestung&amp;sub=werkzeuge">Motorsäge</a></td><td>45</td><td>0,5 s, braucht Benzin</td><td>1,9 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/pistol_9mm_01?category=ausruestung&amp;sub=waffen">G17</a></td><td>40</td><td>0,5 s</td><td>11,25 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/pistol_p30_01?category=ausruestung&amp;sub=waffen">P30</a></td><td>40</td><td>0,45 s</td><td>11,25 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/pistol_ppk_01?category=ausruestung&amp;sub=waffen">PPK</a></td><td>30</td><td>0,35 s</td><td>9 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/pistol_revolver_357_01?category=ausruestung&amp;sub=waffen">Schwere Pistole</a></td><td>55</td><td>0,7 s</td><td>11,25 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/smg_suppressed_01?category=ausruestung&amp;sub=waffen">MP5</a></td><td>25</td><td>0,1 s, Dauerfeuer</td><td>14 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/rifle_akm_01?category=ausruestung&amp;sub=waffen">AKM</a></td><td>30</td><td>0,12 s, Dauerfeuer</td><td>17,5 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/rifle_assault_mil_01?category=ausruestung&amp;sub=waffen">Sturmgewehr</a></td><td>28</td><td>0,11 s, Dauerfeuer</td><td>17,5 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/rifle_g3_01?category=ausruestung&amp;sub=waffen">G3</a></td><td>38</td><td>0,16 s, Dauerfeuer</td><td>17,5 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/rifle_dmr_01?category=ausruestung&amp;sub=waffen">SVD</a></td><td>95</td><td>1,6 s</td><td>25 m</td></tr>
+                        <tr><td class="col-feature"><a class="wiki-ref-link" href="#item/rifle_sniper_legendary_01?category=ausruestung&amp;sub=waffen">Legendäres Scharfschützengewehr</a></td><td>130</td><td>1,8 s</td><td>30 m</td></tr>
+                        <tr><td class="col-feature">Fahrzeug-MG</td><td>30</td><td>0,095 s, Dauerfeuer</td><td>22,5 m</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -474,7 +462,7 @@
                 <li>Ein <strong>Helm</strong> (Helm, Militärhelm, Schutzhelm, Ritterhelm) nimmt gegen Spieler 15 % des Schadens ab.</li>
                 <li>Eine <strong>Weste</strong> gibt Rüstungspunkte vor dem Leben. Ein Treffer zieht zuerst Rüstung ab, erst der Rest geht aufs Leben. Das gilt gegen Zombies und Spieler gleich. Ohne Weste hast du keine Rüstung.</li>
                 <li>Höchstwerte: <a class="wiki-ref-link" href="#item/vest_tactical_01?category=ausruestung&amp;sub=schutz">Schutzweste</a> 100, <a class="wiki-ref-link" href="#item/vest_military_01?category=ausruestung&amp;sub=schutz">Militärweste</a> 150, <a class="wiki-ref-link" href="#item/vest_kevlar_tactical_01?category=ausruestung&amp;sub=schutz">Taktische Rüstung</a> 200, <a class="wiki-ref-link" href="#item/armor_knight_01?category=ausruestung&amp;sub=schutz">Ritterharnisch</a> 150 (vorläufig). Militärweste, Taktische Rüstung und Ritterharnisch verhindern, dass eine Blutung anfängt, solange Rüstung übrig ist.</li>
-                <li>Eine leere Weste bleibt angezogen. Die Werkstatt der Safezone repariert sie für 50 Cent je fehlendem Punkt, aufgerundet auf ganze Dollar. Schutzweste und Militärweste behalten nach dem Abmelden ihren Stand. Eine gekaufte Weste ist voll.</li>
+                <li>Eine leere Weste bleibt angezogen. Der Schmied im Handelsdistrikt repariert sie für 50 Cent je fehlendem Punkt, aufgerundet auf ganze Dollar. Schutzweste und Militärweste behalten nach dem Abmelden ihren Stand. Eine gekaufte Weste ist voll.</li>
                 <li>Ein <strong>Schild</strong> hält einen Teil eines Treffers von vorn ab: <a class="wiki-ref-link" href="#item/shield_riot_01?category=ausruestung&amp;sub=schutz">Einsatzschild</a> 55 %, <a class="wiki-ref-link" href="#item/shield_round_01?category=ausruestung&amp;sub=schutz">Rundschild</a> 40 %. Er geht nur mit Kampfmesser, Machete, Schwert, Schlagstock oder Hammer.</li>
             </ul>
 
@@ -482,7 +470,7 @@
             <ul class="wiki-guide-list">
                 <li>Die Todesbeute gehört 5 Minuten lang nur dem Toten und seiner Gruppe, danach jedem.</li>
                 <li>Danach <strong>10 Minuten PvP-Ruhe</strong>: kein Schaden nehmen und keinen geben.</li>
-                <li>Für einen Spieler-Kill gibt es keine Punkte, und er zählt nicht als Zombie-Kill.</li>
+                <li>Für einen Spieler-Abschuss gibt es keine Punkte, und er zählt nicht als Zombie-Abschuss.</li>
             </ul>
 
             <div class="baumenue-subheading"><i class="fa-solid fa-person-running"></i><span>5. Kampf und Abmelden</span></div>
@@ -495,17 +483,17 @@
 
             <div class="baumenue-subheading"><i class="fa-solid fa-user-shield"></i><span>6. Wachposten und Wachen</span></div>
             <ul class="wiki-guide-list">
-                <li><strong>Turmwachen der Safezone</strong> schießen auf Zombies in der Safezone und bis 30 Felder davor, Reichweite 34 m, ein Schuss alle 0,9 Sekunden. Dazu gibt es den Werkschutz am Steinbruch Ost und die Wachen der Militärbasis Ost. Zombies, die Wachen töten, bringen Spielern nichts.</li>
-                <li>Die Wachen auf ihren Posten (Safezone, Militärbasis Ost, Werkschutz am Steinbruch Ost) haben 100 Leben und lassen sich <strong>nur mit PvP an</strong> angreifen, an denselben Orten wie Spieler. Die Streifen in der Safezone sind nicht angreifbar.</li>
-                <li>Wer eine Wache trifft, ist <strong>5 Minuten gesucht</strong>: Jede Wache in 100 m, die ihn sieht, schießt zurück (15 Schaden je Schuss), und die Torwache lässt ihn nicht in die Safezone. Der Tod beendet die Fahndung.</li>
-                <li>Eine getötete Wache bringt keine Beute und keine Punkte und kostet <strong>50 Militär-Ruf</strong>. Sie ist nach 10 Minuten wieder auf dem Posten, an der Safezone nach 5 Minuten.</li>
+                <li><strong>Turmwachen des Handelsdistrikts</strong> schießen auf Zombies im Handelsdistrikt und bis 30 Felder davor, Reichweite 34 m, ein Schuss alle 0,9 Sekunden. Dazu gibt es den Werkschutz am Steinbruch Ost und die Wachen der Militärbasis Ost. Zombies, die Wachen töten, bringen Spielern nichts.</li>
+                <li>Die Wachen auf ihren Posten (Handelsdistrikt, Militärbasis Ost, Werkschutz am Steinbruch Ost) haben 100 Leben und lassen sich <strong>nur mit PvP an</strong> angreifen, an denselben Orten wie Spieler. Die Streifen im Handelsdistrikt sind nicht angreifbar.</li>
+                <li>Wer eine Wache trifft, ist <strong>5 Minuten gesucht</strong>: Jede Wache in 100 m, die ihn sieht, schießt zurück (15 Schaden je Schuss), und die Torwache lässt ihn nicht in den Handelsdistrikt. Der Tod beendet die Fahndung.</li>
+                <li>Eine getötete Wache bringt keine Beute und keine Punkte und kostet <strong>50 Militär-Ruf</strong>. Sie ist nach 10 Minuten wieder auf dem Posten, am Handelsdistrikt nach 5 Minuten.</li>
             </ul>
         </div>
 </details>
-<details class="wiki-guide" id="ueberleben"><summary>Überleben <span>Rohstoffe, Werkzeuge, Orte, Aufträge, Fahrzeuge und Zombies (Stand v134-21)</span></summary>
+<details class="wiki-guide" id="ueberleben"><summary>Überleben <span>Rohstoffe, Werkzeuge, Orte, Aufträge, Fahrzeuge und Zombies</span></summary>
         <div class="baumenue-master-section">
             <div class="baumenue-header">
-                <span class="baumenue-kicker">ÜBERLEBEN · STAND v134-21</span>
+                <span class="baumenue-kicker">ÜBERLEBEN</span>
                 <h3>Was du draußen wissen musst</h3>
                 <p>Die Angaben stammen aus den Changelogs im Forum und aus dem Spielcode.</p>
             </div>
@@ -529,7 +517,7 @@
 
             <div class="baumenue-subheading"><span>3. Orte</span></div>
             <ul class="wiki-guide-list">
-                <li><strong>Nordlager der Armee</strong> nördlich der Fernstraße: HESCO-Wall, Wachtürme, Zelte und 8 Kisten. Die Beute dort kommt alle 30 Minuten neu. Die HESCO-Wände halten Schüsse auf. Mit drei Hammerschlägen brichst du eine Zelle auf und bekommst 1 Draht, nach 2 Stunden steht sie wieder.</li>
+                <li><strong>Nordlager der Armee</strong> nördlich der Fernstraße: Wall aus Sandkörben, Wachtürme, Zelte und 8 Kisten. Die Beute dort kommt alle 30 Minuten neu. Die Sandkorbwände halten Schüsse auf. Mit drei Hammerschlägen brichst du eine Zelle auf und bekommst 1 Draht, nach 2 Stunden steht sie wieder.</li>
                 <li><strong>Keller unter dem Gefängnis</strong> (im Ausbau): Eine blaue Stahltür im Wachraum führt hinab. Jede Gruppe bekommt ihren eigenen Keller. Dort warten Rätsel, neue Zombies (Häftlinge, Kriecher, Wärter mit Schild und Gefesselte) und der Wärter. Wer ihn besiegt, findet Kisten mit seltener Beute und bekommt den Erfolg „Keller unter dem Gefängnis bezwungen“.</li>
                 <li><strong>Der Kaldraner:</strong> Nachts, weit draußen, folgt dir manchmal etwas mit Abstand. Er greift nur an, wenn du ihn zuerst angreifst.</li>
                 <li><strong>Beutekisten</strong> in der Welt füllen sich alle 15 Minuten neu.</li>
@@ -538,7 +526,7 @@
 
             <div class="baumenue-subheading"><span>4. Aufträge</span></div>
             <ul class="wiki-guide-list">
-                <li><strong>Funkerin:</strong> Sie steht neben dem Auftragsbrett in der Safezone. Bei ihr gibt es den Tagesauftrag „Der Wärter im Keller“, jeden Tag ab 6 Uhr neu. Als Belohnung bekommst du genau einen Gegenstand: Schwert, Rundschild oder ein Teil der Ritterrüstung.</li>
+                <li><strong>Funkerin:</strong> Sie steht neben dem Auftragsbrett im Handelsdistrikt. Bei ihr gibt es den Tagesauftrag „Wärter Likos“, jeden Tag ab 6 Uhr neu: Besiege Wärter Likos in der Grube im <a href="#item/world_prison_cellar_01">Keller unter dem Gefängnis</a>. Als Belohnung bekommst du 500 XP und 2000 $. Nach dem ersten Sieg verkauft dir der <a href="#item/world_smithy_01">Schmied</a> die Ritterausrüstung.</li>
                 <li><strong>Folgen:</strong> Du folgst einem Auftrag nur, wenn du FOLGEN drückst oder ihn gerade angenommen hast. Mit GEFOLGT hörst du auf. Folgst du keinem Auftrag, gibt es keinen Pfeil und kein Ziel auf der Karte.</li>
                 <li>Ein gesperrter Auftrag zeigt, was du zuerst erledigen musst. Einen Auftrag in der Gruppe schließt du zusammen mit deiner Gruppe ab.</li>
             </ul>
@@ -554,7 +542,7 @@
             <ul class="wiki-guide-list">
                 <li>Dein Geld behältst du beim Tod. Das Todesbild sagt dir, was dich erwischt hat.</li>
                 <li>Nach dem Tod kommst du nach 5 Minuten bei deiner Gruppe wieder ins Spiel. Das eigene Bett gibt auch online 10 Leben, danach wartest du 5 Minuten.</li>
-                <li>Dein Schließfach in der Safezone hat 20 Felder und bleibt auch nach dem Tod gefüllt.</li>
+                <li>Dein Schließfach im Handelsdistrikt hat 20 Felder und bleibt auch nach dem Tod gefüllt.</li>
             </ul>
 
             <div class="baumenue-subheading"><span>7. Zombies</span></div>
@@ -615,8 +603,8 @@
 
 </footer>
 
-<script src="assets/js/wiki-data.js?v=20261203-d13421"></script>
-<script src="assets/js/wiki.js?v=20261203-d13421"></script>
+<script src="assets/js/wiki-data.js?v=20261207-wiki1"></script>
+<script src="assets/js/wiki.js?v=20261207-wiki1"></script>
 <script src="assets/js/visitor-counter.js?v=20261205-ingame1"></script>
 
 <script src="assets/js/zh-ui.js?v=20261104-release"></script>
