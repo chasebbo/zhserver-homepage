@@ -14,4 +14,4 @@ bucket_name = "zhserver-spiel"
 
 [vars]
 # "0": nur mit Test-Cookie zh_r2=1 aus R2. "1": für alle aus R2 (Umstellung nur auf Sebastians Wort).
-R2_LIVE = "0"
+R2_LIVE = "1"
