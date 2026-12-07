@@ -173,15 +173,21 @@
             </h3>
 
             <p>
-                Unten auf jeder Seite zeigen wir, wie viele Besucher es im
-                laufenden Monat und insgesamt gab. Damit du am selben Tag nur
-                einmal zählst, bildet unsere Datenbank bei Supabase aus deiner
-                IP-Adresse, deinem Browsertyp und einem geheimen Tageswert
-                einen Einwegwert und speichert nur diesen. Deine IP-Adresse
-                speichern wir dafür nicht. Der geheime Tageswert wird jeden Tag
-                neu erzeugt und am nächsten Tag gelöscht. Danach lässt sich der
-                gespeicherte Wert niemandem mehr zuordnen. In deinem Browser
-                wird für die Zählung nichts gespeichert.
+                Unten auf jeder Seite zeigen wir, wie viele Besuche es im
+                laufenden Monat und insgesamt gab. Ein Besuch ist ein Gerät an
+                einem Tag. Damit du am selben Tag nur einmal zählst, bildet
+                unsere Datenbank bei Supabase aus deiner IP-Adresse, deinem
+                Browsertyp und einem geheimen Tageswert einen Einwegwert und
+                speichert nur diesen. Genauso bildet sie mit einem geheimen
+                Monatswert einen zweiten Einwegwert. Damit sehen wir intern, wie
+                viele verschiedene Personen im Monat kommen und wie oft. Am
+                Browsertyp erkennen wir außerdem, ob ein Besuch von einer
+                Suchmaschine oder einem anderen Programm stammt. Deine
+                IP-Adresse speichern wir dafür nicht. Der geheime Tageswert wird
+                jeden Tag neu erzeugt und am nächsten Tag gelöscht, der geheime
+                Monatswert jeden Monat neu und im nächsten Monat gelöscht.
+                Danach lässt sich der gespeicherte Wert niemandem mehr zuordnen.
+                In deinem Browser wird für die Zählung nichts gespeichert.
             </p>
 
             <p>
