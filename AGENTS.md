@@ -115,6 +115,16 @@ Aktueller Homepage-Checkpoint: `docs/HOMEPAGE_CHECKPOINT.md`.
   Fachwörter. Also „Werkstatt“ oder „Kfz-Werkstatt“, nicht „Fahrzeughalle“,
   „Werkhalle“, „Traufe“, „First“ oder „Lichtbänder“. Bei Umbenennungen Sebastian
   eine Liste alt gegen neu zeigen.
+- KEINE SCHMUCK-ICONS (Dauerregel Sebastian 07.12.2026, gilt ausnahmslos für
+  Wiki und ganze Homepage): Erlaubt sind nur echte Bilder aus dem Spiel, das Logo
+  und Text. Verboten sind Font-Awesome-Icons und alle anderen Symbole als Schmuck:
+  Totenkopf, Schild, Warndreieck, Häkchen, Blitz, Stern, Pfeile (← → ↗ ▶ ›),
+  Emojis, Icons vor Überschriften, Listen, Knöpfen oder Links. Auch nicht „nur
+  klein“ oder „nur dekorativ mit aria-hidden“. Bedienelemente bleiben, wie sie
+  sind: Menüknopf (☰/✕), Gefällt-mir-Herz in der Galerie, Daumen bei den
+  Forum-Reaktionen, Auf-/Zuklapp-Zeichen. Vor jeder Vorlage mit
+  `grep -n "fa-solid\|fa-regular\|fa-brands"` und einer Suche nach Pfeil- und
+  Emoji-Zeichen prüfen.
 - Bei jeder künftigen Textänderung diese Regeln prüfen. Eine ausdrückliche
   konkrete Formulierung des Nutzers hat Vorrang.
 
