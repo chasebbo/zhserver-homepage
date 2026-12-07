@@ -222,7 +222,7 @@ umgangssprachlich und direkt, aber nicht künstlich lässig.
 - Auf `index.html` (Freigabe Sebastian, 21.10.2026) steht nur noch
   „Web-Alpha jetzt spielbar“; Katalogeinträge ebenfalls ohne Datum.
 - Nicht verlinkte Testseiten dürfen ihre Testversion und ihren Stand nennen.
-- Hauptversion für `game.html`: v134-23 mit den Paketen `pc` und `handy` (Stand 06.12.2026, Zwischen-Release zusammen mit Server v134-23).
+- Hauptversion für `game.html`: v134-24 mit den Paketen `pc` und `handy` (Stand 07.12.2026, Hotfix zu v134-23 zusammen mit Server v134-24).
 
 ## Spiel-Builds online (Dauerregel, Sebastian 22.10.2026)
 
@@ -245,13 +245,13 @@ umgangssprachlich und direkt, aber nicht künstlich lässig.
   melden.
 - Nach dem Deployment die Größe des Pages-Artefakts messen und berichten. Ziel
   deutlich unter 1 GB.
-- Stand 06.12.2026 (Zwischen-Release v134-23, Spiel und Server zusammen): Hauptversion v134-23 mit den Paketen `pc` und `handy`
+- Stand 07.12.2026 (Hotfix v134-24 zu v134-23, Spiel und Server zusammen): Hauptversion v134-24 mit den Paketen `pc` und `handy`
   auf `game.html`, `game-test-v130.html` und `game-test-handy.html` (`gamePackageSource` in `game-entry.js` wählt
-  das Paket, Apple-Mobilgeräte mit ETC2 bekommen `handy`). Server v134-23.
+  das Paket, Apple-Mobilgeräte mit ETC2 bekommen `handy`). Server v134-24.
 - Rückweg v134-21, alle drei Seiten in einem Commit, gleichzeitig mit dem Server zurück auf v134-21
-  (Sebastian 06.12.2026): `game.html`, `game-test-v130.html` und `game-test-handy.html` auf
+  (Sebastian 07.12.2026: nicht auf v134-23, das hat den RPC-Fehler): `game.html`, `game-test-v130.html` und `game-test-handy.html` auf
   `game/survival-v134-21-pc.html?build=v134-21-pc-20261203` und `game/survival-v134-21-handy.html?build=v134-21-handy-20261203`.
-  In `game/` liegen nur v134-23 und v134-21.
+  In `game/` liegen nur v134-24, v134-23 und v134-21.
 - Archiviert und entfernt: v134-20 (`C:\ZHServer-Archiv\homepage-builds\v134-20\`, 07.12.2026, Zwischen-Release v134-23),
   v134-19 (`C:\ZHServer-Archiv\homepage-builds\v134-19\`, 3.12.2026, Hotfix v134-21),
   v134-18 (`C:\ZHServer-Archiv\homepage-builds\v134-18\`, 3.12.2026, Release v134-20),
