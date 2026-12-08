@@ -125,6 +125,12 @@ Aktueller Homepage-Checkpoint: `docs/HOMEPAGE_CHECKPOINT.md`.
   Forum-Reaktionen, Auf-/Zuklapp-Zeichen. Vor jeder Vorlage mit
   `grep -n "fa-solid\|fa-regular\|fa-brands"` und einer Suche nach Pfeil- und
   Emoji-Zeichen prüfen.
+- Wiki-Bilder zu einem Release (Dauerregel Sebastian 08.12.2026): Liegen im Transfer
+  unter `v134-xx\wiki\` Bilder mit LISTE.md und SHA256SUMS, baut der Homepage-Agent sie
+  immer gleich mit ein, ohne eigene Freigabe: Prüfsumme prüfen, als WebP wie die anderen
+  Wiki-Bilder (höchstens 1600 px breit) nach `assets/images/wiki/spiel-v134-xx/`, Eintrag in
+  `assets/data/wiki-entries.json` setzen, `wiki-data.js` mit `build-wiki-data.mjs` neu bauen,
+  lokal prüfen, pushen ohne Force, online prüfen und das Bild im Bericht zeigen.
 - Bei jeder künftigen Textänderung diese Regeln prüfen. Eine ausdrückliche
   konkrete Formulierung des Nutzers hat Vorrang.
 
