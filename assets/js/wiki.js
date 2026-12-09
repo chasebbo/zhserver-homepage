@@ -56,7 +56,7 @@
   const aliases = Object.assign({ katalog: { main: "all" }, rezepte: { main: "all" } }, meta.legacy_routes || {});
   const state = { main: "all", sub: "all", variant: "all", availability: "all", query: "", item: "" };
   const availabilityNames = { available: "Vorhanden", partial: "Teilweise vorhanden", planned: "Geplant", open: "Stand offen" };
-  const roleNames = { player_build: "Spielerbauteil", base_storage: "Basislager", not_buildable: "Nicht selbst baubar", world_module: "Teil der Welt, nicht baubar", world_reference: "Ort in der Welt", item: "Gegenstand" };
+  const roleNames = { player_build: "Spielerbauteil", base_storage: "Basislager", not_buildable: "Nicht selbst baubar", world_module: "Teil der Welt, nicht baubar", world_reference: "Ort in der Welt", game_ui: "Bedienung im Spiel", item: "Gegenstand" };
   function label(value) { return window.ZHLanguage ? window.ZHLanguage.text(value) : value; }
   function translated(value) { return escapeHtml(label(value)); }
   function message(key, params) { return window.ZHLanguage ? window.ZHLanguage.t(key, params) : key; }

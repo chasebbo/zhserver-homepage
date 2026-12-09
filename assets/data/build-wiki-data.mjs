@@ -14,7 +14,7 @@ const problems = [];
 const expect = (condition, message) => { if (!condition) problems.push(message); };
 const statuses = ["IM SPIEL"];
 const imageStatuses = ["FINAL", "ENTWURF", "PLACEHOLDER"];
-const roles = ["player_build", "base_storage", "not_buildable", "world_module", "world_reference", "item"];
+const roles = ["player_build", "base_storage", "not_buildable", "world_module", "world_reference", "game_ui", "item"];
 const nonempty = value => typeof value === "string" && Boolean(value.trim());
 // Player-facing text: no dashes, no internal art or grid wording (Stand v134-21, Sebastian 3.12.2026).
 const forbidden = [/[\u2013\u2014]/, /Raster/i, /\b2D\b/, /von oben/i, /Adminbasis|Admin-Base/i, /\bOFFEN\b|\bGEPLANT\b|\bKONZEPT\b/];

@@ -489,6 +489,16 @@
     "en": "Survival"
   }
 });
+  Object.assign(catalog.copy, {
+  "wiki-bedienung": {
+    "de": "Bedienung im Spiel",
+    "en": "In-game controls"
+  },
+  "wiki-spieler": {
+    "de": "Spieler",
+    "en": "Player"
+  }
+});
   Object.assign(catalog.messages, {
   "wiki.entries": {
     "de": "{count} Einträge",

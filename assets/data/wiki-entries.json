@@ -12,7 +12,8 @@
       "bausystem": "Bausystem",
       "welt": "Welt",
       "ausruestung": "Ausrüstung",
-      "loot": "Beute & Rohstoffe"
+      "loot": "Beute & Rohstoffe",
+      "spieler": "Spieler"
     },
     "subcategories": {
       "holz": "Holz",
@@ -33,7 +34,8 @@
       "munition": "Munition",
       "waffenmods": "Zubehör",
       "medizin": "Medizin",
-      "materialien": "Rohstoffe & Materialien"
+      "materialien": "Rohstoffe & Materialien",
+      "charakter": "Charakter"
     },
     "filters": {
       "bausystem": [
@@ -134,6 +136,16 @@
         {
           "id": "materialien",
           "label": "Rohstoffe & Materialien"
+        }
+      ],
+      "spieler": [
+        {
+          "id": "all",
+          "label": "Alle"
+        },
+        {
+          "id": "charakter",
+          "label": "Charakter"
         }
       ]
     },
@@ -6647,6 +6659,157 @@
         "role": "world_reference",
         "related_entries": [
           "world_adminbase_central_01"
+        ]
+      }
+    },
+    {
+      "id": "ui_fertigkeiten_01",
+      "name": "Fertigkeiten",
+      "category": "spieler",
+      "subcategory": "charakter",
+      "visual_id": "ui_fertigkeiten_01",
+      "image": "assets/images/wiki/spiel-v134-30/ui_fertigkeiten_01.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "",
+      "icon_color": "",
+      "description": "Mit J öffnest du das Fenster Fertigkeiten. Ab Stufe 2 bekommst du je Stufe einen Fertigkeitspunkt. Die Punkte verteilst du mit dem Plus auf zehn Fertigkeiten in vier Gruppen: Kampf, Überleben, Handwerk und Bauen, Bewegung. Jede Fertigkeit nimmt bis zu 5 Punkte, die Wirkung gilt je Punkt. Ausgegraute Fertigkeiten sind noch in Entwicklung. Mit Zurücksetzen holst du deine Punkte zurück.",
+      "usage": "Fenster im Spiel",
+      "status": "IM SPIEL",
+      "tags": [
+        "Spieler",
+        "Charakter",
+        "Stufe"
+      ],
+      "stats": [
+        {
+          "label": "Öffnen",
+          "value": "Taste J"
+        },
+        {
+          "label": "Punkte",
+          "value": "ab Stufe 2 ein Punkt je Stufe, bis zu 5 je Fertigkeit"
+        },
+        {
+          "label": "Kampf",
+          "value": "Schütze (3 % mehr Schaden mit Schusswaffen), Nahkämpfer (4 % mehr Schaden im Nahkampf)"
+        },
+        {
+          "label": "Überleben",
+          "value": "Zäh (3 % weniger Schaden durch Zombies), Genügsam (Hunger und Durst steigen 4 % langsamer), Erste Hilfe (ein Verband heilt 3 Leben mehr), Abgehärtet (eine Blutung kostet 10 % weniger Leben)"
+        },
+        {
+          "label": "Handwerk und Bauen",
+          "value": "Steinbrecher (mehr Steine je Felsbrocken), Koch (Kochen geht 10 % schneller)"
+        },
+        {
+          "label": "Bewegung",
+          "value": "Leise Sohlen (deine Schritte sind 6 % leiser), Sparsam fahren (Fahrzeuge brauchen 4 % weniger Sprit)"
+        },
+        {
+          "label": "In Entwicklung",
+          "value": "Schnell nachladen, Fährtenleser, Schlosser, Ausdauer"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "game_ui",
+        "related_entries": [
+          "ui_anzeige_01",
+          "ui_menue_01"
+        ]
+      }
+    },
+    {
+      "id": "ui_anzeige_01",
+      "name": "Anzeige",
+      "category": "spieler",
+      "subcategory": "charakter",
+      "visual_id": "ui_anzeige_01",
+      "image": "assets/images/wiki/spiel-v134-30/ui_anzeige_01.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "",
+      "icon_color": "",
+      "description": "Die Anzeige zeigt dir im Spiel alles Wichtige auf einen Blick. Unten links stehen deine Werte als schmale Balken, daneben die Schnellleiste mit den Plätzen 1 bis 6. Darüber läuft die Stufenleiste. Hast du freie Fertigkeitspunkte, steht das direkt darüber. Unten rechts siehst du die Tasten für Charakter, Tasche, Aufträge, Fertigkeiten, Karte, Gruppe, Bauen und Menü. Oben rechts ist die kleine Karte.",
+      "usage": "Anzeige im Spiel",
+      "status": "IM SPIEL",
+      "tags": [
+        "Spieler",
+        "Charakter"
+      ],
+      "stats": [
+        {
+          "label": "Unten links",
+          "value": "Werte als schmale Balken"
+        },
+        {
+          "label": "Unten Mitte",
+          "value": "Schnellleiste mit 6 Plätzen, Stufenleiste, Hinweis auf freie Punkte"
+        },
+        {
+          "label": "Unten rechts",
+          "value": "K Charakter, I Tasche, O Aufträge, J Fertigkeiten, M Karte, G Gruppe, B Bauen, Esc Menü"
+        },
+        {
+          "label": "Oben rechts",
+          "value": "kleine Karte mit überlebten Tagen und Uhrzeit"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "game_ui",
+        "related_entries": [
+          "ui_fertigkeiten_01",
+          "ui_menue_01"
+        ]
+      }
+    },
+    {
+      "id": "ui_menue_01",
+      "name": "Menü mit Esc",
+      "category": "spieler",
+      "subcategory": "charakter",
+      "visual_id": "ui_menue_01",
+      "image": "assets/images/wiki/spiel-v134-30/ui_menue_01.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "",
+      "icon_color": "",
+      "description": "Mit Esc öffnest du das Menü. Dort findest du Weiterspielen, Einstellungen für Grafik, Ton und Steuerung, Steuerung und Hilfe, Fehler melden oder Idee im Forum, Feststecken und Abmelden. Steckst du fest, bringt dich Feststecken zum Bett oder in den Handelsdistrikt. Rechts siehst du deine Figur mit Name, Stufe, überlebten Tagen, Server, Ping und Version.",
+      "usage": "Menü im Spiel",
+      "status": "IM SPIEL",
+      "tags": [
+        "Spieler",
+        "Charakter"
+      ],
+      "stats": [
+        {
+          "label": "Öffnen",
+          "value": "Taste Esc"
+        },
+        {
+          "label": "Punkte",
+          "value": "Weiterspielen, Einstellungen, Steuerung und Hilfe, Fehler melden oder Idee, Feststecken, Abmelden"
+        },
+        {
+          "label": "Feststecken",
+          "value": "zum Bett oder in den Handelsdistrikt"
+        },
+        {
+          "label": "Rechts",
+          "value": "Figur mit Name, Stufe, überlebten Tagen, Server, Ping und Version"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "game_ui",
+        "related_entries": [
+          "ui_fertigkeiten_01",
+          "ui_anzeige_01"
         ]
       }
     }
