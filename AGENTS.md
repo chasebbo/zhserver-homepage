@@ -243,7 +243,7 @@ umgangssprachlich und direkt, aber nicht künstlich lässig.
 - Auf `index.html` (Freigabe Sebastian, 21.10.2026) steht nur noch
   „Web-Alpha jetzt spielbar“; Katalogeinträge ebenfalls ohne Datum.
 - Nicht verlinkte Testseiten dürfen ihre Testversion und ihren Stand nennen.
-- Hauptversion für `game.html`: v134-30 mit den Paketen `pc` und `handy` (Stand 09.12.2026, zusammen mit Server v134-30).
+- Hauptversion für `game.html`: v134-31 mit den Paketen `pc` und `handy` (Stand 10.12.2026, zusammen mit Server v134-31).
 
 ## Spiel-Builds online (Dauerregel, Sebastian 22.10.2026)
 
@@ -266,15 +266,16 @@ umgangssprachlich und direkt, aber nicht künstlich lässig.
   melden.
 - Nach dem Deployment die Größe des Pages-Artefakts messen und berichten. Ziel
   deutlich unter 1 GB.
-- Stand 09.12.2026 (v134-30, Spiel und Server zusammen): Hauptversion v134-30 mit den Paketen `pc` und `handy`
+- Stand 10.12.2026 (v134-31, Spiel und Server zusammen): Hauptversion v134-31 mit den Paketen `pc` und `handy`
   auf `game.html`, `game-test-v130.html` und `game-test-handy.html` (`gamePackageSource` in `game-entry.js` wählt
-  das Paket, Apple-Mobilgeräte mit ETC2 bekommen `handy`). Server v134-30.
-- Rückweg v134-28 (Sebastian 09.12.2026), alle drei Seiten in einem Commit, gleichzeitig mit dem Server zurück auf v134-28:
+  das Paket, Apple-Mobilgeräte mit ETC2 bekommen `handy`). Server v134-31.
+- Rückweg v134-30 (Sebastian 10.12.2026), alle drei Seiten in einem Commit, gleichzeitig mit dem Server zurück auf v134-30:
   `game.html`, `game-test-v130.html` und `game-test-handy.html` auf
-  `game/survival-v134-28-pc.html?build=v134-28-pc-20261208` und `game/survival-v134-28-handy.html?build=v134-28-handy-20261208`.
-  R2 bleibt dabei an (`R2_LIVE=1`), außer die Dateien kommen aus R2 nicht an; dann `R2_LIVE=0` wie im Commit 9c50f23.
-  In `game/` liegen nur v134-30, v134-28 und v134-27.
-- Archiviert und entfernt: v134-26 (`C:ZHServer-Archivhomepage-builds134-26`, 09.12.2026, Release v134-30),
+  `game/survival-v134-30-pc.html?build=v134-30-pc-20261209` und `game/survival-v134-30-handy.html?build=v134-30-handy-20261209`.
+  Den Wiki-Commit „Münzen“ dabei mit zurücknehmen. R2 bleibt dabei an (`R2_LIVE=1`), außer die Dateien kommen aus R2 nicht an; dann `R2_LIVE=0` wie im Commit 9c50f23.
+  In `game/` liegen nur v134-31, v134-30 und v134-28.
+- Archiviert und entfernt: v134-27 (`C:ZHServer-Archivhomepage-builds134-27`, 10.12.2026, Release v134-31),
+  v134-26 (`C:ZHServer-Archivhomepage-builds134-26`, 09.12.2026, Release v134-30),
   v134-25 (`C:\ZHServer-Archiv\homepage-builds\v134-25\`, 08.12.2026, Release v134-28),
   v134-24 (`C:\ZHServer-Archiv\homepage-builds\v134-24\`, 08.12.2026, Release v134-27),
   v134-21 (`C:\ZHServer-Archiv\homepage-builds\v134-21\`, 07.12.2026, Release v134-26),
