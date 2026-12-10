@@ -3973,7 +3973,7 @@
         },
         {
           "label": "Benzinkanister",
-          "value": "+25 % Tank, 30 $ beim Tankwart"
+          "value": "+25 % Tank, 30 Münzen beim Tankwart"
         },
         {
           "label": "Beute",
@@ -4048,7 +4048,7 @@
       "stats": [
         {
           "label": "Behandlung",
-          "value": "10 $ für 50 Leben, höchstens bis 100"
+          "value": "10 Münzen für 50 Leben, höchstens bis 100"
         },
         {
           "label": "Tagesgabe",
@@ -4242,7 +4242,7 @@
         },
         {
           "label": "Preis",
-          "value": "25 $ beim Werkzeughändler"
+          "value": "25 Münzen beim Werkzeughändler"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4292,7 +4292,7 @@
         },
         {
           "label": "Preis",
-          "value": "300 $"
+          "value": "300 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4342,7 +4342,7 @@
         },
         {
           "label": "Preis",
-          "value": "850 $ beim Militär-Spezialhändler, ab Ruf 1000"
+          "value": "850 Münzen beim Militär-Spezialhändler, ab Ruf 1000"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4385,7 +4385,7 @@
         },
         {
           "label": "Preis",
-          "value": "60 $ beim Werkzeughändler"
+          "value": "60 Münzen beim Werkzeughändler"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4480,7 +4480,7 @@
         },
         {
           "label": "Preis",
-          "value": "550 $ beim Militärhändler"
+          "value": "550 Münzen beim Militärhändler"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4523,7 +4523,7 @@
         },
         {
           "label": "Preis",
-          "value": "1500 $ beim Militär-Spezialhändler"
+          "value": "1500 Münzen beim Militär-Spezialhändler"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4578,7 +4578,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-khanda",
       "icon_color": "",
-      "description": "Nahkampfwaffe. Mit einem Schild in der anderen Hand nutzbar. Ein Schwert verkauft dir der Schmied für 2000 $, sobald du Wärter Likos im Keller besiegt hast. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
+      "description": "Nahkampfwaffe. Mit einem Schild in der anderen Hand nutzbar. Ein Schwert verkauft dir der Schmied für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
       "usage": "Nahkampf",
       "status": "IM SPIEL",
       "tags": [
@@ -4718,7 +4718,7 @@
         },
         {
           "label": "Preis",
-          "value": "700 $ beim Militär-Spezialhändler"
+          "value": "700 Münzen beim Militär-Spezialhändler"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4758,7 +4758,7 @@
         },
         {
           "label": "Preis",
-          "value": "1000 $ beim Militär-Spezialhändler"
+          "value": "1000 Münzen beim Militär-Spezialhändler"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4837,7 +4837,7 @@
         },
         {
           "label": "Preis",
-          "value": "40 $ beim Werkzeughändler"
+          "value": "40 Münzen beim Werkzeughändler"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4882,7 +4882,7 @@
         },
         {
           "label": "Preis",
-          "value": "45 $ beim Werkzeughändler"
+          "value": "45 Münzen beim Werkzeughändler"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4923,7 +4923,7 @@
         },
         {
           "label": "Preis",
-          "value": "30 $ beim Werkzeughändler"
+          "value": "30 Münzen beim Werkzeughändler"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4965,7 +4965,7 @@
         },
         {
           "label": "Preis",
-          "value": "400 $ beim Werkzeughändler"
+          "value": "400 Münzen beim Werkzeughändler"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4989,7 +4989,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Eine Weste gibt Rüstungspunkte. Ein Treffer zieht zuerst Rüstung ab, erst der Rest geht aufs Leben. Das gilt gegen Zombies und Spieler gleich. Eine leere Weste bleibt angezogen, der Schmied im Handelsdistrikt repariert sie für 50 Cent je fehlendem Punkt, aufgerundet auf ganze Dollar.",
+      "description": "Eine Weste gibt Rüstungspunkte. Ein Treffer zieht zuerst Rüstung ab, erst der Rest geht aufs Leben. Das gilt gegen Zombies und Spieler gleich. Eine leere Weste bleibt angezogen, der Schmied im Handelsdistrikt repariert sie für 1 Münze je 2 fehlende Punkte, aufgerundet.",
       "usage": "Weste",
       "status": "IM SPIEL",
       "tags": [
@@ -5007,7 +5007,7 @@
         },
         {
           "label": "Preis",
-          "value": "90 $ bei der Schutzausrüstung"
+          "value": "90 Münzen bei der Schutzausrüstung"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5027,7 +5027,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Eine Weste gibt Rüstungspunkte. Ein Treffer zieht zuerst Rüstung ab, erst der Rest geht aufs Leben. Das gilt gegen Zombies und Spieler gleich. Eine leere Weste bleibt angezogen, der Schmied im Handelsdistrikt repariert sie für 50 Cent je fehlendem Punkt, aufgerundet auf ganze Dollar. Solange Rüstung übrig ist, fängt keine Blutung an.",
+      "description": "Eine Weste gibt Rüstungspunkte. Ein Treffer zieht zuerst Rüstung ab, erst der Rest geht aufs Leben. Das gilt gegen Zombies und Spieler gleich. Eine leere Weste bleibt angezogen, der Schmied im Handelsdistrikt repariert sie für 1 Münze je 2 fehlende Punkte, aufgerundet. Solange Rüstung übrig ist, fängt keine Blutung an.",
       "usage": "Weste",
       "status": "IM SPIEL",
       "tags": [
@@ -5046,7 +5046,7 @@
         },
         {
           "label": "Preis",
-          "value": "140 $ bei der Schutzausrüstung"
+          "value": "140 Münzen bei der Schutzausrüstung"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5117,7 +5117,7 @@
         },
         {
           "label": "Preis",
-          "value": "85 $ bei der Schutzausrüstung"
+          "value": "85 Münzen bei der Schutzausrüstung"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5136,7 +5136,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-vest",
       "icon_color": "#3b82f6",
-      "description": "Die stärkste Weste. Du findest sie als Beute im Keller, in Elite-Militärkisten und im Nordlager. Kaufen kannst du sie nicht, verkaufen schon. Solange Rüstung übrig ist, fängt keine Blutung an. Eine Weste gibt Rüstungspunkte. Ein Treffer zieht zuerst Rüstung ab, erst der Rest geht aufs Leben. Das gilt gegen Zombies und Spieler gleich. Eine leere Weste bleibt angezogen, der Schmied im Handelsdistrikt repariert sie für 50 Cent je fehlendem Punkt, aufgerundet auf ganze Dollar.",
+      "description": "Die stärkste Weste. Du findest sie als Beute im Keller, in Elite-Militärkisten und im Nordlager. Kaufen kannst du sie nicht, verkaufen schon. Solange Rüstung übrig ist, fängt keine Blutung an. Eine Weste gibt Rüstungspunkte. Ein Treffer zieht zuerst Rüstung ab, erst der Rest geht aufs Leben. Das gilt gegen Zombies und Spieler gleich. Eine leere Weste bleibt angezogen, der Schmied im Handelsdistrikt repariert sie für 1 Münze je 2 fehlende Punkte, aufgerundet.",
       "usage": "Weste, nur Beute",
       "status": "IM SPIEL",
       "tags": [
@@ -5175,7 +5175,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-vest",
       "icon_color": "",
-      "description": "Teil der Ritterrüstung. Der Schmied verkauft ihn dir für 2000 $, sobald du Wärter Likos im Keller besiegt hast. Der Wert ist vorläufig. Solange Rüstung übrig ist, fängt keine Blutung an. Eine Weste gibt Rüstungspunkte. Ein Treffer zieht zuerst Rüstung ab, erst der Rest geht aufs Leben. Das gilt gegen Zombies und Spieler gleich. Eine leere Weste bleibt angezogen, der Schmied im Handelsdistrikt repariert sie für 50 Cent je fehlendem Punkt, aufgerundet auf ganze Dollar.",
+      "description": "Teil der Ritterrüstung. Der Schmied verkauft ihn dir für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast. Der Wert ist vorläufig. Solange Rüstung übrig ist, fängt keine Blutung an. Eine Weste gibt Rüstungspunkte. Ein Treffer zieht zuerst Rüstung ab, erst der Rest geht aufs Leben. Das gilt gegen Zombies und Spieler gleich. Eine leere Weste bleibt angezogen, der Schmied im Handelsdistrikt repariert sie für 1 Münze je 2 fehlende Punkte, aufgerundet.",
       "usage": "Weste",
       "status": "IM SPIEL",
       "tags": [
@@ -5227,7 +5227,7 @@
         },
         {
           "label": "Preis",
-          "value": "55 $"
+          "value": "55 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5246,7 +5246,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-helmet-safety",
       "icon_color": "",
-      "description": "Gegen Treffer von Spielern nimmt ein Helm 15 % des Schadens ab. Teil der Ritterrüstung. Der Schmied verkauft ihn dir für 2000 $, sobald du Wärter Likos im Keller besiegt hast.",
+      "description": "Gegen Treffer von Spielern nimmt ein Helm 15 % des Schadens ab. Teil der Ritterrüstung. Der Schmied verkauft ihn dir für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast.",
       "usage": "Helm",
       "status": "IM SPIEL",
       "tags": [
@@ -5338,7 +5338,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Hose ohne Schutzwert. Eine weitere Hose ist die Schneehose für 45 $.",
+      "description": "Hose ohne Schutzwert. Eine weitere Hose ist die Schneehose für 45 Münzen.",
       "usage": "Hose",
       "status": "IM SPIEL",
       "tags": [
@@ -5356,7 +5356,7 @@
         },
         {
           "label": "Preis",
-          "value": "50 $"
+          "value": "50 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5414,7 +5414,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Jacke ohne Schutzwert. Weitere Jacken: Jagdjacke für 55 $ und Tarnjacke für 70 $.",
+      "description": "Jacke ohne Schutzwert. Weitere Jacken: Jagdjacke für 55 Münzen und Tarnjacke für 70 Münzen.",
       "usage": "Oberteil",
       "status": "IM SPIEL",
       "tags": [
@@ -5432,7 +5432,7 @@
         },
         {
           "label": "Preis",
-          "value": "40 $"
+          "value": "40 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5468,7 +5468,7 @@
         },
         {
           "label": "Preis",
-          "value": "45 $"
+          "value": "45 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5504,7 +5504,7 @@
         },
         {
           "label": "Preis",
-          "value": "75 $"
+          "value": "75 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5541,7 +5541,7 @@
         },
         {
           "label": "Preis",
-          "value": "150 $"
+          "value": "150 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5574,7 +5574,7 @@
         },
         {
           "label": "Preis",
-          "value": "30 $"
+          "value": "30 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5612,7 +5612,7 @@
         },
         {
           "label": "Preis",
-          "value": "45 $"
+          "value": "45 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5648,7 +5648,7 @@
         },
         {
           "label": "Preis",
-          "value": "250 $ beim Militärhändler"
+          "value": "250 Münzen beim Militärhändler"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5691,7 +5691,7 @@
         },
         {
           "label": "Preis",
-          "value": "20 $, Ankauf 8 $"
+          "value": "20 Münzen, Ankauf 8 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5755,7 +5755,7 @@
         },
         {
           "label": "Preis",
-          "value": "25 $"
+          "value": "25 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5822,7 +5822,7 @@
         },
         {
           "label": "Preis",
-          "value": "40 $"
+          "value": "40 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5854,11 +5854,11 @@
         },
         {
           "label": "Kaufen",
-          "value": "6 $ beim Baumaterialhandel"
+          "value": "6 Münzen beim Baumaterialhandel"
         },
         {
           "label": "Verkaufen",
-          "value": "3 $"
+          "value": "3 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5921,7 +5921,7 @@
         },
         {
           "label": "Preis",
-          "value": "6 $"
+          "value": "6 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -6015,7 +6015,7 @@
         },
         {
           "label": "Verkauf",
-          "value": "35 $ beim Händler, Zeile Ausrüstung"
+          "value": "35 Münzen beim Händler, Zeile Ausrüstung"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -6047,7 +6047,7 @@
       "stats": [
         {
           "label": "Reparatur",
-          "value": "50 Cent je fehlendem Rüstungspunkt, aufgerundet"
+          "value": "1 Münze je 2 fehlende Punkte, aufgerundet"
         },
         {
           "label": "Repariert",
@@ -6059,7 +6059,7 @@
         },
         {
           "label": "Preis",
-          "value": "je 2000 $"
+          "value": "je 2000 Münzen"
         },
         {
           "label": "Kaufen ab",
@@ -6109,7 +6109,7 @@
         },
         {
           "label": "Belohnung",
-          "value": "500 XP und 2000 $"
+          "value": "500 XP und 2000 Münzen"
         },
         {
           "label": "Neu",
@@ -6278,15 +6278,15 @@
       "stats": [
         {
           "label": "Reparatur",
-          "value": "5 $ je 2 % Schaden"
+          "value": "5 Münzen je 2 % Schaden"
         },
         {
           "label": "Liegengeblieben",
-          "value": "250 $ Zuschlag"
+          "value": "250 Münzen Zuschlag"
         },
         {
           "label": "Schloss",
-          "value": "einbauen oder neue PIN je 100 $"
+          "value": "einbauen oder neue PIN je 100 Münzen"
         },
         {
           "label": "Aufträge",
@@ -6294,7 +6294,7 @@
         },
         {
           "label": "Fahrzeuge kaufen",
-          "value": "Fahrrad 50 $, Motorrad 250 $, Auto 500 $"
+          "value": "Fahrrad 50 Münzen, Motorrad 250 Münzen, Auto 500 Münzen"
         }
       ],
       "stats_title": "Angaben",
@@ -6427,7 +6427,7 @@
         },
         {
           "label": "Quartiermeister",
-          "value": "nimmt Lieferungen an, Aufträge wie „Messing für die Versiegelung“ (täglich, 100 XP, 50 $, 30 Ruf)"
+          "value": "nimmt Lieferungen an, Aufträge wie „Messing für die Versiegelung“ (täglich, 100 XP, 50 Münzen, 30 Ruf)"
         },
         {
           "label": "Portal",
@@ -6595,7 +6595,7 @@
         },
         {
           "label": "Erz kaufen",
-          "value": "Kupfererz 4 $, Zinkerz 5 $"
+          "value": "Kupfererz 4 Münzen, Zinkerz 5 Münzen"
         },
         {
           "label": "Zombies",
@@ -6642,11 +6642,11 @@
         },
         {
           "label": "Kaufen",
-          "value": "Wasser 10 $, Konserven 12 $, Verband 20 $, Pistolenmunition 30 $, Rucksack 45 $, Schutzweste 90 $"
+          "value": "Wasser 10 Münzen, Konserven 12 Münzen, Verband 20 Münzen, Pistolenmunition 30 Münzen, Rucksack 45 Münzen, Schutzweste 90 Münzen"
         },
         {
           "label": "Verkaufen",
-          "value": "Holz 2 $, Metall 8 $, Kupfer 15 $, Silber 60 $, Gold 180 $"
+          "value": "Holz 2 Münzen, Metall 8 Münzen, Kupfer 15 Münzen, Silber 60 Münzen, Gold 180 Münzen"
         },
         {
           "label": "Schutz",
