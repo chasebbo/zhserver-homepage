@@ -16,6 +16,8 @@ html.zh-game-running .game-entry-page .game-entry-actions { display: none; }
 html.zh-game-stage { overflow: hidden; overscroll-behavior: none; }
 html.zh-game-stage body { position: fixed; left: 0; right: 0; width: 100%; overflow: hidden; }
 html.zh-game-stage body > :not(main) { visibility: hidden; }
+/* Die Spielseite zeichnet ihren Inhalt sonst in jedem Bild unter dem Spielrahmen mit. */
+html.zh-game-stage body.zh-play-page > :not(main), html.zh-game-stage body.zh-play-page > main.zh-play > :not(.zh-play-stage-sec) { display: none; }
 html.zh-game-stage .game-entry-page .game-page { isolation: auto; }
 /* Flex statt Prozenthöhen (WebKit). Höhe und Lage setzt game-entry.js aus visualViewport, sonst gilt dvh. */
 html.zh-game-stage .game-entry-page #game-wrapper { position: fixed; left: 0; right: 0; top: var(--zh-stage-top, 0px); z-index: 2147483000; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; width: auto; max-width: none; height: 100vh; height: var(--zh-stage-height, 100dvh); margin: 0; padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); background: radial-gradient(ellipse at 50% 40%, #121a21 0%, #070a0d 70%); overscroll-behavior: none; }
