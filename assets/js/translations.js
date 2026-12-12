@@ -4497,7 +4497,7 @@ Object.assign(window.ZHTranslations.copy, {
   "start-car-rules": {de:"Halte dich an die Regeln oder auch nicht",en:"Stick to the rules or don't"},
   "start-lage-foot": {de:"Zahlen gelten für den ganzen Server",en:"Figures cover the whole server"},
   "start-car-armor": {de:"Kämpfe in einer Ritterrüstung oder mit normalen Waffen",en:"Fight in knight's armour or with regular weapons"},
-  "start-alpha-pill": {de:"Sofort spielbar · Noch in Entwicklung, Fehler möglich",en:"Play now · Still in development, bugs possible"},
+  "start-alpha-pill": {de:"Sofort spielbar · Noch in Entwicklung, Grafik und Inhalt werden stetig verbessert",en:"Play now · In development, graphics and content are constantly being improved"},
   "umbau-test-version": {de:"Testversion v134-31 · nicht öffentlich · Stand 10.12.2026",en:"Test version v134-31 · not public · as of 10.12.2026"},
   "umbau-story-backstory": {de:"Die Vorgeschichte",en:"The backstory"},
   "umbau-box-1": {de:"Vier Bergsteiger waren in den deutschen Alpen unterwegs.",en:"Four climbers were out in the German Alps."},
