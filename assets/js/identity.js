@@ -133,8 +133,8 @@
     });
     document.addEventListener('zh:languagechange', syncForms);
     window.addEventListener('storage', event => { if (event.key === nameRevisionKey) resolve(); });
-    const form = document.getElementById('guestbook-form') || document.getElementById('uploadForm');
-    const input = document.getElementById('guestbook-name') || document.getElementById('uploader');
+    const form = document.getElementById('uploadForm');
+    const input = document.getElementById('uploader');
     const note = document.querySelector('[data-identity-status]');
     if (form && input && note) bindName(form, input, note);
     resolve();

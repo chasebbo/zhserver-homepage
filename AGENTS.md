@@ -173,7 +173,10 @@ umgangssprachlich und direkt, aber nicht künstlich lässig.
   Font Awesome Free 6.7.2 liegt selbst gehostet in `assets/vendor/fontawesome-6.7.2` (Lizenz dort), kein cdnjs mehr
   auf den umgebauten Seiten.
 - Startseite `index.html` neu, die Community-Geschichte liegt in `archiv.html`. Alte
-  Anker der Startseite (`#history`, `#timeline`, `#guestbook`, Events) leiten auf das Archiv um.
+  Anker der Startseite (`#history`, `#timeline`, Events) leiten auf das Archiv um.
+- Gästebuch entfernt (Sebastian 12.12.2026), das Forum ersetzt es. Alte Anker `#guestbook` auf Startseite und
+  Archiv leiten ins Forum. Die Einträge in der Datenbank bleiben unangetastet. `admin/guestbook.html` bleibt bis
+  zu Sebastians Entscheidung. `.guestbook-box` in `style.css` bleibt, das Upload-Formular der Galerie nutzt sie.
 - Vorbereitete Teile schaltet `assets/js/zh-ui.js` ein (`FEATURES`, `RELEASES`), nicht im HTML.
   Erst einschalten, wenn es echte Daten gibt bzw. die Version live ist: Tore der Safezone
   (v132), Funk-Countdown, Ping und Laufzeit, Video im Startbild, Ladetext und Startseiten-Abschnitt
@@ -216,7 +219,7 @@ umgangssprachlich und direkt, aber nicht künstlich lässig.
 - Menüsymbol am Handy: zu „☰“, offen „✕“, `aria-label` Navigation öffnen bzw. schließen. Gesetzt zentral in
   `updateControls()` in `assets/js/i18n.js`; Escape schließt das Menü auf allen Seiten.
 - Ohne Gastzugang (Spiel ab v132): kein Gast-Knopf und kein Gastweg in `game-entry.js`, Willkommensfenster ohne
-  „Als Gast weitermachen“. Lesen im Forum und das Gästebuch bleiben ohne Account. Der Abschnitt „5. Gastmodus“ der
+  „Als Gast weitermachen“. Lesen im Forum bleibt ohne Account. Der Abschnitt „5. Gastmodus“ der
   Nutzungsbedingungen ist mit dem Release v132-2 gestrichen (Sebastian 03.11. und 07.11.2026), die folgenden
   Abschnitte heißen jetzt 5 und 6. Die Fassung bleibt `2026-10-08`, bis Sebastian über ein neues Datum entschieden hat.
 - `game.html` im Umbau nach `spielen.html`: lädt die alten Spielseiten-Stile nicht mehr, nur `game-stage.css`.

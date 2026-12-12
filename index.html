@@ -56,11 +56,12 @@
     <script>
         // Abschnitte der früheren Startseite liegen jetzt im Archiv: alte Links und Anker weiterleiten.
         (function () {
-            var moved = /^(history|adminbase|halloffame|axe-event|convoy-event|helicopter-event|rallye-event|hungergames-event|tdm-event|creator-event|safezone-event|exile-maps|timeline|guestbook|forum|guestbook-.*)$/;
+            var moved = /^(history|adminbase|halloffame|axe-event|convoy-event|helicopter-event|rallye-event|hungergames-event|tdm-event|creator-event|safezone-event|exile-maps|timeline|forum)$/;
             var id = decodeURIComponent(location.hash.slice(1));
             // Galerie-Hinweis und Archiv-Links stehen jetzt auf der Galerie-Seite
             if (/^(gallery|archive)$/.test(id)) location.replace("gallery.html");
             else if (id === "support-title") location.replace("#support");
+            else if (/^guestbook(-.*)?$/.test(id)) location.replace("forum/");
             else if (moved.test(id)) location.replace("archiv.html" + location.search + location.hash);
         })();
     </script>
@@ -93,7 +94,6 @@
                 <li><a href="gallery.html">Galerie</a></li>
                 <li><a href="geschichte.html">Geschichte</a></li>
                 <li><a href="archiv.html#timeline">Timeline</a></li>
-                <li><a href="archiv.html#guestbook">Gästebuch</a></li>
                 <li class="zh-menu-lang">
                     <div class="language-switcher" role="group" aria-label="Sprache wählen">
                         <button type="button" data-language="de" lang="de" aria-pressed="true">DE</button>

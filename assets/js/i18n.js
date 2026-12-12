@@ -15,7 +15,7 @@
     });
     const ignored = [
         "script", "style", "svg", "[data-i18n-ignore]", "[data-i18n-message]",
-        ".guestbook-card h3", ".guestbook-card > p", ".gallery-info > span",
+        ".gallery-info > span",
         ".gallery-info-head > span", ".gallery-card img", "#lightboxImage",
         ".gallery-info > p:not(.gallery-pending-sub)",
         ".recent-name"

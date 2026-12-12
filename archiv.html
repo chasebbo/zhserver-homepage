@@ -6,17 +6,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Zombiehölle Archiv | Timeline und Gästebuch seit 2013</title>
-    <script>if (/^#(gallery|archive)$/.test(location.hash)) location.replace("gallery.html");</script>
+    <title>Zombiehölle Archiv | Timeline und Events seit 2013</title>
+    <script>if (/^#(gallery|archive)$/.test(location.hash)) location.replace("gallery.html"); else if (/^#guestbook(-|$)/.test(location.hash)) location.replace("forum/");</script>
 
-    <meta name="description" content="Zombiehölle Archiv der ZHServer Community seit 2013: Timeline, Gästebuch, Events und alte Bilder von DayZ, Epoch, Arma 3 und Exile.">
+    <meta name="description" content="Zombiehölle Archiv der ZHServer Community seit 2013: Timeline, Events und alte Bilder von DayZ, Epoch, Arma 3 und Exile.">
     <link rel="canonical" href="https://www.zhserver.de/archiv.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Zombiehölle">
     <meta property="og:locale" content="de_DE">
     <meta property="og:url" content="https://www.zhserver.de/archiv.html">
-    <meta property="og:title" content="Zombiehölle Archiv | Timeline und Gästebuch seit 2013">
-    <meta property="og:description" content="Zombiehölle Archiv der ZHServer Community seit 2013: Timeline, Gästebuch, Events und alte Bilder von DayZ, Epoch, Arma 3 und Exile.">
+    <meta property="og:title" content="Zombiehölle Archiv | Timeline und Events seit 2013">
+    <meta property="og:description" content="Zombiehölle Archiv der ZHServer Community seit 2013: Timeline, Events und alte Bilder von DayZ, Epoch, Arma 3 und Exile.">
     <meta property="og:image" content="https://www.zhserver.de/assets/images/zombiehoelle-vorschau-1200x630.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -43,11 +43,11 @@
     <link rel="stylesheet" href="assets/css/header.css?v=20261001-original-logo">
     <link rel="stylesheet" href="assets/css/community-stats.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/identity.css?v=20261027-google1">
-    <script src="assets/js/translations.js?v=20261207-seo1"></script>
+    <script src="assets/js/translations.js?v=20261212-gb1"></script>
     <link rel="stylesheet" href="assets/css/community-pulse.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/homepage-chapters.css?v=20261025-band1">
     <link rel="stylesheet" href="assets/css/home-community.css?v=20261025-band1">
-    <script src="assets/js/i18n.js?v=20261103-umbau10"></script>
+    <script src="assets/js/i18n.js?v=20261212-gb1"></script>
     <link rel="stylesheet"
       href="assets/vendor/fontawesome-6.7.2/css/all.min.css">
 
@@ -82,7 +82,6 @@
                 <li><a href="gallery.html">Galerie</a></li>
                 <li><a href="geschichte.html">Geschichte</a></li>
                 <li><a href="archiv.html#timeline">Timeline</a></li>
-                <li><a href="archiv.html#guestbook">Gästebuch</a></li>
                 <li class="zh-menu-lang">
                     <div class="language-switcher" role="group" aria-label="Sprache wählen">
                         <button type="button" data-language="de" lang="de" aria-pressed="true">DE</button>
@@ -129,7 +128,7 @@
                     Die Server sind inzwischen abgeschaltet. Was damals passiert ist, haben wir hier gesammelt. Die Seite ist das Archiv einer Community, die es seit über zehn Jahren gibt.
                 </p>
                 <nav class="zh-chips" aria-label="Im Archiv">
-                    <a href="#events">Events</a><a href="#exile-maps">Welten</a><a href="#timeline">Timeline</a><a href="#guestbook">Gästebuch</a><a href="#support">Unterstützen</a>
+                    <a href="#events">Events</a><a href="#exile-maps">Welten</a><a href="#timeline">Timeline</a><a href="#support">Unterstützen</a>
                 </nav>
 
             </div>
@@ -1284,81 +1283,6 @@
     </div>
 
 </div>
-<!-- Gästebuch -->
-
-<section id="guestbook" class="section dark">
-
-    <div class="container">
-
-        <span class="section-title">
-            GÄSTEBUCH
-        </span>
-
-        <h2>
-            Hinterlasse eine Erinnerung.
-        </h2>
-
-        <p>
-            Du warst damals dabei? Schreib einen Gruß oder eine Erinnerung ins Gästebuch.
-        </p>
-
-
-        <div class="guestbook-box">
-
-            <h3>
-                Eintrag schreiben
-            </h3>
-
-
-            <form id="guestbook-form">
-
-                <p class="zh-identity-note" data-identity-status role="status" aria-live="polite" hidden></p>
-
-
-                <input
-                    id="guestbook-name"
-                    type="text"
-                    name="name"
-                    aria-label="Name / Nickname"
-                    placeholder="Name / Nickname"
-                    required>
-
-
-                <textarea
-                    id="guestbook-message"
-                    name="message"
-                    placeholder="Deine Nachricht"
-                    required></textarea>
-
-
-                <button type="submit" class="btn btn-gold">
-                    Eintrag absenden
-                </button>
-
-
-            </form>
-
-
-            <p class="guestbook-info">
-
-                Neue Einträge schauen wir uns vorher kurz an, dann werden sie freigeschaltet.
-
-            </p>
-
-
-        </div>
-
-
-      <div id="guestbook-entries" class="guestbook-entries">
-
-</div>
-
-      <nav id="guestbook-pagination" class="guestbook-pagination" aria-label="Gästebuch-Seiten" hidden></nav>
-
-    </div>
-
-</section>
-
 <section id="support" class="zh-sec zh-sec-b zh-shop-sec" aria-labelledby="shop-title">
     <div class="zh-wrap">
         <div class="zh-sec-head">
@@ -1483,8 +1407,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp" crossorigin="anonymous"></script>
 <script src="assets/js/community-voting.js?v=20261207-symbole1"></script>
-<script src="assets/js/main.js?v=20261207-symbole1"></script>
-<script src="assets/js/identity.js?v=20261027-google1"></script>
+<script src="assets/js/main.js?v=20261212-gb1"></script>
+<script src="assets/js/identity.js?v=20261212-gb1"></script>
 
 <script src="assets/js/zh-ui.js?v=20261104-release"></script>
 </body>

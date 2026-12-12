@@ -174,7 +174,7 @@ body.zh-2026 .zh-talk-grid .home-forum-link { align-self: flex-start; margin-top
 /* Oben liegt das Hintergrundbild der Seite frei */
 .zh-archive-page .zh-archive > .section:first-of-type { background: transparent; }
 .zh-archive-page .zh-archive > .section::before { content: ""; position: absolute; top: 0; left: 50%; width: min(1000px, 92%); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, transparent, rgba(195, 164, 103, .25) 25%, rgba(195, 164, 103, .25) 75%, transparent); }
-.zh-archive-page .event-image, .zh-archive-page .event-gallery img, .zh-archive-page .video-card, .zh-archive-page .timeline-item, .zh-archive-page .guestbook-form, .zh-archive-page .guestbook-card, .zh-archive-page .gratitude-section .container > *:first-child {
+.zh-archive-page .event-image, .zh-archive-page .event-gallery img, .zh-archive-page .video-card, .zh-archive-page .timeline-item, .zh-archive-page .gratitude-section .container > *:first-child {
     border-radius: 12px;
 }
 .zh-archive-page .event-text, .zh-archive-page .video-card { border: 1px solid var(--zh-gold-line); border-radius: var(--zh-radius); background: var(--zh-panel); box-shadow: var(--zh-shadow); }
@@ -298,16 +298,6 @@ body.zh-archive-page :is(#adminbase .adminbase-image, [id$="-event"] .event-imag
 body.zh-archive-page :is(#adminbase .adminbase-image, [id$="-event"] .event-image) img { max-width: 100%; }
 body.zh-archive-page :is(#adminbase .archive-header, [id$="-event"] .event-header) { margin-bottom: 0 !important; padding-bottom: 0 !important; }
 body.zh-archive-page [id$="-event"] .event-header p, body.zh-archive-page #adminbase .archive-header p { margin: 0; }
-/* Gästebuch: Formular links, Einträge rechts */
-@media (min-width: 901px) {
-    body.zh-archive-page #guestbook > .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 26px; align-items: start; }
-    body.zh-archive-page #guestbook > .container > :is(.section-title, h2, p) { grid-column: 1; }
-    body.zh-archive-page #guestbook > .container > .guestbook-box { grid-column: 1; }
-    body.zh-archive-page #guestbook > .container > :is(.guestbook-entries, .guestbook-pagination) { grid-column: 2; grid-row: 1 / span 6; }
-    body.zh-archive-page #guestbook > .container > .guestbook-pagination { grid-row: 7; }
-}
-body.zh-archive-page #guestbook .guestbook-box { border: 1px solid var(--zh-gold-line); border-radius: var(--zh-radius); background: var(--zh-panel); box-shadow: var(--zh-shadow); }
-body.zh-archive-page #guestbook :is(button, input, textarea) { min-height: 44px; }
 .zh-pic-grid { grid-auto-flow: dense; }
 body.zh-2026 :is(.zh-gallery-main, .zh-gallery-upload) > .container { max-width: 1200px; padding: 0 32px; }
 @media (max-width: 640px) { body.zh-2026 :is(.zh-gallery-main, .zh-gallery-upload) > .container { padding: 0 16px; } }

@@ -3065,12 +3065,12 @@ window.ZHTranslations = {
       "en": "Zombiehölle Story: what the newspaper said back then and the three parts The Climbers, The Portals and The Returner."
     },
     "seo.archiv.title": {
-      "de": "Zombiehölle Archiv | Timeline und Gästebuch seit 2013",
-      "en": "Zombiehölle Archive | Timeline and guestbook since 2013"
+      "de": "Zombiehölle Archiv | Timeline und Events seit 2013",
+      "en": "Zombiehölle Archive | Timeline and events since 2013"
     },
     "seo.archiv.meta": {
-      "de": "Zombiehölle Archiv der ZHServer Community seit 2013: Timeline, Gästebuch, Events und alte Bilder von DayZ, Epoch, Arma 3 und Exile.",
-      "en": "Zombiehölle archive of the ZHServer Community since 2013: timeline, guestbook, events and old pictures from DayZ, Epoch, Arma 3 and Exile."
+      "de": "Zombiehölle Archiv der ZHServer Community seit 2013: Timeline, Events und alte Bilder von DayZ, Epoch, Arma 3 und Exile.",
+      "en": "Zombiehölle archive of the ZHServer Community since 2013: timeline, events and old pictures from DayZ, Epoch, Arma 3 and Exile."
     },
     "gallery.heading": {
       "de": "Screenshot Galerie",
@@ -3630,7 +3630,7 @@ window.ZHTranslations = {
     "account.password": { "de": "Passwort", "en": "Password" },
     "account.repeatPassword": { "de": "Passwort wiederholen", "en": "Repeat password" },
     "account.displayName": { "de": "Öffentlicher Anzeigename", "en": "Public display name" },
-    "account.nameHint": { "de": "Dein Name im Spiel, im Forum und im Gästebuch.", "en": "Your name in the game, the forum and the guestbook." },
+    "account.nameHint": { "de": "Dein Name im Spiel und im Forum.", "en": "Your name in the game and the forum." },
     "account.promise": { "de": "Deine E-Mail-Adresse sieht niemand. Wir geben deine Daten nicht weiter. Sichtbar ist nur dein Name.", "en": "Nobody sees your email address. We do not share your data. Only your name is visible." },
     "account.passwordHint": { "de": "Mindestens 10 Zeichen.", "en": "At least 10 characters." },
     "account.needAccount": { "de": "Noch keinen Account? Registrieren", "en": "Need an account? Register" },
@@ -3666,7 +3666,7 @@ window.ZHTranslations = {
     "finish.intro": { "de": "Du bist mit Google angemeldet. Bevor du spielen und im Forum schreiben kannst, fehlen noch zwei Dinge.", "en": "You are signed in with Google. Two things are still missing before you can play and post in the forum." },
     "finish.via": { "de": "Angemeldet mit Google", "en": "Signed in with Google" },
     "finish.name": { "de": "Dein Spielername", "en": "Your player name" },
-    "finish.nameHint": { "de": "Dein Name im Spiel, im Forum und im Gästebuch.", "en": "Your name in the game, the forum and the guestbook." },
+    "finish.nameHint": { "de": "Dein Name im Spiel und im Forum.", "en": "Your name in the game and the forum." },
     "finish.submit": { "de": "Konto fertigstellen", "en": "Finish account" },
     "finish.cancel": { "de": "Abbrechen und abmelden", "en": "Cancel and sign out" },
     "finish.checking": { "de": "Dein Konto wird geprüft …", "en": "Checking your account …" },
@@ -4244,7 +4244,7 @@ Object.assign(window.ZHTranslations.messages, {
   "welcome.forum": {de:"im Forum Themen eröffnen und antworten",en:"start topics and reply in the forum"},
   "welcome.pulse": {de:"bei Community-Pulse-Abstimmungen mitmachen",en:"take part in Community Pulse votes"},
   "welcome.profile": {de:"ein eigenes Profil mit Avatar anlegen",en:"set up your own profile with an avatar"},
-  "welcome.name": {de:"Screenshots und Gästebucheinträge unter deinem Namen teilen",en:"share screenshots and guestbook entries under your name"},
+  "welcome.name": {de:"Screenshots unter deinem Namen teilen",en:"share screenshots under your name"},
   "welcome.accountNote": {de:"Dein ZHServer-Account ist auch dein Spielkonto. Charakter und Fortschritt werden später über deinen Account gespeichert.",en:"Your ZHServer account is also your game account. Your character and progress will later be saved to your account."},
   "welcome.playNote": {de:"Zum Spielen brauchst du einen kostenlosen Account. Dein Fortschritt wird gespeichert.",en:"You need a free account to play. Your progress is saved."},
   "welcome.register": {de:"Kostenlos registrieren",en:"Register for free"},
