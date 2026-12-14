@@ -199,6 +199,7 @@ body.zh-2026 .legal-section h2 { text-transform: none; letter-spacing: 0; }
 .zh-dot-big { width: 16px; height: 16px; }
 [data-state="offline"] .zh-dot { background: var(--zh-red); box-shadow: 0 0 10px var(--zh-red); }
 [data-state="offline"] .zh-dot::after, [data-state="checking"] .zh-dot::after { animation: none; opacity: 0; }
+html.zh-game-running .zh-dot::after { animation: none; }
 [data-state="checking"] .zh-dot { background: #6f7a80; box-shadow: none; }
 
 /* Bildkacheln Merch und Unterstützen */
