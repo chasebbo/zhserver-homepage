@@ -222,7 +222,14 @@
         const exampleNote = panel.querySelector("[data-radio-example]");
         exampleNote.hidden = !radioExample;
         exampleNote.textContent = radioExample ? (en() ? "Example messages, no live data yet" : "Beispielmeldungen, noch keine echten Daten") : "";
-        const ago = at => { const min = Math.max(0, Math.round((Date.now() - at) / 60000)); return en() ? (min < 1 ? "just now" : min + " min ago") : (min < 1 ? "gerade eben" : "vor " + min + " Min."); };
+        // Alter der Meldung in Minuten, ab einer Stunde in Stunden, ab einem Tag in Tagen (die Funkliste kann Meldungen von gestern enthalten)
+        const ago = at => {
+            const min = Math.max(0, Math.round((Date.now() - at) / 60000)), h = Math.floor(min / 60), d = Math.floor(min / 1440);
+            if (min < 1) return en() ? "just now" : "gerade eben";
+            if (min < 60) return en() ? min + " min ago" : "vor " + min + " Min.";
+            if (h < 24) return en() ? h + " h ago" : "vor " + h + " Std.";
+            return en() ? (d === 1 ? "1 day ago" : d + " days ago") : (d === 1 ? "vor 1 Tag" : "vor " + d + " Tagen");
+        };
         panel.querySelector("[data-radio-list]").replaceChildren(...messages.map(m => {
             const item = document.createElement("li"), time = document.createElement("span"), text = document.createElement("span");
             time.className = "zh-funk-time"; time.textContent = ago(m.at);
