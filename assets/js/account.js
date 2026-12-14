@@ -414,6 +414,7 @@
         document.getElementById('account-password-repeat-field').hidden = mode !== 'register';
         document.getElementById('account-consent-fields').hidden = mode !== 'register';
         document.getElementById('account-consent').checked = false;
+        document.getElementById('account-age').checked = false;
         form.querySelectorAll('[data-registration-only]').forEach(input => { input.disabled = mode !== 'register'; input.required = mode === 'register'; });
         const password = document.getElementById('account-password');
         document.getElementById('account-password-field').hidden = mode === 'forgot';
@@ -434,7 +435,7 @@
         if (mode === 'forgot') other.href = authUrl('login', next);
         language.bind(other, mode === 'forgot' ? 'recovery.backToSignIn' : mode === 'register' ? 'account.alreadyRegistered' : 'account.needAccount');
         form.addEventListener('invalid', event => {
-            setMessage(event.target.id === 'account-consent' ? 'legal.acceptanceRequired' :
+            setMessage(event.target.id === 'account-age' ? 'legal.age16Required' : event.target.id === 'account-consent' ? 'legal.acceptanceRequired' :
                 event.target.id === 'account-email' && event.target.validity.typeMismatch ? 'account.emailInvalid' :
                 event.target === password && password.validity.tooShort ? 'account.passwordTooShort' : 'account.requiredFields');
         }, true);
@@ -474,6 +475,9 @@
         form.addEventListener('submit', async event => {
             event.preventDefault(); if (form.dataset.busy === 'true') return;
             resendButton.hidden = true;
+            if (mode === 'register' && !document.getElementById('account-age').checked) {
+                setMessage('legal.age16Required'); document.getElementById('account-age').focus(); return;
+            }
             if (mode === 'register' && !document.getElementById('account-consent').checked) {
                 setMessage('legal.acceptanceRequired'); document.getElementById('account-consent').focus(); return;
             }
