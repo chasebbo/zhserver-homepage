@@ -6,9 +6,9 @@
 
     // Vorbereitete Teile. Erst einschalten, wenn es dafür echte Daten gibt bzw. die Version live ist.
     const FEATURES = {
-        gates: false,       // Tore der Safezone
+        gates: true,        // Tore des Handelsdistrikts (14.12.2026): Angriff aus dem Funk "Bewegung vor Tor ..." oder aus "gates" in get_world_status
         hordeRadio: false,  // Funk-Countdown zur nächsten Horde
-        radioTicker: false, // Funk-Ticker, braucht "radio" in get_world_status
+        radioTicker: true,  // Funk-Ticker aus "radio" in get_world_status (14.12.2026)
         serverPing: false,  // Ping des Spielservers
         serverUptime: false,// Laufzeit des Spielservers
         heroVideo: false,   // kurzes Video im Startbild
