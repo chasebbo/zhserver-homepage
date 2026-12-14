@@ -449,8 +449,6 @@ body.zh-play-page .game-entry-load-hint { display: none; }
 body.zh-play-page .game-home-hint { display: flex; align-items: flex-start; gap: 10px; max-width: 58ch; padding: 10px 12px; border: 1px solid var(--zh-gold-line); border-radius: 10px; background: rgba(10, 14, 17, .7); }
 body.zh-play-page .game-home-hint[hidden] { display: none; }
 body.zh-play-page .game-home-hint-close { min-width: 44px; min-height: 44px; margin: -12px -12px -12px 0; border: 0; background: none; color: #dedbd0; font-size: 1.1rem; cursor: pointer; }
-/* Vollbild unten rechts im Rahmen */
-body.zh-play-page .zh-play-fullscreen { position: absolute; right: 18px; bottom: 18px; z-index: 1; }
 /* Vollbild vor dem Start: nur der Spielrahmen füllt den Bildschirm, ohne Rand, Rundung und Seite drumherum */
 body.zh-play-page .zh-play-frame:fullscreen { display: flex; width: 100%; height: 100%; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; animation: none; background: #070a0d; }
 body.zh-play-page .zh-play-frame:fullscreen .landing-play-stage { flex: 1 1 auto; width: 100%; aspect-ratio: auto; }
@@ -658,6 +656,35 @@ body.zh-home .zh-hero-slides .zh-hero-image.is-current { animation: zhHeroZoom 2
     body.zh-home .zh-hero { min-height: var(--zh-startbild-handy-h); }
     body.zh-play-page .zh-play-frame:not(:fullscreen):not(:has(#game-wrapper:not([hidden]))) { height: var(--zh-startbild-handy-h); }
     body.zh-play-page .zh-play-frame:not(:fullscreen):not(:has(#game-wrapper:not([hidden]))) .landing-play-stage { height: 100%; }
+}
+/* 415 Teil 3 (Sebastian 9.12.2026): vor dem Start steht über dem Spielfeld dieselbe Leiste wie beim Spielen, ohne „Zurück zur Homepage“.
+   Am PC hat das Spielfeld schon die gewählte Größe (Klein, Mittel, Groß) im Format 16:9, Mittel ist voreingestellt. Nach dem Start gilt die Leiste des Spiels. */
+body.zh-play-page .zh-play-frame:not(:has(#game-wrapper:not([hidden]))) { display: flex; flex-direction: column; }
+.game-entry-page .game-stage-bar.zh-play-bar { display: flex; height: 48px; padding: 0 12px 0 18px; border-bottom-color: rgba(201, 164, 92, .25); }
+.game-entry-page .zh-play-bar .game-stage-actions { align-items: center; }
+.game-entry-page .zh-play-bar-full { text-transform: uppercase; }
+.game-entry-page .zh-play-bar-full[hidden] { display: none; }
+body.zh-play-page .zh-play-frame:has(#game-wrapper:not([hidden])) .zh-play-bar { display: none; }
+body.zh-play-page .zh-play-frame:not(:fullscreen):not(:has(#game-wrapper:not([hidden]))) .landing-play-stage { flex: 1 1 auto; height: auto; min-height: 0; }
+@media (max-width: 640px) and (orientation: portrait) {
+    body.zh-play-page .zh-play-frame:not(:fullscreen):not(:has(#game-wrapper:not([hidden]))) { height: calc(var(--zh-startbild-handy-h) + 48px); }
+}
+/* Flaches Querformat: Die Leiste des Spiels wird dort eine Schiene rechts, die Leiste vor dem Start bleibt waagrecht. */
+@media (orientation: landscape) and (max-height: 500px) {
+    .game-entry-page .game-stage-bar.zh-play-bar { flex-direction: row; justify-content: space-between; width: auto; height: 48px; padding: 0 8px 0 14px; border-left: 0; border-bottom: 1px solid rgba(201, 164, 92, .25); }
+    .game-entry-page .zh-play-bar .game-stage-title { flex-direction: row; gap: 10px; }
+    .game-entry-page .zh-play-bar .game-stage-title span:last-child { display: inline; }
+    .game-entry-page .zh-play-bar .game-stage-actions { flex-direction: row; width: auto; }
+    .game-entry-page .zh-play-bar .game-stage-button { width: auto; min-height: 38px; padding: 8px 12px; font-size: .6rem; letter-spacing: .1em; }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 760px) and (min-height: 501px) {
+    html { --zh-feld-mittel: clamp(746px, calc((100dvh - var(--zh-head-h, 72px) - 124px) * 16 / 9), calc(100vw - 96px)); }
+    html[data-zh-stage-size="mittel"] { --zh-feld: var(--zh-feld-mittel); }
+    html[data-zh-stage-size="klein"] { --zh-feld: max(640px, min(960px, calc(var(--zh-feld-mittel) * .8))); }
+    html[data-zh-stage-size="gross"] { --zh-feld: clamp(746px, calc((100dvh - var(--zh-head-h, 72px) - 76px) * 16 / 9), calc(100vw - 32px)); }
+    html body.zh-play-page .zh-play-frame:not(:fullscreen):not(:has(#game-wrapper:not([hidden]))) { width: var(--zh-feld, var(--zh-feld-mittel)); max-width: none; height: auto; margin-left: calc((100% - var(--zh-feld, var(--zh-feld-mittel))) / 2); }
+    html body.zh-play-page .zh-play-frame:not(:fullscreen):not(:has(#game-wrapper:not([hidden]))) .landing-play-stage { flex: none; height: auto; aspect-ratio: 16 / 9; }
+    html[data-zh-stage-size="klein"] body.zh-play-page .zh-play-start { padding-top: 24px; padding-bottom: 24px; gap: 12px; }
 }
 /* Startbild: Server, Version und Alpha-Hinweis oben links im Bild, gleicher Randabstand wie der Titel links */
 body.zh-home .zh-hero > .zh-hero-pills { position: absolute; z-index: 1; top: 52px; left: 52px; right: 52px; }
