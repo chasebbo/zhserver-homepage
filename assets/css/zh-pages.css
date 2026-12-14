@@ -738,6 +738,9 @@ body.zh-home .zh-wechsel-punkte button:focus-visible { outline: 2px solid var(--
 @media (prefers-reduced-motion: reduce) { body.zh-home .zh-wechsel-bild, body.zh-home .zh-wechsel-punkte button::before { transition: none; } }
 @media (min-width: 981px) {
     body.zh-home .zh-wechsel { position: absolute; z-index: 0; top: 0; right: 0; bottom: 0; width: calc((100% - 8px) * .36 + 4px); aspect-ratio: auto; }
+    /* Breite Bilder, deren Handlung nicht in die hohe Fläche passt: der Teil mit der Handlung als Streifen über die ganze Breite (--zoom, --links), dahinter dasselbe Bild unscharf */
+    body.zh-home .zh-wechsel-weit::before { content: ""; position: absolute; inset: -40px; background: var(--bild, none) center / cover; filter: blur(18px) brightness(.45); }
+    body.zh-home .zh-wechsel-weit img { position: absolute; top: 44%; left: var(--links, 0); width: calc(100% * var(--zoom, 1)); max-width: none; height: auto; transform: translateY(-50%); }
 }
 @media (max-width: 980px) {
     body.zh-home .zh-mosaik-flugzeug { grid-row: 1 / -1; }
@@ -748,6 +751,7 @@ body.zh-home .zh-wechsel-punkte button:focus-visible { outline: 2px solid var(--
 }
 @media (max-width: 640px) {
     body.zh-home .zh-wechsel { aspect-ratio: 3 / 2; }
+    body.zh-home .zh-wechsel-bild img { object-position: var(--fokus-handy, var(--fokus, 50%)) center; }
     body.zh-home .zh-wechsel-bild figcaption { padding: 40px 18px 36px; font-size: 17px; }
     body.zh-home .zh-wechsel-punkte { bottom: 6px; }
 }
