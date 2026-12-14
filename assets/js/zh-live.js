@@ -36,6 +36,21 @@
     };
     const en = () => lang.language === "en";
 
+    // Lagekarte (14.12.2026): Mittelpunkt und Halbmesser jedes Ortes in Zellen, aus world_status.gd im Spiel (places()).
+    // Die Karte zeigt die Spielkarte von x 0 bis 5760 und y 60 bis 900, geteilt in West (bis x 2880) und Ost.
+    const MAP = { y0: 60, h: 840, half: 2880 };
+    const MAP_PLACES = {
+        handelsposten_nw: [152, 175, 20], safezone: [1430, 700, 95], hof_ost: [1616, 716, 25], steinbruch_ost: [1764, 702.5, 28],
+        altdorf: [2341, 811, 55], gefaengnis: [2528, 201, 35], tankstelle_ost: [2780, 797, 40], konvoi: [3455, 805, 45],
+        grenzstadt: [3800, 807, 80], kontrollpunkt_ost: [4702, 800, 30], militaerbasis_ost: [5636, 760, 40], portal_ost: [5628, 743, 14]
+    };
+    // Tore des Handelsdistrikts: Kennung im Spiel (safezone_layout.gd GATES) und Name im Funk (GATE_RUSH_NAMES)
+    const GATES = { north: ["N", "Nord", "north"], west: ["W", "West", "west"], east: ["E", "Ost", "east"], south: ["S", "Süd", "south"] };
+    // Funkspruch des Spiels beim Ansturm auf ein Tor (dedicated_server.gd GATE_FUNK_RUSH); er kommt nur auf Deutsch
+    const RUSH = /Bewegung vor Tor (Nord|Süd|West|Ost)\. Viele\. Haltet die Mauer/;
+    const RUSH_WINDOW_MS = 5 * 60000; // Warnung etwa eine Minute vorher, dann Ansturm und Kampf am Tor
+    const radioEn = de => { const m = de.match(RUSH); if (!m) return null; const g = Object.values(GATES).find(v => v[1] === m[1]); return `… Movement at the ${g[2]} gate. Many of them. Hold the wall …`; };
+
     // Antwort: {online, reported_at, percents: {militaer, ueberlebende, infiziert, umkaempft}, places: [{id, name, state}]}.
     // Nur online: true mit vier ganzen Zahlen, die zusammen 100 ergeben, gilt; sonst null ("derzeit nicht verfügbar").
     function parseWorld(data) {
@@ -49,8 +64,11 @@
         }
         // Funkmeldungen, neueste zuerst. Form: {id, at, de, en}.
         const radio = (Array.isArray(r.radio) ? r.radio : []).filter(m => m && typeof m.de === "string" && m.de.trim() && !Number.isNaN(Date.parse(m.at)))
-            .map(m => ({ at: Date.parse(m.at), de: m.de.trim(), en: typeof m.en === "string" && m.en.trim() ? m.en.trim() : m.de.trim() })).slice(0, 6);
-        return { percents, places, radio };
+            .map(m => ({ at: Date.parse(m.at), de: m.de.trim(), en: typeof m.en === "string" && m.en.trim() ? m.en.trim() : (radioEn(m.de.trim()) || m.de.trim()) })).slice(0, 6);
+        // Tore, falls der Server sie meldet: [{id: "N"|"S"|"W"|"E", state: "ruhig"|"angriff"}]
+        const gates = new Map();
+        for (const g of Array.isArray(r.gates) ? r.gates : []) if (g && typeof g.id === "string" && ["ruhig", "angriff"].includes(g.state)) gates.set(g.id, g.state);
+        return { percents, places, radio, gates, hasGates: Array.isArray(r.gates) };
     }
     // Höchstens 60 Sekunden zwischengespeichert, nur für den ersten Aufruf einer Seite; danach jede Minute frisch.
     // Eine ungültige Antwort oder ein Fehler löscht den Zwischenspeicher, damit nie alte Werte als live erscheinen.
@@ -76,7 +94,8 @@
         document.querySelectorAll("[data-world-card]").forEach(card => {
             const status = card.querySelector("[data-world-status]");
             card.querySelector(".zh-wl-values").hidden = !world;
-            card.querySelector(".zh-wl-bar").hidden = !world;
+            const bar = card.querySelector(".zh-wl-bar");
+            if (bar) bar.hidden = !world;
             status.hidden = Boolean(world);
             status.textContent = world ? "" : lang.t("ranks.unavailable");
             if (!world) return;
@@ -86,6 +105,7 @@
                 number.textContent = en() ? value + "%" : value + " %";
                 if (changed?.[index]) flash(number);
                 const share = card.querySelector(`[data-world-share="${key}"]`);
+                if (!share) return;
                 share.style.flexGrow = String(value);
                 share.hidden = value === 0;
             });
@@ -105,6 +125,83 @@
         });
     }
 
+    // Lagekarte: je Ort ein Kreis in der Farbe seines Zustands, umkämpfte Orte pulsieren (CSS)
+    function renderMap(world) {
+        document.querySelectorAll("[data-world-map]").forEach(map => {
+            map.hidden = !world;
+            if (!world) return;
+            for (const [id, [x, y, radius]] of Object.entries(MAP_PLACES)) {
+                const part = map.querySelector(`[data-map-part="${x < MAP.half ? "west" : "ost"}"]`);
+                let dot = part.querySelector(`[data-map-place="${id}"]`);
+                if (!dot) {
+                    dot = document.createElement("span");
+                    dot.className = "zh-lage-ort";
+                    dot.dataset.mapPlace = id;
+                    dot.style.left = (100 * (x % MAP.half) / MAP.half).toFixed(2) + "%";
+                    dot.style.top = (100 * (y - MAP.y0) / MAP.h).toFixed(2) + "%";
+                    dot.style.setProperty("--d", (200 * radius / MAP.half).toFixed(2));
+                    part.append(dot);
+                }
+                const got = world.places.get(id), names = PLACES[id];
+                dot.hidden = !got;
+                dot.dataset.state = got ? got.state : "";
+                dot.title = got ? (en() ? names[1] : (got.name || names[0])) + ": " + STATE_NAMES[got.state][en() ? 1 : 0] : "";
+            }
+        });
+    }
+
+    // Tore: ruhig oder angegriffen. Meldet der Server keine Tore, zählt ein Funkspruch "Bewegung vor Tor ..." der letzten 5 Minuten als Angriff.
+    function gateStates(world) {
+        const out = {};
+        for (const [key, [id, name]] of Object.entries(GATES)) {
+            const message = (world?.radio || []).find(m => Date.now() - m.at <= RUSH_WINDOW_MS && m.de.match(RUSH)?.[1] === name) || null;
+            const state = world?.hasGates ? (world.gates.get(id) || "ruhig") : (message ? "angriff" : "ruhig");
+            out[key] = { state, message: state === "angriff" ? message : null };
+        }
+        return out;
+    }
+    function renderGates(world, show) {
+        const panel = document.querySelector(".zh-gates");
+        if (!panel) return;
+        panel.classList.toggle("is-on", Boolean(show && world));
+        if (!show || !world) return;
+        const states = gateStates(world);
+        panel.querySelectorAll("[data-gate]").forEach(gate => {
+            const s = states[gate.dataset.gate];
+            if (!s) return;
+            const attack = s.state === "angriff";
+            gate.classList.toggle("is-angriff", attack);
+            gate.querySelector("[data-gate-state]").textContent = attack ? (en() ? "Under attack" : "Wird angegriffen") : (en() ? "Quiet" : "Ruhig");
+            gate.querySelector("[data-gate-fill]").style.width = "100%";
+            const funk = gate.querySelector("[data-gate-funk]");
+            funk.hidden = !s.message;
+            funk.textContent = s.message ? (en() ? s.message.en : s.message.de) : "";
+        });
+        const note = panel.querySelector("[data-lage-example]");
+        note.hidden = !lageExample;
+        note.textContent = lageExample ? (en() ? "Example data, no live data yet" : "Beispieldaten, noch keine echten Daten") : "";
+    }
+
+    // Vorschlag 14.12.2026: ?lage=ruhig oder ?lage=angriff zeigt Tore und Funk mit Beispieldaten (Funksprüche wie im Spiel).
+    // Bei "angriff" wird Tor Süd angegriffen und die Safezone ist umkämpft. Ohne Antwort des Servers gelten die Startzustände des Spiels.
+    const lageExample = ["ruhig", "angriff"].includes(new URLSearchParams(location.search).get("lage")) ? new URLSearchParams(location.search).get("lage") : null;
+    const START = { safezone: "ueberlebende", hof_ost: "infiziert", steinbruch_ost: "infiziert", altdorf: "infiziert", tankstelle_ost: "infiziert", konvoi: "infiziert", grenzstadt: "infiziert",
+        kontrollpunkt_ost: "militaer", militaerbasis_ost: "militaer", portal_ost: "militaer", gefaengnis: "infiziert", handelsposten_nw: "ueberlebende" };
+    function exampleWorld(world) {
+        const places = new Map(world ? world.places : Object.entries(START).map(([id, state]) => [id, { name: "", state }]));
+        const said = (min, de) => ({ at: Date.now() - min * 60000, de, en: radioEn(de) || de });
+        const radio = lageExample === "angriff"
+            ? [said(0.4, "… Bewegung vor Tor Süd. Viele. Haltet die Mauer …"), said(17, "… Die Kiste ist unten bei Grenzstadt. Das hat man weit gehört. Beeilt euch …"), said(31, "… Bewegung vor Tor West. Viele. Haltet die Mauer …")]
+            : [said(17, "… Die Kiste ist unten bei Grenzstadt. Das hat man weit gehört. Beeilt euch …"), said(31, "… Bewegung vor Tor West. Viele. Haltet die Mauer …")];
+        if (lageExample === "angriff") places.set("safezone", { ...places.get("safezone"), state: "umkaempft" });
+        // Anteile wie im Spiel (world_status.gd percents): ganze Zahlen, zusammen 100, Rest an die größten Nachkommastellen
+        const exact = STATES.map(s => 100 * [...places.values()].filter(p => p.state === s).length / places.size);
+        const percents = exact.map(Math.floor);
+        const order = exact.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0]);
+        for (let i = 0, rest = 100 - percents.reduce((a, b) => a + b, 0); i < rest; i++) percents[order[i % 4][1]] += 1;
+        return { percents, places, radio, gates: new Map(), hasGates: false };
+    }
+
     // Funk-Ticker im Lagezentrum. ?funk=beispiel zeigt Beispielmeldungen.
     const radioExample = new URLSearchParams(location.search).get("funk") === "beispiel";
     const EXAMPLES = [[2, "Portalbasis Ost braucht Nachschub", "Portal Base East needs supplies"], [6, "Horde bei Ausgebrannter Konvoi", "Horde at Burnt-out Convoy"],
@@ -112,7 +209,7 @@
     function renderRadio(world) {
         const panel = document.querySelector("[data-radio-panel]");
         if (!panel) return;
-        const messages = radioExample ? EXAMPLES.map(([min, de, enText]) => ({ at: Date.now() - min * 60000, de, en: enText })) : (ui.features.radioTicker ? world?.radio || [] : []);
+        const messages = radioExample ? EXAMPLES.map(([min, de, enText]) => ({ at: Date.now() - min * 60000, de, en: enText })) : (ui.features.radioTicker || lageExample ? world?.radio || [] : []);
         panel.classList.toggle("is-on", messages.length > 0);
         const exampleNote = panel.querySelector("[data-radio-example]");
         exampleNote.hidden = !radioExample;
@@ -132,14 +229,17 @@
         if (ui.features.worldStatus) {
             try { world = await readWorld(firstLoad); } catch (_) { forget(); }
         }
+        if (lageExample) world = exampleWorld(world);
         firstLoad = false;
         const changed = world && current ? world.percents.map((value, index) => value !== current.percents[index]) : null;
         current = world;
         renderCards(world, changed);
+        renderMap(world);
         renderPlaces(world);
+        renderGates(world, ui.features.gates || lageExample);
         renderRadio(world);
     }
-    document.addEventListener("zh:languagechange", () => { renderCards(current, null); renderPlaces(current); renderRadio(current); });
+    document.addEventListener("zh:languagechange", () => { renderCards(current, null); renderMap(current); renderPlaces(current); renderGates(current, ui.features.gates || lageExample); renderRadio(current); });
 
     function tick() {
         clearTimeout(timer);
