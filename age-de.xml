@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<!-- age classification (age-label.com) -->
+<age-declaration>
+  <ageblock-basic>
+    <age-issuer>ZHServer</age-issuer>
+    <age-issuer-url>www.zhserver.de</age-issuer-url>
+    <last-change>2026-12-14</last-change>
+    <label-version>2.0</label-version>
+    <revisit-after>1days</revisit-after>
+  </ageblock-basic>
+  <ageblock-labeltype>
+    <httpheader>false</httpheader>
+    <htmlmeta>false</htmlmeta>
+    <phraselabel>false</phraselabel>
+    <agesubmit>false</agesubmit>
+    <label-z>false</label-z>
+    <xmlfile>true</xmlfile>
+    <default-age>16</default-age>
+  </ageblock-labeltype>
+  <ageblock-labeltype-definition>
+    <labeltype-xmlfile>
+      <label class="website">
+        <scope>*.zhserver.de/*</scope>
+        <scope>*.zhserver.de</scope>
+        <age>16</age>
+      </label>
+    </labeltype-xmlfile>
+  </ageblock-labeltype-definition>
+</age-declaration>
