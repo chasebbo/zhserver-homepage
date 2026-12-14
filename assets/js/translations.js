@@ -4503,6 +4503,8 @@ Object.assign(window.ZHTranslations.copy, {
   "start-wechsel-ritter": {de:"Kämpf mit herkömmlichen Waffen oder in einer Ritterrüstung. Das ist dir überlassen.",en:"Fight with conventional weapons or in a suit of knight's armour. It's up to you."},
   "start-wechsel-horde": {de:"Nachts zieht eine Zombiehorde herum. Hoffe, dass sie dich nicht findet.",en:"At night a zombie horde roams around. Hope it doesn't find you."},
   "start-wechsel-basis": {de:"Bau dir eine Basis oder besetz ein Haus in der Stadt.",en:"Build yourself a base or take over a house in town."},
+  "start-wechsel-kaldra": {de:"Schau, wie viele Wellen du schaffst.",en:"See how many waves you can survive."},
+  "start-wechsel-keller": {de:"Betritt den Keller und schau, ob du lebend wieder rauskommst.",en:"Enter the cellar and see if you make it out alive."},
   "start-wechsel-fahrt-alt": {de:"Militärfahrzeug auf der Straße, daneben Zombies",en:"Military vehicle on the road with zombies nearby"},
   "start-wechsel-lager-alt": {de:"Lagerfeuer mit Überlebenden",en:"Campfire with survivors"},
   "start-wechsel-label": {de:"Bilder aus dem Spiel",en:"Pictures from the game"},
