@@ -11,12 +11,13 @@
     const signIn = document.getElementById('finish-signin');
     const nameInput = document.getElementById('finish-name');
     const consent = document.getElementById('finish-consent');
+    const age = document.getElementById('finish-age');
     const submit = document.getElementById('finish-submit');
     const cancel = document.getElementById('finish-cancel');
     const status = document.getElementById('finish-status');
     let statusKey = '', busy = false, leaving = false;
     language.bind(document.querySelector('title'), 'finish.pageTitle');
-    nameInput.value = ''; consent.checked = false;
+    nameInput.value = ''; consent.checked = false; age.checked = false;
     function setStatus(key) {
         statusKey = key;
         status.hidden = !key;
@@ -34,14 +35,14 @@
         check.hidden = pending;
         if (!pending) language.bind(check, state.status === 'guest' ? 'finish.guest' :
             state.status === 'unavailable' ? 'account.unavailable' : 'finish.checking');
-        submit.disabled = busy; cancel.disabled = busy; nameInput.disabled = busy; consent.disabled = busy;
+        submit.disabled = busy; cancel.disabled = busy; nameInput.disabled = busy; consent.disabled = busy; age.disabled = busy;
     }
     // The browser reports every invalid field; the message names the first one.
     let reported = false;
     form.addEventListener('invalid', event => {
         if (reported) return;
         reported = true; setTimeout(() => { reported = false; }, 0);
-        setStatus(event.target === consent ? 'legal.acceptanceRequired' : 'account.nameInvalid');
+        setStatus(event.target === age ? 'legal.age16Required' : event.target === consent ? 'legal.acceptanceRequired' : 'account.nameInvalid');
     }, true);
     form.addEventListener('submit', async event => {
         event.preventDefault();
@@ -49,6 +50,7 @@
         const identity = window.ZHIdentity, owner = identity?.state.userId;
         const name = nameInput.value.trim();
         if (!identity?.validName(name)) { setStatus('account.nameInvalid'); nameInput.focus(); return; }
+        if (!age.checked) { setStatus('legal.age16Required'); age.focus(); return; }
         if (!consent.checked) { setStatus('legal.acceptanceRequired'); consent.focus(); return; }
         busy = true; render(identity.state); setStatus('account.working');
         try {
