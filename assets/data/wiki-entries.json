@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "2026-12-07 Stand Alpha 0.3.1",
+    "version": "2026-12-14 Stand Alpha 0.3.1",
     "purpose": "Spieler-Wiki für Zombiehölle Survival. Werte aus dem Spiel, Stand Alpha 0.3.1.",
     "image_statuses": [
       "FINAL",
@@ -22,7 +22,7 @@
       "abwehr": "Abwehr",
       "versorgung": "Versorgung",
       "einrichtung": "Einrichtung",
-      "aussehen": "Aussehen und Ausbau",
+      "aussehen": "Weitere Karten und Ausbau",
       "safezones": "Handelsdistrikt",
       "fahrzeuge": "Fahrzeuge",
       "gebaeude_staedte": "Gebäude & Städte",
@@ -69,7 +69,7 @@
         },
         {
           "id": "aussehen",
-          "label": "Aussehen und Ausbau"
+          "label": "Weitere Karten und Ausbau"
         }
       ],
       "welt": [
@@ -375,7 +375,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Boden für deine Basis. Aussehen mit V: Wohnhaus-Dielenboden. Ausbau mit U zum Steinboden.",
+      "description": "Boden für deine Basis. Gleich dahinter im Baumenü: Wohnhaus-Dielenboden. Ausbau mit U zum Steinboden.",
       "usage": "Baumenü (B), Reiter HOLZ",
       "status": "IM SPIEL",
       "tags": [
@@ -413,7 +413,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Wand für deine Basis. Aussehen mit V: Wohnhaus-Holzwand und Wohnhaus-Holzecke. Ausbau mit U zur Steinwand.",
+      "description": "Wand für deine Basis. Gleich dahinter im Baumenü: Wohnhaus-Holzwand und Wohnhaus-Holzecke. Ausbau mit U zur Steinwand.",
       "usage": "Baumenü (B), Reiter HOLZ",
       "status": "IM SPIEL",
       "tags": [
@@ -452,7 +452,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Tür für deine Basis, du öffnest sie mit E. Mit L schließt du sie ab. Online öffnet L das Codeschloss: Das Schloss zahlst du einmal (1 Schloss), dann stellst du einen Code ein. Aussehen mit V: Wohnhaus-Türrahmen. Ausbau mit U zur Stahltür.",
+      "description": "Tür für deine Basis, du öffnest sie mit E. Mit L schließt du sie ab. Online öffnet L das Codeschloss. Für die Holztür brauchst du dafür 1 Schloss, dann stellst du einen Code mit 4 bis 6 Ziffern ein. Einbauen und abschließen darf nur der Besitzer, in der Clanbasis der Anführer. Gleich dahinter im Baumenü: Wohnhaus-Türrahmen. Ausbau mit U zur Stahltür.",
       "usage": "Baumenü (B), Reiter HOLZ",
       "status": "IM SPIEL",
       "tags": [
@@ -527,7 +527,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Wand mit Fenster für deine Basis. Aussehen mit V: Wohnhaus-Holzfensterwand. Ausbau mit U zur Steinfensterwand.",
+      "description": "Wand mit Fenster für deine Basis. Gleich dahinter im Baumenü: Wohnhaus-Holzfensterwand. Ausbau mit U zur Steinfensterwand.",
       "usage": "Baumenü (B), Reiter HOLZ",
       "status": "IM SPIEL",
       "tags": [
@@ -677,7 +677,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Besteigbar, Plattform 3 m.",
+      "description": "Besteigbar, Plattform 3 m. Oben erreicht dich kein Zombie. Hinauf dürfen nur Mitglieder der Basis.",
       "usage": "Baumenü (B), Reiter HOLZ",
       "status": "IM SPIEL",
       "tags": [
@@ -788,7 +788,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Boden für deine Basis. Aussehen mit V: Betonboden, Wohnhaus-Steinboden und Fliesenboden. Jedes Aussehen hat eigene Kosten. Ausbau mit U zum Metallboden.",
+      "description": "Boden für deine Basis. Gleich dahinter im Baumenü: Betonboden, Wohnhaus-Steinboden und Fliesenboden. Ausbau mit U zum Metallboden.",
       "usage": "Baumenü (B), Reiter STEIN",
       "status": "IM SPIEL",
       "tags": [
@@ -824,7 +824,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Wand für deine Basis. Aussehen mit V: Betonwand, Betonwandecke, Putzwand und Putzecke. Jedes Aussehen hat eigene Kosten. Ausbau mit U zur Metallwand.",
+      "description": "Wand für deine Basis. Gleich dahinter im Baumenü: Betonwand, Betonwandecke, Putzwand und Putzecke. Ausbau mit U zur Metallwand.",
       "usage": "Baumenü (B), Reiter STEIN",
       "status": "IM SPIEL",
       "tags": [
@@ -899,7 +899,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Wand mit Fenster für deine Basis. Aussehen mit V: Putzwand mit Fenster.",
+      "description": "Wand mit Fenster für deine Basis. Gleich dahinter im Baumenü: Putzwand mit Fenster. Ausbau mit U zur Militär-Fensterwand (Metall 7, Nägel 4).",
       "usage": "Baumenü (B), Reiter STEIN",
       "status": "IM SPIEL",
       "tags": [
@@ -979,7 +979,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Dach für deine Basis, über deiner eigenen Figur wird es ausgeblendet. Aussehen mit V: Wohnhaus-Schieferdach und Flachdach.",
+      "description": "Dach für deine Basis, über deiner eigenen Figur wird es ausgeblendet. Gleich dahinter im Baumenü: Wohnhaus-Schieferdach und Flachdach.",
       "usage": "Baumenü (B), Reiter STEIN",
       "status": "IM SPIEL",
       "tags": [
@@ -1127,7 +1127,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Lager mit 12 Plätzen. Nur der Besitzer öffnet ihn, in der Clanbasis der Anführer.",
+      "description": "Lager mit 12 Plätzen. Öffnen dürfen ihn der Besitzer, in der Clanbasis der Anführer, und jeder, der den Code des eingebauten Schlosses kennt.",
       "usage": "Baumenü (B), Reiter METALL",
       "status": "IM SPIEL",
       "tags": [
@@ -1165,7 +1165,7 @@
       "image_status": "FINAL",
       "icon": "fa-regular fa-image",
       "icon_color": "",
-      "description": "Tür für deine Basis, du öffnest sie mit E. Mit L schließt du sie ab, online öffnet L das Codeschloss.",
+      "description": "Tür für deine Basis, du öffnest sie mit E. Mit L schließt du sie ab, online öffnet L das Codeschloss. Das Schloss ist schon im Baupreis, den Code mit 4 bis 6 Ziffern stellst du ohne Zusatzkosten ein.",
       "usage": "Baumenü (B), Reiter METALL",
       "status": "IM SPIEL",
       "tags": [
@@ -1202,7 +1202,7 @@
       "image_status": "FINAL",
       "icon": "fa-regular fa-image",
       "icon_color": "",
-      "description": "Tor, 2 Felder breit. Mit L schließt du es ab, online öffnet L das Codeschloss. Ausbau mit U zum Verstärkten Tor.",
+      "description": "Tor, 2 Felder breit. Mit L schließt du es ab, online öffnet L das Codeschloss. Das Schloss ist schon im Baupreis, den Code mit 4 bis 6 Ziffern stellst du ohne Zusatzkosten ein. Ausbau mit U zum Verstärkten Tor.",
       "usage": "Baumenü (B), Reiter METALL",
       "status": "IM SPIEL",
       "tags": [
@@ -1871,7 +1871,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Schmilzt Schrott und Erz zu Metall.",
+      "description": "Macht mit Holz aus Schrott Metall, aus Kupfer- und Zinkerz Messing und aus Sand Glas: 3 Schrott und 1 Holz ergeben 2 Metall, 1 leerer Kanister und 1 Holz 1 Metall, 6 Kupfererz, 4 Zinkerz und 2 Holz 8 Messingbarren, 2 Sand und 1 Holz 1 Glas.",
       "usage": "Baumenü (B), Reiter VERSORGUNG",
       "status": "IM SPIEL",
       "tags": [
@@ -1997,7 +1997,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Sammelt bei Regen Wasser, 1 je Regenphase, höchstens 10. Mit E nimmst du Wasser.",
+      "description": "Sammelt bei Regen Wasser, 1 je 2 Minuten Regen, höchstens 10. Mit E nimmst du Wasser.",
       "usage": "Baumenü (B), Reiter VERSORGUNG",
       "status": "IM SPIEL",
       "tags": [
@@ -2142,7 +2142,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Wasserfilter für die Wasserversorgung deiner Basis.",
+      "description": "Macht in 60 Sekunden aus 1 schmutzigem Wasser 1 sauberes Wasser.",
       "usage": "Baumenü (B), Reiter VERSORGUNG",
       "status": "IM SPIEL",
       "tags": [
@@ -2302,7 +2302,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-fire",
       "icon_color": "",
-      "description": "Die Feuertonne braucht Holz und wärmt wie das Lagerfeuer.",
+      "description": "Die Feuertonne braucht Holz und wärmt wie das Lagerfeuer. 1 Holz brennt 15 Minuten, mit Nachlegen bis 45 Minuten. Kochen kannst du an ihr nicht.",
       "usage": "Baumenü (B), Reiter VERSORGUNG",
       "status": "IM SPIEL",
       "tags": [
@@ -2334,7 +2334,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-industry",
       "icon_color": "",
-      "description": "Werkstatt für deine Basis.",
+      "description": "Macht aus 1 Zement, 2 Sand, 2 Kies und 1 Wasser 4 Beton.",
       "usage": "Baumenü (B), Reiter VERSORGUNG",
       "status": "IM SPIEL",
       "tags": [
@@ -2371,7 +2371,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-scissors",
       "icon_color": "",
-      "description": "Werkstatt für deine Basis. Am Nähtisch stellst du Verbände her.",
+      "description": "Am Nähtisch machst du aus 2 Stoff 1 Verband und aus 4 Stoff und 1 Draht 3 Leere Sandsäcke.",
       "usage": "Baumenü (B), Reiter VERSORGUNG",
       "status": "IM SPIEL",
       "tags": [
@@ -2411,7 +2411,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-fire",
       "icon_color": "",
-      "description": "Werkstatt für deine Basis.",
+      "description": "Macht aus 2 Fisch und 1 Holz 2 Räucherfisch. Räucherfisch macht satter.",
       "usage": "Baumenü (B), Reiter VERSORGUNG",
       "status": "IM SPIEL",
       "tags": [
@@ -2690,7 +2690,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Die Dusche macht dich ganz sauber. Aussehen mit V: Lagerdusche.",
+      "description": "Die Dusche macht dich ganz sauber. Gleich dahinter im Baumenü: Lagerdusche. Sie braucht 2 Wasser aus einer Regentonne oder einem Wassertank in 12 m oder aus deiner Tasche.",
       "usage": "Baumenü (B), Reiter EINRICHTUNG",
       "status": "IM SPIEL",
       "tags": [
@@ -2727,7 +2727,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Waschen macht dich etwas sauberer, die Dusche ganz. Aussehen mit V: Waschwanne.",
+      "description": "Waschen macht dich etwas sauberer, die Dusche ganz. Gleich dahinter im Baumenü: Waschwanne. Waschen braucht 1 Wasser aus einer Regentonne oder einem Wassertank in 12 m oder aus deiner Tasche.",
       "usage": "Baumenü (B), Reiter EINRICHTUNG",
       "status": "IM SPIEL",
       "tags": [
@@ -2755,7 +2755,7 @@
     },
     {
       "id": "world_military_interior_rug_01",
-      "name": "Teppichläufer",
+      "name": "Bodenläufer",
       "category": "bausystem",
       "subcategory": "einrichtung",
       "visual_id": "world_military_interior_rug_01",
@@ -2764,7 +2764,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Teppichläufer für deine Basis.",
+      "description": "Bodenläufer für deine Basis.",
       "usage": "Baumenü (B), Reiter EINRICHTUNG",
       "status": "IM SPIEL",
       "tags": [
@@ -3058,12 +3058,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Boden aus Beton. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Steinboden (V beim Setzen, am Handy DREHEN), Reiter STEIN",
+      "description": "Boden aus Beton. Eigene Karte direkt hinter der Karte Steinboden.",
+      "usage": "Baumenü (B), Reiter STEIN, hinter der Karte Steinboden",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Steinboden"
       ],
       "stats": [
@@ -3092,12 +3091,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Wand aus Beton. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Steinwand (V beim Setzen, am Handy DREHEN), Reiter STEIN",
+      "description": "Wand aus Beton. Eigene Karte direkt hinter der Karte Steinwand.",
+      "usage": "Baumenü (B), Reiter STEIN, hinter der Karte Steinwand",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Steinwand"
       ],
       "stats": [
@@ -3127,12 +3125,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Wandecke aus Beton. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Steinwand (V beim Setzen, am Handy DREHEN), Reiter STEIN",
+      "description": "Wandecke aus Beton. Eigene Karte direkt hinter der Karte Steinwand.",
+      "usage": "Baumenü (B), Reiter STEIN, hinter der Karte Steinwand",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Steinwand"
       ],
       "stats": [
@@ -3163,12 +3160,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Holzwand wie in den Wohnhäusern. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Holzwand (V beim Setzen, am Handy DREHEN), Reiter HOLZ",
+      "description": "Holzwand wie in den Wohnhäusern. Eigene Karte direkt hinter der Karte Holzwand.",
+      "usage": "Baumenü (B), Reiter HOLZ, hinter der Karte Holzwand",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Holzwand"
       ],
       "stats": [
@@ -3201,12 +3197,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Holzecke wie in den Wohnhäusern. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Holzwand (V beim Setzen, am Handy DREHEN), Reiter HOLZ",
+      "description": "Holzecke wie in den Wohnhäusern. Eigene Karte direkt hinter der Karte Holzwand.",
+      "usage": "Baumenü (B), Reiter HOLZ, hinter der Karte Holzwand",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Holzwand"
       ],
       "stats": [
@@ -3240,12 +3235,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Holzfensterwand wie in den Wohnhäusern. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Fensterwand (V beim Setzen, am Handy DREHEN), Reiter HOLZ",
+      "description": "Holzfensterwand wie in den Wohnhäusern. Eigene Karte direkt hinter der Karte Fensterwand.",
+      "usage": "Baumenü (B), Reiter HOLZ, hinter der Karte Fensterwand",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Fensterwand"
       ],
       "stats": [
@@ -3283,12 +3277,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Offener Türrahmen wie in den Wohnhäusern. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Holztür (V beim Setzen, am Handy DREHEN), Reiter HOLZ",
+      "description": "Offener Türrahmen wie in den Wohnhäusern. Eigene Karte direkt hinter der Karte Holztür.",
+      "usage": "Baumenü (B), Reiter HOLZ, hinter der Karte Holztür",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Holztür"
       ],
       "stats": [
@@ -3321,12 +3314,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Dielenboden wie in den Wohnhäusern. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Holzboden (V beim Setzen, am Handy DREHEN), Reiter HOLZ",
+      "description": "Dielenboden wie in den Wohnhäusern. Eigene Karte direkt hinter der Karte Holzboden.",
+      "usage": "Baumenü (B), Reiter HOLZ, hinter der Karte Holzboden",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Holzboden"
       ],
       "stats": [
@@ -3359,12 +3351,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Steinboden wie in den Wohnhäusern. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Steinboden (V beim Setzen, am Handy DREHEN), Reiter STEIN",
+      "description": "Steinboden wie in den Wohnhäusern. Eigene Karte direkt hinter der Karte Steinboden.",
+      "usage": "Baumenü (B), Reiter STEIN, hinter der Karte Steinboden",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Steinboden"
       ],
       "stats": [
@@ -3393,12 +3384,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Schieferdach wie auf den Wohnhäusern. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Steindach (V beim Setzen, am Handy DREHEN), Reiter STEIN",
+      "description": "Schieferdach wie auf den Wohnhäusern. Eigene Karte direkt hinter der Karte Steindach.",
+      "usage": "Baumenü (B), Reiter STEIN, hinter der Karte Steindach",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Steindach"
       ],
       "stats": [
@@ -3431,12 +3421,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Verputzte Wand wie an öffentlichen Gebäuden. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Steinwand (V beim Setzen, am Handy DREHEN), Reiter STEIN",
+      "description": "Verputzte Wand wie an öffentlichen Gebäuden. Eigene Karte direkt hinter der Karte Steinwand.",
+      "usage": "Baumenü (B), Reiter STEIN, hinter der Karte Steinwand",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Steinwand"
       ],
       "stats": [
@@ -3469,12 +3458,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Verputzte Ecke wie an öffentlichen Gebäuden. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Steinwand (V beim Setzen, am Handy DREHEN), Reiter STEIN",
+      "description": "Verputzte Ecke wie an öffentlichen Gebäuden. Eigene Karte direkt hinter der Karte Steinwand.",
+      "usage": "Baumenü (B), Reiter STEIN, hinter der Karte Steinwand",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Steinwand"
       ],
       "stats": [
@@ -3508,12 +3496,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Fensterwand wie an öffentlichen Gebäuden. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Steinfensterwand (V beim Setzen, am Handy DREHEN), Reiter STEIN",
+      "description": "Fensterwand wie an öffentlichen Gebäuden. Eigene Karte direkt hinter der Karte Steinfensterwand. Ausbau mit U zur Militär-Fensterwand (Metall 7, Nägel 4).",
+      "usage": "Baumenü (B), Reiter STEIN, hinter der Karte Steinfensterwand",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Steinfensterwand"
       ],
       "stats": [
@@ -3555,12 +3542,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Fliesenboden wie in Ämtern und Wachen. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Steinboden (V beim Setzen, am Handy DREHEN), Reiter STEIN",
+      "description": "Fliesenboden wie in Ämtern und Wachen. Eigene Karte direkt hinter der Karte Steinboden.",
+      "usage": "Baumenü (B), Reiter STEIN, hinter der Karte Steinboden",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Steinboden"
       ],
       "stats": [
@@ -3589,12 +3575,11 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Flachdach wie auf öffentlichen Gebäuden. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Steindach (V beim Setzen, am Handy DREHEN), Reiter STEIN",
+      "description": "Flachdach wie auf öffentlichen Gebäuden. Eigene Karte direkt hinter der Karte Steindach.",
+      "usage": "Baumenü (B), Reiter STEIN, hinter der Karte Steindach",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Steindach"
       ],
       "stats": [
@@ -3626,12 +3611,11 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-shower",
       "icon_color": "",
-      "description": "Dusche im Lagerstil. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Dusche (V beim Setzen, am Handy DREHEN), Reiter EINRICHTUNG",
+      "description": "Dusche im Lagerstil. Eigene Karte direkt hinter der Karte Dusche. Sie braucht 2 Wasser aus einer Regentonne oder einem Wassertank in 12 m oder aus deiner Tasche.",
+      "usage": "Baumenü (B), Reiter EINRICHTUNG, hinter der Karte Dusche",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Dusche"
       ],
       "stats": [
@@ -3667,12 +3651,11 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-sink",
       "icon_color": "",
-      "description": "Waschwanne aus Holz und Metall. Jedes Aussehen hat eigene Kosten.",
-      "usage": "Aussehen der Karte Waschbecken (V beim Setzen, am Handy DREHEN), Reiter EINRICHTUNG",
+      "description": "Waschwanne aus Holz und Metall. Eigene Karte direkt hinter der Karte Waschbecken. Waschen braucht 1 Wasser aus einer Regentonne oder einem Wassertank in 12 m oder aus deiner Tasche.",
+      "usage": "Baumenü (B), Reiter EINRICHTUNG, hinter der Karte Waschbecken",
       "status": "IM SPIEL",
       "tags": [
         "Baumenü",
-        "Aussehen",
         "Karte Waschbecken"
       ],
       "stats": [
@@ -4187,7 +4170,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-city",
       "icon_color": "",
-      "description": "Bürogebäude stehen in Nordheim, Weststadt, Stadt Ost und Stadt Süd, dazu der Stab im Fliegerhorst. Am Empfang, in den Büros und bei den Akten findest du Bargeld, Elektronik, Draht, Batterien und Kupfer. Karten findest du nur in Büros.",
+      "description": "Bürogebäude stehen in Nordheim, Weststadt, Stadt Ost und Stadt Süd, dazu der Stab im Fliegerhorst. Am Empfang, in den Büros und bei den Akten findest du Bargeld, Elektronik, Draht, Batterien und Kupfer. Karten findest du in Büros und im Eingang von Hochhäusern.",
       "usage": "Gebäude in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -4343,6 +4326,10 @@
         {
           "label": "Preis",
           "value": "850 Münzen beim Militär-Spezialhändler, ab Ruf 1000"
+        },
+        {
+          "label": "Magazin",
+          "value": "50 Schuss"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4454,7 +4441,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "#3b82f6",
-      "description": "Maschinenpistole mit Dauerfeuer für 9mm Munition. Eine Waffe mit fest eingebautem Schalldämpfer gibt es nicht. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
+      "description": "Maschinenpistole mit Dauerfeuer für 9mm Munition. Mit dem Schalldämpfer im Inventar ist sie leiser. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
       "usage": "Maschinenpistole",
       "status": "IM SPIEL",
       "tags": [
@@ -4480,7 +4467,11 @@
         },
         {
           "label": "Preis",
-          "value": "550 Münzen beim Militärhändler"
+          "value": "550 Münzen beim Militär-Spezialhändler, ab Ruf 1000"
+        },
+        {
+          "label": "Magazin",
+          "value": "30 Schuss"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4523,7 +4514,11 @@
         },
         {
           "label": "Preis",
-          "value": "1500 Münzen beim Militär-Spezialhändler"
+          "value": "1500 Münzen beim Militär-Spezialhändler, ab Ruf 1000"
+        },
+        {
+          "label": "Magazin",
+          "value": "50 Schuss"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4718,7 +4713,11 @@
         },
         {
           "label": "Preis",
-          "value": "700 Münzen beim Militär-Spezialhändler"
+          "value": "700 Münzen beim Militär-Spezialhändler, ab Ruf 1000"
+        },
+        {
+          "label": "Magazin",
+          "value": "50 Schuss"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4758,7 +4757,11 @@
         },
         {
           "label": "Preis",
-          "value": "1000 Münzen beim Militär-Spezialhändler"
+          "value": "1000 Münzen beim Militär-Spezialhändler, ab Ruf 1000"
+        },
+        {
+          "label": "Magazin",
+          "value": "50 Schuss"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4796,6 +4799,10 @@
         {
           "label": "Reichweite",
           "value": "30 m"
+        },
+        {
+          "label": "Magazin",
+          "value": "50 Schuss"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4815,7 +4822,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Mit der Axt fällst du Bäume, jeder Schlag bringt 1 Holz. Im Kampf schlägt sie gegen Zombies schneller zu.",
+      "description": "Mit der Axt fällst du Bäume, jeder Schlag bringt 1 Holz. Gegen Zombies schlägt die Axt so schnell wie beim Baumfällen, etwa dreimal je Sekunde.",
       "usage": "Werkzeug und Nahkampf",
       "status": "IM SPIEL",
       "tags": [
@@ -4829,7 +4836,7 @@
         },
         {
           "label": "Pause zwischen Angriffen",
-          "value": "1,2 s, gegen Zombies 0,8 s"
+          "value": "1,2 s, gegen Zombies 0,34 s"
         },
         {
           "label": "Reichweite",
@@ -4976,6 +4983,125 @@
           "resource_fuel_chem_01",
           "resource_wood_01"
         ]
+      }
+    },
+    {
+      "id": "tool_shovel_01",
+      "name": "Schaufel",
+      "category": "ausruestung",
+      "subcategory": "werkzeuge",
+      "visual_id": "tool_shovel_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-shield-halved",
+      "icon_color": "",
+      "description": "Mit der Schaufel gräbst du Sand und Kies. Die Werkbank stellt sie her.",
+      "usage": "Werkzeug",
+      "status": "IM SPIEL",
+      "tags": [
+        "Werkzeug",
+        "Sand",
+        "Kies"
+      ],
+      "stats": [
+        {
+          "label": "Herstellung",
+          "value": "Werkbank, 1 Holz und 2 Metall"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item"
+      }
+    },
+    {
+      "id": "tool_fishing_rod_01",
+      "name": "Angel",
+      "category": "ausruestung",
+      "subcategory": "werkzeuge",
+      "visual_id": "tool_fishing_rod_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-shield-halved",
+      "icon_color": "",
+      "description": "Mit der Angel fängst du Fisch. Jeder Wurf braucht einen Wurm. Andere Spieler sehen deine Schnur.",
+      "usage": "Werkzeug",
+      "status": "IM SPIEL",
+      "tags": [
+        "Werkzeug",
+        "Angeln"
+      ],
+      "stats": [
+        {
+          "label": "Preis",
+          "value": "35 Münzen beim Werkzeughändler"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item"
+      }
+    },
+    {
+      "id": "item_worms_01",
+      "name": "Würmer",
+      "category": "ausruestung",
+      "subcategory": "werkzeuge",
+      "visual_id": "item_worms_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-box",
+      "icon_color": "",
+      "description": "Köder zum Angeln. Jeder Wurf braucht einen Wurm.",
+      "usage": "Köder",
+      "status": "IM SPIEL",
+      "tags": [
+        "Angeln"
+      ],
+      "stats": [
+        {
+          "label": "Preis",
+          "value": "5 Münzen beim Werkzeughändler"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item"
+      }
+    },
+    {
+      "id": "item_map_01",
+      "name": "Karte",
+      "category": "ausruestung",
+      "subcategory": "werkzeuge",
+      "visual_id": "item_map_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-map",
+      "icon_color": "",
+      "description": "Die große Karte brauchst du als Gegenstand, ohne Karte öffnet M nichts. Sie zeigt nur, wo du schon warst. Einen Wegpunkt setzt du mit Rechtsklick, am Handy mit langem Drücken.",
+      "usage": "Gegenstand im Inventar",
+      "status": "IM SPIEL",
+      "tags": [
+        "Karte"
+      ],
+      "stats": [
+        {
+          "label": "Preis",
+          "value": "20 Münzen beim Werkzeughändler"
+        },
+        {
+          "label": "Fundort",
+          "value": "Büros, Eingang von Hochhäusern"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item"
       }
     },
     {
@@ -5136,7 +5262,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-vest",
       "icon_color": "#3b82f6",
-      "description": "Die stärkste Weste. Du findest sie als Beute im Keller, in Elite-Militärkisten und im Nordlager. Kaufen kannst du sie nicht, verkaufen schon. Solange Rüstung übrig ist, fängt keine Blutung an. Eine Weste gibt Rüstungspunkte. Ein Treffer zieht zuerst Rüstung ab, erst der Rest geht aufs Leben. Das gilt gegen Zombies und Spieler gleich. Eine leere Weste bleibt angezogen, der Schmied im Handelsdistrikt repariert sie für 1 Münze je 2 fehlende Punkte, aufgerundet.",
+      "description": "Die stärkste Weste. Du findest sie als Beute in Elite-Militärkisten, im Nordlager und im Flugzeugwrack. Kaufen kannst du sie nicht, verkaufen schon. Solange Rüstung übrig ist, fängt keine Blutung an. Eine Weste gibt Rüstungspunkte. Ein Treffer zieht zuerst Rüstung ab, erst der Rest geht aufs Leben. Das gilt gegen Zombies und Spieler gleich. Eine leere Weste bleibt angezogen, der Schmied im Handelsdistrikt repariert sie für 1 Münze je 2 fehlende Punkte, aufgerundet.",
       "usage": "Weste, nur Beute",
       "status": "IM SPIEL",
       "tags": [
@@ -5156,7 +5282,7 @@
         },
         {
           "label": "Fundort",
-          "value": "Keller, Elite-Militärkisten, Nordlager"
+          "value": "Elite-Militärkisten, Nordlager, Flugzeugwrack"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5280,7 +5406,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Hält 55 % eines Treffers von vorn ab. Ein Schild geht nur mit Kampfmesser, Machete, Schwert, Schlagstock oder Hammer.",
+      "description": "Hält von vorn 40 % eines Treffers ab. Hältst du die rechte Maustaste (am Handy BLOCKEN), sind es 80 %. Mit dem Einsatzschild bist du 10 % langsamer. Ein Schild geht nur mit Kampfmesser, Machete, Schwert, Schlagstock oder Hammer.",
       "usage": "Schild",
       "status": "IM SPIEL",
       "tags": [
@@ -5289,7 +5415,19 @@
       "stats": [
         {
           "label": "Schutz",
-          "value": "55 % von vorn"
+          "value": "40 % von vorn, gehoben 80 %"
+        },
+        {
+          "label": "Tempo",
+          "value": "10 % langsamer"
+        },
+        {
+          "label": "Platz",
+          "value": "Schild"
+        },
+        {
+          "label": "Preis",
+          "value": "120 Münzen bei der Schutzausrüstung"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5308,17 +5446,73 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Hält 40 % eines Treffers von vorn ab. Ein Schild geht nur mit Kampfmesser, Machete, Schwert, Schlagstock oder Hammer.",
+      "description": "Hält von vorn 40 % eines Treffers ab. Hältst du die rechte Maustaste (am Handy BLOCKEN), sind es 80 %. Mit dem Rundschild bist du 5 % langsamer. Du findest ihn in der Sakristei der Kirche. Ein Schild geht nur mit Kampfmesser, Machete, Schwert, Schlagstock oder Hammer.",
       "usage": "Schild",
       "status": "IM SPIEL",
       "tags": [
-        "Schild",
-        "Tagesauftrag"
+        "Schild"
       ],
       "stats": [
         {
           "label": "Schutz",
-          "value": "40 % von vorn"
+          "value": "40 % von vorn, gehoben 80 %"
+        },
+        {
+          "label": "Tempo",
+          "value": "5 % langsamer"
+        },
+        {
+          "label": "Platz",
+          "value": "Schild"
+        },
+        {
+          "label": "Fundort",
+          "value": "Sakristei der Kirche"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "30 Münzen"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item"
+      }
+    },
+    {
+      "id": "shield_knight_01",
+      "name": "Ritterschild",
+      "category": "ausruestung",
+      "subcategory": "schutz",
+      "visual_id": "shield_knight_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-shield-halved",
+      "icon_color": "",
+      "description": "Hält von vorn 40 % eines Treffers ab. Hältst du die rechte Maustaste (am Handy BLOCKEN), sind es 80 %. Mit dem Ritterschild bist du 8 % langsamer. Der Schmied verkauft ihn dir für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast. Ein Schild geht nur mit Kampfmesser, Machete, Schwert, Schlagstock oder Hammer.",
+      "usage": "Schild",
+      "status": "IM SPIEL",
+      "tags": [
+        "Schild",
+        "Ritterrüstung"
+      ],
+      "stats": [
+        {
+          "label": "Schutz",
+          "value": "40 % von vorn, gehoben 80 %"
+        },
+        {
+          "label": "Tempo",
+          "value": "8 % langsamer"
+        },
+        {
+          "label": "Platz",
+          "value": "Schild"
+        },
+        {
+          "label": "Preis",
+          "value": "2000 Münzen beim Schmied, nach dem Sieg über Wärter Likos"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5376,7 +5570,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Stiefel ohne Schutzwert, auch nicht vor Fallen oder Glas. Mit ihnen bist du beim Schleichen leiser. Du findest sie nur als Beute.",
+      "description": "Stiefel ohne Schutzwert, auch nicht vor Fallen oder Glas. Mit ihnen hört man dich beim Schleichen und Gehen gar nicht, beim Laufen bist du 30 % leiser. Du findest sie nur als Beute.",
       "usage": "Schuhe",
       "status": "IM SPIEL",
       "tags": [
@@ -5514,6 +5708,43 @@
       }
     },
     {
+      "id": "backpack_hunting_01",
+      "name": "Jagdrucksack",
+      "category": "ausruestung",
+      "subcategory": "ruecksaecke",
+      "visual_id": "backpack_hunting_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-regular fa-image",
+      "icon_color": "",
+      "description": "Gibt dir mehr Plätze im Inventar. Du findest ihn nur als Beute.",
+      "usage": "Rucksack",
+      "status": "IM SPIEL",
+      "tags": [
+        "Rucksack",
+        "Beute"
+      ],
+      "stats": [
+        {
+          "label": "Plätze",
+          "value": "+25"
+        },
+        {
+          "label": "Platz",
+          "value": "Rucksack"
+        },
+        {
+          "label": "Fundort",
+          "value": "nur Beute"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item"
+      }
+    },
+    {
       "id": "backpack_large_01",
       "name": "Taktischer Rucksack",
       "category": "ausruestung",
@@ -5524,7 +5755,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Gibt dir viele zusätzliche Plätze im Inventar.",
+      "description": "Gibt dir viele zusätzliche Plätze im Inventar. Deine Schritte sind damit 15 % lauter.",
       "usage": "Rucksack",
       "status": "IM SPIEL",
       "tags": [
@@ -5560,7 +5791,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Munition für die Pistolen, die Schwere Pistole und die MP5.",
+      "description": "Munition für die Pistolen, die Schwere Pistole und die MP5. Du kaufst immer ein volles Magazin für die Waffe in deiner Hand. Ein Schuss kostet 2 Münzen.",
       "usage": "Munition",
       "status": "IM SPIEL",
       "tags": [
@@ -5569,12 +5800,20 @@
       ],
       "stats": [
         {
-          "label": "Packung",
-          "value": "15 Schuss"
+          "label": "Kauf",
+          "value": "ein volles Magazin der Waffe in der Hand, sonst der größten 9mm Waffe im Inventar"
+        },
+        {
+          "label": "Magazin",
+          "value": "G17 17, P30 15, PPK 7, MP5 30, Schwere Pistole 6 Schuss"
         },
         {
           "label": "Preis",
-          "value": "30 Münzen"
+          "value": "2 Münzen je Schuss"
+        },
+        {
+          "label": "Ohne 9mm Waffe",
+          "value": "15 Schuss für 30 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5598,7 +5837,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Munition für das Sturmgewehr.",
+      "description": "Munition für alle Gewehre: AKM, Sturmgewehr, G3, SVD und Legendäres Scharfschützengewehr. Du kaufst ein volles Magazin mit 50 Schuss.",
       "usage": "Munition",
       "status": "IM SPIEL",
       "tags": [
@@ -5607,12 +5846,12 @@
       ],
       "stats": [
         {
-          "label": "Packung",
-          "value": "10 Schuss"
+          "label": "Magazin",
+          "value": "50 Schuss"
         },
         {
           "label": "Preis",
-          "value": "45 Münzen"
+          "value": "225 Münzen je Magazin"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5634,21 +5873,22 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-volume-xmark",
       "icon_color": "#64748b",
-      "description": "Du trägst ihn im Inventar, er wird nicht angebaut. Er halbiert den Lärm der Pistolen: Zombies hören den Schuss 8,8 m statt 17,5 m weit. Du findest ihn auch als Beute im Nordlager.",
+      "description": "Du trägst ihn im Inventar, er wird nicht angebaut. Er halbiert den Lärm von Pistolen und MP5: Zombies hören den Schuss 8,8 m statt 17,5 m weit. Du findest ihn auch als Beute im Nordlager.",
       "usage": "Gegenstand im Inventar",
       "status": "IM SPIEL",
       "tags": [
         "Pistole",
-        "Lärm"
+        "Lärm",
+        "MP5"
       ],
       "stats": [
         {
           "label": "Wirkung",
-          "value": "Pistolenlärm 8,8 m statt 17,5 m"
+          "value": "Lärm von Pistolen und MP5 8,8 m statt 17,5 m"
         },
         {
           "label": "Preis",
-          "value": "250 Münzen beim Militärhändler"
+          "value": "250 Münzen beim Militär-Spezialhändler, ab Ruf 1000"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5714,7 +5954,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-box",
       "icon_color": "",
-      "description": "Gibt dir 50 Leben zurück.",
+      "description": "Gibt dir 50 Leben über die 100 hinaus, bis du stirbst. Eine zweite Spritze wirkt erst danach wieder. Kaufen kannst du sie nicht. Du findest sie in Militärkisten und im Nordlager.",
       "usage": "Medizin",
       "status": "IM SPIEL",
       "tags": [
@@ -5723,7 +5963,15 @@
       "stats": [
         {
           "label": "Leben",
-          "value": "+50"
+          "value": "+50 über 100, bis zum Tod"
+        },
+        {
+          "label": "Fundort",
+          "value": "Militärkisten, Nordlager"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "40 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5742,7 +5990,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-pills",
       "icon_color": "#ec4899",
-      "description": "Hilft gegen Übelkeit.",
+      "description": "Hilft gegen Übelkeit. Beim ersten Mal gibt sie dir dazu 20 Leben über die 100 hinaus, bis du stirbst.",
       "usage": "Medizin",
       "status": "IM SPIEL",
       "tags": [
@@ -5756,6 +6004,10 @@
         {
           "label": "Preis",
           "value": "25 Münzen"
+        },
+        {
+          "label": "Leben",
+          "value": "+20 über 100, einmal bis zum Tod"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5858,7 +6110,7 @@
         },
         {
           "label": "Verkaufen",
-          "value": "3 Münzen"
+          "value": "2 Münzen"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5940,7 +6192,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-microchip",
       "icon_color": "#22d3ee",
-      "description": "Baumaterial. Kabel heißen im Spiel Draht. An der Werkbank wird 1 Metall zu 2 Draht.",
+      "description": "Baumaterial. An der Werkbank wird 1 Metall zu 2 Draht.",
       "usage": "Baumaterial",
       "status": "IM SPIEL",
       "tags": [
@@ -5966,7 +6218,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-flask",
       "icon_color": "#4ade80",
-      "description": "Benzin für die Motorsäge. Fahrzeuge tanken an den Zapfsäulen.",
+      "description": "Benzin für die Motorsäge. Fahrzeuge tanken an den Zapfsäulen. Mit dem Kanister tankst du ein Fahrzeug um 25 %.",
       "usage": "Treibstoff",
       "status": "IM SPIEL",
       "tags": [
@@ -6016,6 +6268,306 @@
         {
           "label": "Verkauf",
           "value": "35 Münzen beim Händler, Zeile Ausrüstung"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item"
+      }
+    },
+    {
+      "id": "pants_knight_01",
+      "name": "Ritterhose",
+      "category": "ausruestung",
+      "subcategory": "kleidung",
+      "visual_id": "pants_knight_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-shield-halved",
+      "icon_color": "",
+      "description": "Teil der Ritterrüstung, ohne Schutzwert. Der Schmied verkauft sie dir für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast.",
+      "usage": "Hose",
+      "status": "IM SPIEL",
+      "tags": [
+        "Kleidung",
+        "Ritterrüstung"
+      ],
+      "stats": [
+        {
+          "label": "Schutz",
+          "value": "kein Schutzwert"
+        },
+        {
+          "label": "Platz",
+          "value": "Hose"
+        },
+        {
+          "label": "Preis",
+          "value": "2000 Münzen beim Schmied"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item"
+      }
+    },
+    {
+      "id": "boots_knight_01",
+      "name": "Ritterstiefel",
+      "category": "ausruestung",
+      "subcategory": "kleidung",
+      "visual_id": "boots_knight_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-shield-halved",
+      "icon_color": "",
+      "description": "Teil der Ritterrüstung, ohne Schutzwert. Der Schmied verkauft sie dir für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast.",
+      "usage": "Schuhe",
+      "status": "IM SPIEL",
+      "tags": [
+        "Kleidung",
+        "Ritterrüstung"
+      ],
+      "stats": [
+        {
+          "label": "Schutz",
+          "value": "kein Schutzwert"
+        },
+        {
+          "label": "Platz",
+          "value": "Schuhe"
+        },
+        {
+          "label": "Preis",
+          "value": "2000 Münzen beim Schmied"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item"
+      }
+    },
+    {
+      "id": "gloves_knight_01",
+      "name": "Ritterhandschuhe",
+      "category": "ausruestung",
+      "subcategory": "kleidung",
+      "visual_id": "gloves_knight_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-hand",
+      "icon_color": "",
+      "description": "Teil der Ritterrüstung, ohne Schutzwert. Der Schmied verkauft sie dir für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast.",
+      "usage": "Hände",
+      "status": "IM SPIEL",
+      "tags": [
+        "Kleidung",
+        "Ritterrüstung"
+      ],
+      "stats": [
+        {
+          "label": "Schutz",
+          "value": "kein Schutzwert"
+        },
+        {
+          "label": "Platz",
+          "value": "Hände"
+        },
+        {
+          "label": "Preis",
+          "value": "2000 Münzen beim Schmied"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item"
+      }
+    },
+    {
+      "id": "pants_snow_01",
+      "name": "Schneehose",
+      "category": "ausruestung",
+      "subcategory": "kleidung",
+      "visual_id": "pants_snow_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-shield-halved",
+      "icon_color": "",
+      "description": "Hose ohne Schutzwert.",
+      "usage": "Hose",
+      "status": "IM SPIEL",
+      "tags": [
+        "Kleidung",
+        "Hose"
+      ],
+      "stats": [
+        {
+          "label": "Schutz",
+          "value": "kein Schutzwert"
+        },
+        {
+          "label": "Platz",
+          "value": "Hose"
+        },
+        {
+          "label": "Preis",
+          "value": "45 Münzen"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item"
+      }
+    },
+    {
+      "id": "jacket_hunting_01",
+      "name": "Jagdjacke",
+      "category": "ausruestung",
+      "subcategory": "kleidung",
+      "visual_id": "jacket_hunting_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-shield-halved",
+      "icon_color": "",
+      "description": "Jacke ohne Schutzwert.",
+      "usage": "Oberteil",
+      "status": "IM SPIEL",
+      "tags": [
+        "Kleidung",
+        "Jacke"
+      ],
+      "stats": [
+        {
+          "label": "Schutz",
+          "value": "kein Schutzwert"
+        },
+        {
+          "label": "Platz",
+          "value": "Oberteil"
+        },
+        {
+          "label": "Preis",
+          "value": "55 Münzen"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item"
+      }
+    },
+    {
+      "id": "jacket_camo_01",
+      "name": "Tarnjacke",
+      "category": "ausruestung",
+      "subcategory": "kleidung",
+      "visual_id": "jacket_camo_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-shield-halved",
+      "icon_color": "",
+      "description": "Jacke ohne Schutzwert. Mit ihr bist du 15 % leiser.",
+      "usage": "Oberteil",
+      "status": "IM SPIEL",
+      "tags": [
+        "Kleidung",
+        "Jacke"
+      ],
+      "stats": [
+        {
+          "label": "Schutz",
+          "value": "kein Schutzwert"
+        },
+        {
+          "label": "Wirkung",
+          "value": "15 % leiser"
+        },
+        {
+          "label": "Platz",
+          "value": "Oberteil"
+        },
+        {
+          "label": "Preis",
+          "value": "70 Münzen"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item"
+      }
+    },
+    {
+      "id": "shirt_clan_01",
+      "name": "Clan-T-Shirt",
+      "category": "ausruestung",
+      "subcategory": "kleidung",
+      "visual_id": "shirt_clan_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-shirt",
+      "icon_color": "",
+      "description": "T-Shirt für deinen Clan, ohne Schutzwert.",
+      "usage": "Oberteil",
+      "status": "IM SPIEL",
+      "tags": [
+        "Kleidung",
+        "Clan"
+      ],
+      "stats": [
+        {
+          "label": "Schutz",
+          "value": "kein Schutzwert"
+        },
+        {
+          "label": "Platz",
+          "value": "Oberteil"
+        },
+        {
+          "label": "Preis",
+          "value": "150 Münzen beim Clanausstatter"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item"
+      }
+    },
+    {
+      "id": "jacket_clan_01",
+      "name": "Clan-Jacke",
+      "category": "ausruestung",
+      "subcategory": "kleidung",
+      "visual_id": "jacket_clan_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-shirt",
+      "icon_color": "",
+      "description": "Jacke für deinen Clan, ohne Schutzwert.",
+      "usage": "Oberteil",
+      "status": "IM SPIEL",
+      "tags": [
+        "Kleidung",
+        "Clan"
+      ],
+      "stats": [
+        {
+          "label": "Schutz",
+          "value": "kein Schutzwert"
+        },
+        {
+          "label": "Platz",
+          "value": "Oberteil"
+        },
+        {
+          "label": "Preis",
+          "value": "400 Münzen beim Clanausstatter"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -6431,11 +6983,11 @@
         },
         {
           "label": "Portal",
-          "value": "alle 3 bis 6 Minuten eine Horde, wenn jemand näher als 140 m ist"
+          "value": "meist alle 3 bis 6 Minuten, manchmal 6 bis 9, eine Horde mit 5 bis 7 Zombies am Tag und 8 bis 11 nachts, wenn jemand näher als 140 m ist"
         },
         {
           "label": "Fahrzeug",
-          "value": "ein Radpanzer im Fahrzeughof"
+          "value": "ein 8x8 im Fahrzeughof"
         },
         {
           "label": "Wachen",
@@ -6464,7 +7016,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-campground",
       "icon_color": "",
-      "description": "Das Nordlager der Armee liegt ganz im Norden, nordöstlich von Altenfeld. Ein doppelter Wall aus Sandkörben mit Stacheldraht umgibt Zelte und zwei Wachtürme, das Tor ist im Süden. Drei Hammerschläge auf den Wall geben dir 1 Draht und öffnen eine Lücke, die nach 2 Stunden wieder zu ist. In 8 Kisten liegen Militärwaffen, Munition, Westen und Sanitätszeug. Dazu stehen zwei Jeeps und ein Radpanzer, die du fahren kannst.",
+      "description": "Das Nordlager der Armee liegt ganz im Norden, nordöstlich von Altenfeld. Ein doppelter Wall aus Sandkörben mit Stacheldraht umgibt Zelte und zwei Wachtürme, das Tor ist im Süden. Drei Hammerschläge auf den Wall geben dir 1 Draht und öffnen eine Lücke, die nach 2 Stunden wieder zu ist. In 8 Kisten liegen Militärwaffen, Munition, Westen und Sanitätszeug. Dazu stehen zwei Eagle und ein 8x8, die du fahren kannst.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -6642,11 +7194,11 @@
         },
         {
           "label": "Kaufen",
-          "value": "Wasser 10 Münzen, Konserven 12 Münzen, Verband 20 Münzen, Pistolenmunition 30 Münzen, Rucksack 45 Münzen, Schutzweste 90 Münzen"
+          "value": "Wasser 10 Münzen, Konserven 12 Münzen, Verband 20 Münzen, Rucksack 45 Münzen, Helm 55 Münzen, Wanderrucksack 75 Münzen, Schutzweste 90 Münzen, Taktischer Rucksack 150 Münzen, Munition als volles Magazin zu 2 Münzen je Schuss"
         },
         {
           "label": "Verkaufen",
-          "value": "Holz 2 Münzen, Metall 8 Münzen, Kupfer 15 Münzen, Silber 60 Münzen, Gold 180 Münzen"
+          "value": "Holz 2 Münzen, Stein 2 Münzen, Benzinkanister 5 Münzen, Metall 8 Münzen, Kupfer 15 Münzen, Ausrüstung 35 Münzen, Silber 60 Münzen, Gold 180 Münzen"
         },
         {
           "label": "Schutz",
@@ -6673,7 +7225,7 @@
       "image_status": "FINAL",
       "icon": "",
       "icon_color": "",
-      "description": "Mit J öffnest du das Fenster Fertigkeiten. Ab Stufe 2 bekommst du je Stufe einen Fertigkeitspunkt. Die Punkte verteilst du mit dem Plus auf zehn Fertigkeiten in vier Gruppen: Kampf, Überleben, Handwerk und Bauen, Bewegung. Jede Fertigkeit nimmt bis zu 5 Punkte, die Wirkung gilt je Punkt. Ausgegraute Fertigkeiten sind noch in Entwicklung. Mit Zurücksetzen holst du deine Punkte zurück.",
+      "description": "Ab Stufe 2 bekommst du je Stufe einen Fertigkeitspunkt. Die Punkte verteilst du mit dem Plus auf zehn Fertigkeiten in vier Gruppen: Kampf, Überleben, Handwerk und Bauen, Bewegung. Jede Fertigkeit nimmt bis zu 5 Punkte, die Wirkung gilt je Punkt. Ausgegraute Fertigkeiten sind noch in Entwicklung. Mit Zurücksetzen holst du deine Punkte zurück.",
       "usage": "Fenster im Spiel",
       "status": "IM SPIEL",
       "tags": [
@@ -6682,10 +7234,6 @@
         "Stufe"
       ],
       "stats": [
-        {
-          "label": "Öffnen",
-          "value": "Taste J"
-        },
         {
           "label": "Punkte",
           "value": "ab Stufe 2 ein Punkt je Stufe, bis zu 5 je Fertigkeit"
@@ -6714,103 +7262,7 @@
       "stats_title": "Angaben",
       "presentation": {
         "availability": "available",
-        "role": "game_ui",
-        "related_entries": [
-          "ui_anzeige_01",
-          "ui_menue_01"
-        ]
-      }
-    },
-    {
-      "id": "ui_anzeige_01",
-      "name": "Anzeige",
-      "category": "spieler",
-      "subcategory": "charakter",
-      "visual_id": "ui_anzeige_01",
-      "image": "assets/images/wiki/spiel-v134-30/ui_anzeige_01.webp",
-      "previous_image": "",
-      "image_status": "FINAL",
-      "icon": "",
-      "icon_color": "",
-      "description": "Die Anzeige zeigt dir im Spiel alles Wichtige auf einen Blick. Unten links stehen deine Werte als schmale Balken, daneben die Schnellleiste mit den Plätzen 1 bis 6. Darüber läuft die Stufenleiste. Hast du freie Fertigkeitspunkte, steht das direkt darüber. Unten rechts siehst du die Tasten für Charakter, Tasche, Aufträge, Fertigkeiten, Karte, Gruppe, Bauen und Menü. Oben rechts ist die kleine Karte.",
-      "usage": "Anzeige im Spiel",
-      "status": "IM SPIEL",
-      "tags": [
-        "Spieler",
-        "Charakter"
-      ],
-      "stats": [
-        {
-          "label": "Unten links",
-          "value": "Werte als schmale Balken"
-        },
-        {
-          "label": "Unten Mitte",
-          "value": "Schnellleiste mit 6 Plätzen, Stufenleiste, Hinweis auf freie Punkte"
-        },
-        {
-          "label": "Unten rechts",
-          "value": "K Charakter, I Tasche, O Aufträge, J Fertigkeiten, M Karte, G Gruppe, B Bauen, Esc Menü"
-        },
-        {
-          "label": "Oben rechts",
-          "value": "kleine Karte mit überlebten Tagen und Uhrzeit"
-        }
-      ],
-      "stats_title": "Angaben",
-      "presentation": {
-        "availability": "available",
-        "role": "game_ui",
-        "related_entries": [
-          "ui_fertigkeiten_01",
-          "ui_menue_01"
-        ]
-      }
-    },
-    {
-      "id": "ui_menue_01",
-      "name": "Menü mit Esc",
-      "category": "spieler",
-      "subcategory": "charakter",
-      "visual_id": "ui_menue_01",
-      "image": "assets/images/wiki/spiel-v134-30/ui_menue_01.webp",
-      "previous_image": "",
-      "image_status": "FINAL",
-      "icon": "",
-      "icon_color": "",
-      "description": "Mit Esc öffnest du das Menü. Dort findest du Weiterspielen, Einstellungen für Grafik, Ton und Steuerung, Steuerung und Hilfe, Fehler melden oder Idee im Forum, Feststecken und Abmelden. Steckst du fest, bringt dich Feststecken zum Bett oder in den Handelsdistrikt. Rechts siehst du deine Figur mit Name, Stufe, überlebten Tagen, Server, Ping und Version.",
-      "usage": "Menü im Spiel",
-      "status": "IM SPIEL",
-      "tags": [
-        "Spieler",
-        "Charakter"
-      ],
-      "stats": [
-        {
-          "label": "Öffnen",
-          "value": "Taste Esc"
-        },
-        {
-          "label": "Punkte",
-          "value": "Weiterspielen, Einstellungen, Steuerung und Hilfe, Fehler melden oder Idee, Feststecken, Abmelden"
-        },
-        {
-          "label": "Feststecken",
-          "value": "zum Bett oder in den Handelsdistrikt"
-        },
-        {
-          "label": "Rechts",
-          "value": "Figur mit Name, Stufe, überlebten Tagen, Server, Ping und Version"
-        }
-      ],
-      "stats_title": "Angaben",
-      "presentation": {
-        "availability": "available",
-        "role": "game_ui",
-        "related_entries": [
-          "ui_fertigkeiten_01",
-          "ui_anzeige_01"
-        ]
+        "role": "game_ui"
       }
     }
   ]
