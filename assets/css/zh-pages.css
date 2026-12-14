@@ -41,7 +41,7 @@ body.zh-2026 .home-changelog-meta { margin-left: auto; display: inline-flex; gap
 .zh-server-card[data-state="checking"] [data-live-server-word] { color: var(--zh-muted); animation: none; }
 
 /* Weltlage auf Startseite und game.html. Eigene Klassen, damit game-alpha-panels.css nicht hineinwirkt. */
-body.zh-2026 { --zh-w-militaer: #7fd38a; --zh-w-ueberlebende: #4fc3a8; --zh-w-infiziert: #ef5f58; --zh-w-umkaempft: #d6d6d6; }
+body.zh-2026 { --zh-w-militaer: #7fd38a; --zh-w-ueberlebende: #4fc3a8; --zh-w-infiziert: #ef5f58; --zh-w-umkaempft: #ff6b2c; } /* umkämpft Orange-Rot seit 14.12.2026 */
 [data-world-value="militaer"], [data-world-share="militaer"], [data-state="militaer"] { --zh-w: var(--zh-w-militaer); }
 [data-world-value="ueberlebende"], [data-world-share="ueberlebende"], [data-state="ueberlebende"] { --zh-w: var(--zh-w-ueberlebende); }
 [data-world-value="infiziert"], [data-world-share="infiziert"], [data-state="infiziert"] { --zh-w: var(--zh-w-infiziert); }
@@ -67,7 +67,7 @@ body.zh-2026 { --zh-w-militaer: #7fd38a; --zh-w-ueberlebende: #4fc3a8; --zh-w-in
 .zh-gate.is-angriff .zh-gate-bar > span { background: linear-gradient(90deg, #a92d27, #ef5f58); animation: zhTorBlink 1.2s ease-in-out infinite; }
 @keyframes zhTorBlink { 50% { opacity: .35; } }
 .zh-gate-funk { margin-top: 2px; padding-left: 10px; border-left: 2px solid rgba(232, 96, 74, .55); font-size: 13px; line-height: 1.35; color: #f1e9dc; }
-.zh-gate-funk[hidden] { display: none; }
+.zh-gate-funk[hidden], .zh-gate[hidden] { display: none; }
 .zh-gates .zh-funk-note[hidden] { display: none; }
 /* Tore und Funk am PC nebeneinander, solange die Horden-Anzeige aus ist */
 @media (min-width: 981px) { .zh-lage-grid:has(.zh-gates.is-on):not(:has(.zh-horde.is-on)) .zh-funk { grid-column: span 2; } }
