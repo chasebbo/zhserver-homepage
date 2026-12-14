@@ -16,6 +16,11 @@
         if (img.dataset.sizes) { img.sizes = img.dataset.sizes; delete img.dataset.sizes; }
         if (img.dataset.srcset) { img.srcset = img.dataset.srcset; delete img.dataset.srcset; }
         if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+        // Unscharfer Hintergrund bei breiten Bildern: dasselbe, schon geladene Bild
+        if (slides[i].classList.contains("zh-wechsel-weit") && !slides[i].style.getPropertyValue("--bild")) {
+            const back = () => { if (img.currentSrc) slides[i].style.setProperty("--bild", `url("${img.currentSrc}")`); };
+            if (img.complete && img.naturalWidth) back(); else img.addEventListener("load", back, { once: true });
+        }
         return img;
     }
 
