@@ -62,6 +62,28 @@ body.zh-2026 { --zh-w-militaer: #7fd38a; --zh-w-ueberlebende: #4fc3a8; --zh-w-in
 .zh-gate-row { display: flex; justify-content: space-between; }
 .zh-gate-bar { height: 6px; background: rgba(255, 255, 255, .06); border-radius: 3px; }
 .zh-gate-bar > span { display: block; height: 6px; width: 0; border-radius: 3px; background: linear-gradient(90deg, #4f9a46, #7fd36a); }
+/* Lagezentrum 14.12.2026: wird ein Tor angegriffen, wird sein Balken rot und blinkt leicht, darunter der Funkspruch dazu */
+.zh-gate.is-angriff [data-gate-state] { color: #ef5f58; font-weight: 600; }
+.zh-gate.is-angriff .zh-gate-bar > span { background: linear-gradient(90deg, #a92d27, #ef5f58); animation: zhTorBlink 1.2s ease-in-out infinite; }
+@keyframes zhTorBlink { 50% { opacity: .35; } }
+.zh-gate-funk { margin-top: 2px; padding-left: 10px; border-left: 2px solid rgba(232, 96, 74, .55); font-size: 13px; line-height: 1.35; color: #f1e9dc; }
+.zh-gate-funk[hidden] { display: none; }
+.zh-gates .zh-funk-note[hidden] { display: none; }
+/* Tore und Funk am PC nebeneinander, solange die Horden-Anzeige aus ist */
+@media (min-width: 981px) { .zh-lage-grid:has(.zh-gates.is-on):not(:has(.zh-horde.is-on)) .zh-funk { grid-column: span 2; } }
+/* Weltlage als Karte statt des Balkens: Ausschnitt der Spielkarte (West und Ost), je Ort ein Kreis in der Farbe seines Zustands,
+   Größe nach dem Halbmesser des Ortes im Spiel, mindestens 12 px. Umkämpfte Orte pulsieren leicht. */
+.zh-lage-karte { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px; }
+.zh-lage-karte[hidden] { display: none; }
+.zh-lage-karte-teil { position: relative; aspect-ratio: 2880 / 840; background: url("../images/lage/zh-lage-karte-west-1152.webp") center / 100% 100% no-repeat; }
+.zh-lage-karte-teil[data-map-part="ost"] { background-image: url("../images/lage/zh-lage-karte-ost-1152.webp"); }
+.zh-lage-karte-teil::before { content: ""; position: absolute; inset: 0; background: rgba(9, 12, 15, .5); }
+.zh-lage-ort { position: absolute; z-index: 1; width: max(12px, calc(var(--d) * 1%)); aspect-ratio: 1; border: 2px solid var(--zh-w); border-radius: 50%; background: color-mix(in srgb, var(--zh-w) 35%, transparent); box-shadow: 0 0 8px color-mix(in srgb, var(--zh-w) 55%, transparent); transform: translate(-50%, -50%); }
+.zh-lage-ort[hidden] { display: none; }
+.zh-lage-ort[data-state="umkaempft"] { animation: zhOrtPuls 1.6s ease-in-out infinite; }
+@keyframes zhOrtPuls { 50% { transform: translate(-50%, -50%) scale(1.3); box-shadow: 0 0 16px 4px color-mix(in srgb, var(--zh-w) 70%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .zh-lage-ort[data-state="umkaempft"], .zh-gate.is-angriff .zh-gate-bar > span { animation: none; } }
+@media (max-width: 640px) { .zh-lage-karte { grid-template-columns: 1fr; gap: 2px; } }
 .zh-horde { border-color: rgba(232, 96, 74, .45); animation: zhRedPulse 2.6s ease-in-out infinite; background: radial-gradient(ellipse 80% 140px at 50% 0, rgba(232, 96, 74, .1), transparent 80%), linear-gradient(145deg, rgba(36, 24, 22, .9), rgba(20, 15, 15, .95)); }
 .zh-horde-head { display: flex; justify-content: space-between; align-items: center; }
 .zh-horde .zh-eyebrow { color: #f0a08f; }
@@ -577,11 +599,10 @@ body.zh-home .zh-lage-sec { padding-top: 22px; }
 .zh-lage-foot .zh-link { font-size: inherit; }
 .zh-lage-grid { margin-top: 20px; }
 .zh-lage-grid:not(:has(> .is-on)) { display: none; }
-@media (max-width: 980px) {
-    .zh-lage-box { flex-wrap: wrap; }
-    .zh-lage-field.zh-world-card { flex-basis: 100%; border-bottom: 1px solid rgba(255, 255, 255, .09); }
-    .zh-lage-field.zh-world-card + .zh-lage-field { border-left: 0; }
-}
+/* Lagezentrum 14.12.2026: die Weltlage mit Karte steht auf allen Breiten über die ganze Box, die Zähler darunter (bisher nur bis 980 px) */
+.zh-lage-box { flex-wrap: wrap; }
+.zh-lage-field.zh-world-card { flex-basis: 100%; border-bottom: 1px solid rgba(255, 255, 255, .09); }
+.zh-lage-field.zh-world-card + .zh-lage-field { border-left: 0; }
 @media (max-width: 640px) {
     .zh-lage-box { flex-direction: column; flex-wrap: nowrap; }
     .zh-lage-field { flex-basis: auto; padding: 18px 20px; }
