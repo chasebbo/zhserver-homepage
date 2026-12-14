@@ -694,8 +694,9 @@ body.zh-home .zh-wechsel-punkte button:focus-visible { outline: 2px solid var(--
     body.zh-home .zh-wechsel-weit img { position: absolute; top: 44%; left: var(--links, 0); width: calc(100% * var(--zoom, 1)); max-width: none; height: auto; transform: translateY(-50%); }
 }
 @media (max-width: 980px) {
-    body.zh-home .zh-mosaik-flugzeug { grid-row: 1 / -1; }
-    body.zh-home .zh-mosaik-eagle { display: none; }
+    /* Soldat vor der C-130 als Streifen über die ganze Breite unter dem Flugzeug, Ausschnitt unten, damit der Soldat ganz zu sehen ist */
+    body.zh-home .zh-mosaik-eagle { grid-column: 1 / -1; }
+    body.zh-home .zh-mosaik-eagle img { object-position: center 100%; }
     body.zh-home .zh-wechsel { margin-top: 10px; }
     body.zh-home .zh-wechsel-bild figcaption { padding: 50px 20px 40px; font-size: 18px; }
     body.zh-home .zh-wechsel-punkte { bottom: 8px; }
