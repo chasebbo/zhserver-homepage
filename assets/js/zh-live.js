@@ -163,8 +163,16 @@
     function renderGates(world, show) {
         const panel = document.querySelector(".zh-gates");
         if (!panel) return;
-        panel.classList.toggle("is-on", Boolean(show && world));
-        if (!show || !world) return;
+        panel.classList.toggle("is-on", Boolean(show));
+        if (!show) return;
+        // Ohne Antwort des Servers kein "Ruhig", sondern "derzeit nicht verfügbar"
+        panel.querySelectorAll("[data-gate]").forEach(gate => { gate.hidden = !world; });
+        if (!world) {
+            const note = panel.querySelector("[data-lage-example]");
+            note.hidden = false;
+            note.textContent = lang.t("ranks.unavailable");
+            return;
+        }
         const states = gateStates(world);
         panel.querySelectorAll("[data-gate]").forEach(gate => {
             const s = states[gate.dataset.gate];
