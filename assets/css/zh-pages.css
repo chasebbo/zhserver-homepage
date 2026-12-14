@@ -616,6 +616,8 @@ body.zh-home .zh-home-top + .zh-sec-c { background: radial-gradient(ellipse at 5
 @media (max-width: 980px) { body.zh-home .zh-home-top::before { background-position: center, 78% top; } }
 /* Alpha-Hinweis oben links: sieht aus wie das Kästchen mit der Version (zh-pill-gold); bricht er am Handy um, bleibt der Zeilenabstand ruhig */
 .zh-pill-alpha { line-height: 1.35; }
+/* Altersangabe neben „Jetzt spielen“: gleiches Kästchen wie die Version, mittig zum Knopf */
+.zh-hero-actions .zh-pill-age { align-self: center; line-height: 1.35; }
 body.zh-home .zh-hero { box-shadow: 0 40px 90px rgba(0, 0, 0, .55), 0 0 70px rgba(212, 168, 74, .1); }
 body.zh-home .zh-hero-slides .zh-hero-image.is-current { animation: zhHeroZoom 26s ease-in-out infinite alternate; }
 @keyframes zhHeroZoom { from { transform: scale(1); } to { transform: scale(1.07); } }
