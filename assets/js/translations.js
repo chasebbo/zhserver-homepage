@@ -4508,7 +4508,7 @@ Object.assign(window.ZHTranslations.copy, {
   "start-wechsel-fahrt-alt": {de:"Militärfahrzeug auf der Straße, daneben Zombies",en:"Military vehicle on the road with zombies nearby"},
   "start-wechsel-lager-alt": {de:"Lagerfeuer mit Überlebenden",en:"Campfire with survivors"},
   "start-wechsel-label": {de:"Bilder aus dem Spiel",en:"Pictures from the game"},
-  "start-alpha-pill": {de:"Sofort spielbar · Noch in Entwicklung, Grafik und Inhalt werden stetig verbessert",en:"Play now · In development, graphics and content are constantly being improved"},
+  "start-alpha-pill": {de:"Sofort spielbar · Noch in Entwicklung, Grafik & Inhalt werden stetig verbessert",en:"Play now · In development, graphics & content are constantly being improved"},
   "umbau-test-version": {de:"Testversion v134-31 · nicht öffentlich · Stand 10.12.2026",en:"Test version v134-31 · not public · as of 10.12.2026"},
   "umbau-story-backstory": {de:"Die Vorgeschichte",en:"The backstory"},
   "umbau-box-1": {de:"Vier Bergsteiger waren in den deutschen Alpen unterwegs.",en:"Four climbers were out in the German Alps."},
