@@ -65,8 +65,9 @@
         } catch (_) { /* No cache: probe directly. */ }
         return null;
     }
-    function probe() {
-        if (crawler || probing || document.hidden) return;
+    // Die erste Abfrage läuft auch in einem Tab, der im Hintergrund geöffnet wurde, damit das Kästchen nicht beim Prüfen stehen bleibt.
+    function probe(first) {
+        if (crawler || probing || (document.hidden && !first)) return;
         const cached = readCache();
         if (cached) { server = cached.state; render(); return; }
         probing = true;
@@ -123,7 +124,7 @@
         document.addEventListener('zh:languagechange', render);
         window.addEventListener('storage', event => { if (event.key === 'zh_language') render(); });
         document.addEventListener('visibilitychange', () => { if (!document.hidden) { probe(); schedule(); } else clearTimeout(timer); });
-        probe(); schedule();
+        probe(true); schedule();
         void loadRelease();
     }
     window.ZHFooterStatus = Object.freeze({ start });
