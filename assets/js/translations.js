@@ -4383,7 +4383,7 @@ Object.assign(window.ZHTranslations.copy, {
 Object.assign(window.ZHTranslations.messages, {
   "footer.status.liveOnline": {de:"Server online",en:"Server online"},
   "footer.status.liveOffline": {de:"Server offline",en:"Server offline"},
-  "footer.status.liveChecking": {de:"",en:""}
+  "footer.status.liveChecking": {de:"Server wird geprüft",en:"Checking server"}
 });
 Object.assign(window.ZHTranslations.copy, {
   "umbau-gallery-kicker": {de:"Bilder aus dem Spiel und von früher",en:"Pictures from the game and from the old days"},
