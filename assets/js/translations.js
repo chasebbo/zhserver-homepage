@@ -4509,7 +4509,7 @@ Object.assign(window.ZHTranslations.copy, {
   "start-wechsel-lager-alt": {de:"Lagerfeuer mit Überlebenden",en:"Campfire with survivors"},
   "start-wechsel-label": {de:"Bilder aus dem Spiel",en:"Pictures from the game"},
   "start-alpha-pill": {de:"Sofort spielbar · Noch in Entwicklung, Grafik & Inhalt werden stetig verbessert",en:"Play now · In development, graphics & content are constantly being improved"},
-  "umbau-test-version": {de:"Testversion v134-33 · nicht öffentlich · Stand 16.12.2026",en:"Test version v134-33 · not public · as of 16.12.2026"},
+  "umbau-test-version": {de:"Testversion v134-34 · nicht öffentlich · Stand 16.12.2026",en:"Test version v134-34 · not public · as of 16.12.2026"},
   "umbau-story-backstory": {de:"Die Vorgeschichte",en:"The backstory"},
   "umbau-box-1": {de:"Vier Bergsteiger waren in den deutschen Alpen unterwegs.",en:"Four climbers were out in the German Alps."},
   "umbau-box-2": {de:"Tief unten schimmerte Wasser, und darüber stand ein gelber Ring. Ein Portal.",en:"Far below, water glimmered, and above it stood a yellow ring. A portal."},

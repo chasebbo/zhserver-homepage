@@ -246,7 +246,7 @@ umgangssprachlich und direkt, aber nicht künstlich lässig.
 - Auf `index.html` (Freigabe Sebastian, 21.10.2026) steht nur noch
   „Web-Alpha jetzt spielbar“; Katalogeinträge ebenfalls ohne Datum.
 - Nicht verlinkte Testseiten dürfen ihre Testversion und ihren Stand nennen.
-- Hauptversion für `game.html`: v134-33 mit den Paketen `pc` und `handy` (Stand 16.12.2026, Hotfix, zusammen mit Server v134-33).
+- Hauptversion für `game.html`: v134-34 mit den Paketen `pc` und `handy` (Stand 16.12.2026, Hotfix „Kaldra actionreich“, zusammen mit Server v134-34).
 
 ## Spiel-Builds online (Dauerregel, Sebastian 22.10.2026)
 
@@ -269,17 +269,17 @@ umgangssprachlich und direkt, aber nicht künstlich lässig.
   melden.
 - Nach dem Deployment die Größe des Pages-Artefakts messen und berichten. Ziel
   deutlich unter 1 GB.
-- Stand 16.12.2026 (v134-33, Hotfix, Spiel und Server zusammen): Hauptversion v134-33 mit den Paketen `pc` und `handy`
+- Stand 16.12.2026 (v134-34, Hotfix „Kaldra actionreich“, Spiel und Server zusammen): Hauptversion v134-34 mit den Paketen `pc` und `handy`
   auf `game.html`, `game-test-v130.html` und `game-test-handy.html` (`gamePackageSource` in `game-entry.js` wählt
-  das Paket, Apple-Mobilgeräte mit ETC2 bekommen `handy`). Server v134-33. Seit v134-32 gehört zu jedem Paket
+  das Paket, Apple-Mobilgeräte mit ETC2 bekommen `handy`). Server v134-34. Seit v134-32 gehört zu jedem Paket
   `survival-<version>-pc-fliegerhorst.pck` bzw. `survival-<version>-handy-fliegerhorst.pck` neben dem Grundpaket, sonst baut der Fliegerhorst
   im Browser nicht. `r2-hochladen.sh` erfasst diese Dateien nicht, sie werden einzeln hochgeladen.
-- Rückweg v134-32 (Sebastian 16.12.2026), alle drei Seiten in einem Commit, gleichzeitig mit dem Server zurück auf v134-32:
+- Rückweg v134-33 (Sebastian 16.12.2026), alle drei Seiten in einem Commit, gleichzeitig mit dem Server zurück auf v134-33:
   `game.html`, `game-test-v130.html` und `game-test-handy.html` auf
-  `game/survival-v134-32-pc.html?build=v134-32-pc-20261215` und `game/survival-v134-32-handy.html?build=v134-32-handy-20261215`.
+  `game/survival-v134-33-pc.html?build=v134-33-pc-20261216` und `game/survival-v134-33-handy.html?build=v134-33-handy-20261216`.
   R2 bleibt dabei an (`R2_LIVE=1`), außer die Dateien kommen aus R2 nicht an; dann `R2_LIVE=0` wie im Commit 9c50f23.
-  In `game/` liegen nur v134-33, v134-32 und v134-31.
-- Archiviert und entfernt: v134-30 (`C:\ZHServer-Archiv\homepage-builds\v134-30\`, 16.12.2026, Hotfix v134-33), v134-28 (`C:\ZHServer-Archiv\homepage-builds\v134-28\`, 15.12.2026, Release v134-32), v134-27 (`C:ZHServer-Archivhomepage-builds134-27`, 10.12.2026, Release v134-31),
+  In `game/` liegen nur v134-34, v134-33 und v134-32.
+- Archiviert und entfernt: v134-31 (`C:\ZHServer-Archiv\homepage-builds\v134-31\`, 16.12.2026, Hotfix v134-34), v134-30 (`C:\ZHServer-Archiv\homepage-builds\v134-30\`, 16.12.2026, Hotfix v134-33), v134-28 (`C:\ZHServer-Archiv\homepage-builds\v134-28\`, 15.12.2026, Release v134-32), v134-27 (`C:ZHServer-Archivhomepage-builds134-27`, 10.12.2026, Release v134-31),
   v134-26 (`C:ZHServer-Archivhomepage-builds134-26`, 09.12.2026, Release v134-30),
   v134-25 (`C:\ZHServer-Archiv\homepage-builds\v134-25\`, 08.12.2026, Release v134-28),
   v134-24 (`C:\ZHServer-Archiv\homepage-builds\v134-24\`, 08.12.2026, Release v134-27),
