@@ -63,6 +63,10 @@ body.zh-2026 { --gold: #d4a84a; --gold-hover: #e0b85a; --home-gold: #d4a84a; --g
 .zh-2026 .header.zh-site-header .zh-wordmark img { display: block; width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 0 10px rgba(217, 189, 124, .15)); }
 .zh-2026 .header.zh-site-header .zh-wordmark-text { display: flex; align-items: baseline; gap: 10px; text-transform: uppercase; line-height: 1; }
 .zh-2026 .header.zh-site-header .zh-wordmark-main { font: 800 30px/1 "Barlow Condensed", var(--zh-text); letter-spacing: .02em; color: #f3eee2; }
+/* Unter dem Schriftzug klein „since 2013“ (Sebastian 16.12.2026), in beiden Sprachen gleich. Steht frei unter dem Namen, damit Name, Adresse und Menü nicht verrutschen. */
+.zh-2026 .header.zh-site-header .zh-wordmark-main { position: relative; }
+.zh-2026 .header.zh-site-header .zh-wordmark-main::after { content: "since 2013"; position: absolute; left: 1px; top: calc(100% + 3px); font: 600 11px/1 "Barlow Condensed", var(--zh-text); letter-spacing: .16em; text-transform: none; color: rgba(217, 189, 124, .8); pointer-events: none; }
+@media (max-width: 900px) { .zh-2026 .header.zh-site-header .zh-wordmark-main::after { top: calc(100% + 2px); font-size: 10px; letter-spacing: .14em; } }
 /* Kopfleiste: nur der Name neben dem Logo */
 .zh-2026 .header.zh-site-header .zh-wordmark-sub { display: none; }
 /* Dahinter klein und gedämpft die Adresse */
