@@ -1,0 +1,103 @@
+/* Startseite neu nach Sebastians Entwurf vom 18.12.2026: großer Bereich oben mit Titel und Knöpfen, drei Karten,
+   „Aktuelle Eindrücke“ mit zwei Bildern, Roadmap mit vier Abschnitten. Kopf- und Fußzeile bleiben die der ganzen Seite.
+   Farben, Abstände und Größen aus startseite-entwurf.html, Schriften der Homepage. */
+body.zh-home main.zh-neu {
+    --neu-bg: #0f1110;
+    --neu-surface: #171a18;
+    --neu-surface-2: #1f2320;
+    --neu-border: rgba(255, 255, 255, .1);
+    --neu-text: #eef1ee;
+    --neu-muted: #a6afa7;
+    --neu-accent: #e09f24;
+    --neu-accent-hover: #f0b135;
+    --neu-ok: #38b778;
+    display: block;
+    padding: var(--zh-head-h, 72px) 0 0;
+    background: var(--neu-bg);
+    color: var(--neu-text);
+    line-height: 1.5;
+}
+.zh-neu .zh-neu-wrap { width: min(1160px, 92vw); margin: 0 auto; }
+.zh-neu a { color: inherit; text-decoration: none; }
+
+/* Knöpfe */
+.zh-neu .zh-neu-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 20px; border: 1px solid var(--neu-border); border-radius: 8px; background: var(--neu-surface-2); color: var(--neu-text); font: 700 15px/1.2 var(--zh-text); cursor: pointer; transition: background .2s, border-color .2s; }
+.zh-neu .zh-neu-btn:hover { border-color: rgba(255, 255, 255, .22); background: #262b27; }
+.zh-neu .zh-neu-btn-primary { padding: 13px 24px; border-color: transparent; background: var(--neu-accent); color: #14120c; font-size: 16px; }
+.zh-neu .zh-neu-btn-primary:hover { border-color: transparent; background: var(--neu-accent-hover); }
+.zh-neu .zh-neu-btn:focus-visible { outline: 2px solid var(--neu-accent); outline-offset: 3px; }
+
+/* Großer Bereich oben: das Bild mit dem Flugzeug, darüber der dunkle Verlauf aus dem Entwurf */
+.zh-neu .zh-neu-hero { position: relative; display: flex; align-items: center; min-height: 520px; overflow: hidden; border-bottom: 1px solid var(--neu-border); background: #141715 url("../images/gameplay/zh-03-airbase-c130-wreck-960.webp") center / cover no-repeat; }
+.zh-neu .zh-neu-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(15, 17, 16, .92) 0%, rgba(15, 17, 16, .65) 55%, rgba(15, 17, 16, .28) 100%), linear-gradient(0deg, var(--neu-bg) 0%, rgba(15, 17, 16, 0) 30%); }
+.zh-neu .zh-neu-hero-inhalt { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 56px 0; text-align: center; }
+.zh-neu .zh-neu-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
+.zh-neu .zh-neu-badge { gap: 6px; padding: 4px 10px; border: 1px solid var(--neu-border); border-radius: 999px; background: rgba(23, 26, 24, .85); color: var(--neu-text); font-size: 13px; font-weight: 500; line-height: 1.5; }
+.zh-neu .zh-neu-badge .zh-dot { width: 8px; height: 8px; background: var(--neu-ok); box-shadow: none; }
+.zh-neu .zh-neu-badge .zh-dot::after { background: var(--neu-ok); }
+.zh-neu a.zh-neu-badge { transition: border-color .2s, color .2s; }
+.zh-neu a.zh-neu-badge:hover { border-color: rgba(224, 159, 36, .6); color: #fff; }
+.zh-neu a.zh-neu-badge:focus-visible { outline: 2px solid var(--neu-accent); outline-offset: 2px; }
+.zh-neu .zh-neu-badge[hidden] { display: none; }
+.zh-neu .zh-neu-titel { display: flex; flex-direction: column; align-items: center; margin: 0; font: 800 clamp(48px, 7vw, 92px)/.95 "Barlow Condensed", var(--zh-text); letter-spacing: .03em; text-transform: uppercase; color: #f3eee2; }
+.zh-neu .zh-neu-titel > .zh-neu-sub { margin: 8px 0 16px; font-size: max(16px, .3em); font-weight: 700; letter-spacing: .28em; color: var(--neu-accent); }
+.zh-neu .zh-neu-lead { max-width: 620px; margin: 0 0 24px; color: #d7ddd8; font-size: 17px; }
+.zh-neu .zh-neu-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; }
+.zh-neu .zh-neu-hinweis { margin: 14px 0 0; color: var(--neu-muted); font-size: 13px; }
+/* Zahlen aus dem Spiel, klein und ruhig unter dem Hinweis */
+.zh-neu .zh-neu-zahlen { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 18px 0 0; color: var(--neu-muted); font-size: 13px; }
+.zh-neu .zh-neu-zahl { display: inline-flex; align-items: baseline; gap: 6px; }
+.zh-neu .zh-neu-zahl[hidden], .zh-neu .zh-neu-zahl:has(.zh-wl-status:not([hidden])) { display: none; }
+.zh-neu .zh-neu-zahl-wert { color: var(--neu-text); font: 700 15px/1 "Barlow Condensed", var(--zh-text); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.zh-neu .zh-neu-zahl .zh-wl-status { display: none; }
+
+/* Abschnitte */
+.zh-neu .zh-neu-abschnitt { padding: 64px 0; }
+.zh-neu .zh-neu-abschnitt + .zh-neu-abschnitt { padding-top: 0; }
+.zh-neu .zh-neu-kopf { display: flex; flex-direction: column; gap: 2px; margin-bottom: 20px; }
+body.zh-home main.zh-neu .zh-neu-kopf h2 { margin: 0; font: 700 24px/1.25 var(--zh-text); letter-spacing: .02em; color: var(--neu-text); text-transform: none; }
+.zh-neu .zh-neu-kopf p { margin: 0; color: var(--neu-muted); font-size: 15px; }
+
+/* Drei Karten */
+.zh-neu .zh-neu-karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.zh-neu .zh-neu-karte, .zh-neu .zh-neu-phase { padding: 22px; border: 1px solid var(--neu-border); border-radius: 12px; background: var(--neu-surface); }
+body.zh-home main.zh-neu .zh-neu-karte h3 { margin: 0 0 8px; font: 700 17px/1.3 var(--zh-text); color: var(--neu-text); }
+.zh-neu .zh-neu-karte p { margin: 0; color: var(--neu-muted); font-size: 15px; }
+
+/* Aktuelle Eindrücke: zwei Bilder, ganz gezeigt, Text unten im Bild */
+.zh-neu .zh-neu-bilder { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.zh-neu .zh-neu-bild { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--neu-border); border-radius: 12px; background: var(--neu-surface); }
+.zh-neu .zh-neu-bild img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--neu-surface-2); }
+.zh-neu .zh-neu-bild figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 36px 16px 14px; background: linear-gradient(0deg, rgba(15, 17, 16, .92), rgba(15, 17, 16, .6) 60%, rgba(15, 17, 16, 0)); font-size: 15px; }
+.zh-neu .zh-neu-bild figcaption strong { color: var(--neu-text); font-weight: 700; }
+.zh-neu .zh-neu-bild figcaption span { color: #cfd5d0; }
+
+/* Roadmap */
+.zh-neu .zh-neu-roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.zh-neu .zh-neu-phase { padding: 20px; }
+.zh-neu .zh-neu-status { display: inline-block; margin-bottom: 10px; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.zh-neu .zh-neu-st-ok { background: rgba(56, 183, 120, .16); color: #6ce0a6; }
+.zh-neu .zh-neu-st-wip { background: rgba(224, 159, 36, .18); color: #f6c25b; }
+.zh-neu .zh-neu-st-plan { background: rgba(127, 140, 153, .18); color: #c2ccd6; }
+body.zh-home main.zh-neu .zh-neu-phase h3 { margin: 0 0 8px; font: 700 16px/1.3 var(--zh-text); color: var(--neu-text); }
+.zh-neu .zh-neu-phase ul { margin: 0; padding-left: 18px; color: var(--neu-muted); font-size: 14px; }
+.zh-neu .zh-neu-phase li { margin-bottom: 5px; }
+#roadmap { scroll-margin-top: calc(var(--zh-head-h, 72px) + 16px); }
+
+@media (max-width: 1100px) {
+    .zh-neu .zh-neu-roadmap { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+    /* Hier steht die Kopfzeile im Fluss der Seite, der Platz für sie ist schon da. */
+    body.zh-home main.zh-neu { padding-top: 0; }
+    .zh-neu .zh-neu-karten, .zh-neu .zh-neu-bilder, .zh-neu .zh-neu-roadmap { grid-template-columns: 1fr; }
+    .zh-neu .zh-neu-hero { min-height: 480px; background-position: 60% center; }
+    .zh-neu .zh-neu-hero-inhalt { padding: 48px 0 40px; }
+    .zh-neu .zh-neu-abschnitt { padding: 44px 0; }
+}
+@media (max-width: 520px) {
+    .zh-neu .zh-neu-titel { font-size: clamp(44px, 14vw, 60px); }
+    .zh-neu .zh-neu-lead { font-size: 16px; }
+    .zh-neu .zh-neu-knoepfe { display: grid; grid-template-columns: 1fr 1fr; width: 100%; gap: 10px; }
+    .zh-neu .zh-neu-knoepfe .zh-neu-btn-primary { grid-column: 1 / -1; }
+}
