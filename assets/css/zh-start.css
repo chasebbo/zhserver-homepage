@@ -30,11 +30,12 @@ body.zh-home main.zh-neu {
 .zh-neu .zh-neu-btn:focus-visible { outline: 2px solid var(--neu-accent); outline-offset: 3px; }
 
 /* Großer Bereich oben: das Bild mit dem Flugzeug, darüber der dunkle Verlauf aus dem Entwurf */
-.zh-neu .zh-neu-hero { position: relative; display: flex; align-items: center; min-height: max(430px, min(585px, 100vw * 585 / 1305)); overflow: hidden; background: var(--neu-bg); }
-/* Bild oben (Nachtrag 9): Sebastians Original ohne Spielanzeige, 1305 x 585 Pixel, ganz zu sehen und höchstens 1:1 (nie breiter als 1305 CSS-Pixel),
-   kein Hineinzoomen, kein Beschneiden, kein Strecken. In der Mitte; links, rechts und unten läuft es weich in den dunklen Hintergrund aus. */
-.zh-neu .zh-neu-hero::before { content: ""; position: absolute; top: 0; left: 50%; width: min(100%, 1305px); aspect-ratio: 1305 / 585; transform: translateX(-50%); background: url("../images/gameplay/zh-start-flugzeug-original-1305.webp") center top / 100% 100% no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, #000 60%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, #000 60%, transparent 100%); mask-composite: intersect; }
-.zh-neu .zh-neu-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 30% 58% at 50% 50%, rgba(15, 17, 16, .6), rgba(15, 17, 16, 0) 100%); }
+.zh-neu .zh-neu-hero { position: relative; display: flex; align-items: center; min-height: 540px; overflow: hidden; background: var(--neu-bg); }
+/* Bild oben (Nachtrag 10): Sebastians Tagbild über die ganze Breite wie im Beispielbild, unten verankert, damit das ganze Flugzeug zu sehen ist.
+   Bis 1920 Pixel Breite leicht aufgezogen (höchstens 1920 / 1690), darüber nicht weiter: dann läuft es links und rechts weich ins Dunkle aus. */
+.zh-neu .zh-neu-hero::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, 1920px); transform: translateX(-50%); background: url("../images/gameplay/zh-start-flugzeug-tag-1690.webp") center bottom / cover no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%); }
+/* Dunkler Verlauf und Rand wie im Beispielbild: ringsum dunkler, in der Mitte hinter der Schrift etwas dunkler, unten weich in den Hintergrund */
+.zh-neu .zh-neu-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 32% 55% at 50% 48%, rgba(15, 17, 16, .5), rgba(15, 17, 16, 0) 100%), radial-gradient(ellipse 75% 95% at 50% 40%, rgba(15, 17, 16, .25) 40%, rgba(15, 17, 16, .85) 100%), linear-gradient(0deg, var(--neu-bg) 0%, rgba(15, 17, 16, 0) 30%); }
 .zh-neu .zh-neu-hero-inhalt { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 56px 0; text-align: center; }
 .zh-neu .zh-neu-hero-inhalt { padding: 58px 0 44px; }
 .zh-neu .zh-neu-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
@@ -97,9 +98,9 @@ body.zh-home main.zh-neu .zh-neu-phase h3 { margin: 0 0 6px; font: 700 14.5px/1.
     /* Hier steht die Kopfzeile im Fluss der Seite, der Platz für sie ist schon da. */
     body.zh-home main.zh-neu { padding-top: 0; }
     .zh-neu .zh-neu-hero { min-height: 0; }
-    /* Handy: dasselbe Bild kleiner, ganz zu sehen; nur unten weicher Übergang */
-    .zh-neu .zh-neu-hero::before { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
-    .zh-neu .zh-neu-hero::after { background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(15, 17, 16, .55), rgba(15, 17, 16, 0) 100%); }
+    /* Handy: Ausschnitt mit dem Flugzeug aus der kleineren Fassung */
+    .zh-neu .zh-neu-hero::before { width: 100%; background-image: url("../images/gameplay/zh-start-flugzeug-tag-900.webp"); background-position: 22% 100%; -webkit-mask-image: none; mask-image: none; }
+    .zh-neu .zh-neu-hero::after { background: radial-gradient(ellipse 75% 50% at 50% 50%, rgba(15, 17, 16, .55), rgba(15, 17, 16, 0) 100%), linear-gradient(180deg, rgba(15, 17, 16, .35) 0%, rgba(15, 17, 16, .2) 50%, var(--neu-bg) 100%); }
     .zh-neu .zh-neu-hero-inhalt { padding: 40px 0 32px; }
     .zh-neu .zh-neu-abschnitt { padding: 28px 0; }
     .zh-neu .zh-neu-abschnitt:last-of-type { padding-bottom: 48px; }
