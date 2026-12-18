@@ -30,10 +30,10 @@ body.zh-home main.zh-neu {
 .zh-neu .zh-neu-btn:focus-visible { outline: 2px solid var(--neu-accent); outline-offset: 3px; }
 
 /* Großer Bereich oben: das Bild mit dem Flugzeug, darüber der dunkle Verlauf aus dem Entwurf */
-.zh-neu .zh-neu-hero { position: relative; display: flex; align-items: center; min-height: 430px; overflow: hidden; background: var(--neu-bg); }
-/* Bild oben (Nachtrag 5): Sebastians aufbereitete Fassung, in der Mitte und höchstens in echter Größe (2610 Pixel breit, nie größer aufgezogen).
-   Links, rechts und unten läuft es weich in den dunklen Hintergrund aus. Etwas heller gezeigt, damit man das Flugzeug erkennt; kein Weichzeichner. */
-.zh-neu .zh-neu-hero::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, 2610px); transform: translateX(-50%); background: url("../images/gameplay/zh-start-flugzeug-scharf-2610.webp") 50% 42% / cover no-repeat; filter: brightness(1.4); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, #000 50%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, #000 50%, transparent 100%); mask-composite: intersect; }
+.zh-neu .zh-neu-hero { position: relative; display: flex; align-items: center; min-height: max(430px, min(585px, 100vw * 585 / 1305)); overflow: hidden; background: var(--neu-bg); }
+/* Bild oben (Nachtrag 9): Sebastians Original ohne Spielanzeige, 1305 x 585 Pixel, ganz zu sehen und höchstens 1:1 (nie breiter als 1305 CSS-Pixel),
+   kein Hineinzoomen, kein Beschneiden, kein Strecken. In der Mitte; links, rechts und unten läuft es weich in den dunklen Hintergrund aus. */
+.zh-neu .zh-neu-hero::before { content: ""; position: absolute; top: 0; left: 50%; width: min(100%, 1305px); aspect-ratio: 1305 / 585; transform: translateX(-50%); background: url("../images/gameplay/zh-start-flugzeug-original-1305.webp") center top / 100% 100% no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, #000 60%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%), linear-gradient(180deg, #000 60%, transparent 100%); mask-composite: intersect; }
 .zh-neu .zh-neu-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 30% 58% at 50% 50%, rgba(15, 17, 16, .6), rgba(15, 17, 16, 0) 100%); }
 .zh-neu .zh-neu-hero-inhalt { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 56px 0; text-align: center; }
 .zh-neu .zh-neu-hero-inhalt { padding: 58px 0 44px; }
@@ -97,8 +97,8 @@ body.zh-home main.zh-neu .zh-neu-phase h3 { margin: 0 0 6px; font: 700 14.5px/1.
     /* Hier steht die Kopfzeile im Fluss der Seite, der Platz für sie ist schon da. */
     body.zh-home main.zh-neu { padding-top: 0; }
     .zh-neu .zh-neu-hero { min-height: 0; }
-    /* Handy: die kleinere Fassung; bei dichten Bildschirmen die volle, damit das Bild nicht hochgezogen wird */
-    .zh-neu .zh-neu-hero::before { width: 100%; background-image: url("../images/gameplay/zh-start-flugzeug-scharf-1280.webp"); background-image: image-set(url("../images/gameplay/zh-start-flugzeug-scharf-1280.webp") 1x, url("../images/gameplay/zh-start-flugzeug-scharf-2610.webp") 2x); background-position: 30% 45%; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+    /* Handy: dasselbe Bild kleiner, ganz zu sehen; nur unten weicher Übergang */
+    .zh-neu .zh-neu-hero::before { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
     .zh-neu .zh-neu-hero::after { background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(15, 17, 16, .55), rgba(15, 17, 16, 0) 100%); }
     .zh-neu .zh-neu-hero-inhalt { padding: 40px 0 32px; }
     .zh-neu .zh-neu-abschnitt { padding: 28px 0; }
