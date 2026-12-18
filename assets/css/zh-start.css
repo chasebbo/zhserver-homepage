@@ -30,10 +30,11 @@ body.zh-home main.zh-neu {
 .zh-neu .zh-neu-btn:focus-visible { outline: 2px solid var(--neu-accent); outline-offset: 3px; }
 
 /* Großer Bereich oben: das Bild mit dem Flugzeug, darüber der dunkle Verlauf aus dem Entwurf */
-.zh-neu .zh-neu-hero { position: relative; display: flex; align-items: center; min-height: 430px; overflow: hidden; background: #141715; }
-/* Das Nachtbild etwas heller zeigen, damit Flugzeug, Fahrzeug und Figur gut zu erkennen sind */
-.zh-neu .zh-neu-hero::before { content: ""; position: absolute; inset: 0; background: url("../images/gameplay/zh-start-flugzeug-nacht-1300.webp") 40% 42% / cover no-repeat; filter: brightness(1.45) saturate(1.1); }
-.zh-neu .zh-neu-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 34% 60% at 50% 48%, rgba(15, 17, 16, .55), rgba(15, 17, 16, 0) 100%), linear-gradient(90deg, rgba(15, 17, 16, .5) 0%, rgba(15, 17, 16, .25) 55%, rgba(15, 17, 16, .1) 100%), linear-gradient(0deg, var(--neu-bg) 0%, rgba(15, 17, 16, 0) 28%); }
+.zh-neu .zh-neu-hero { position: relative; display: flex; align-items: center; min-height: 430px; overflow: hidden; background: var(--neu-bg); }
+/* Bild oben (Nachtrag 5): Sebastians aufbereitete Fassung, in der Mitte und höchstens in echter Größe (2610 Pixel breit, nie größer aufgezogen).
+   Links, rechts und unten läuft es weich in den dunklen Hintergrund aus. Etwas heller gezeigt, damit man das Flugzeug erkennt; kein Weichzeichner. */
+.zh-neu .zh-neu-hero::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, 2610px); transform: translateX(-50%); background: url("../images/gameplay/zh-start-flugzeug-scharf-2610.webp") 50% 42% / cover no-repeat; filter: brightness(1.4); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, #000 50%, transparent 100%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent 0%, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, #000 50%, transparent 100%); mask-composite: intersect; }
+.zh-neu .zh-neu-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 30% 58% at 50% 50%, rgba(15, 17, 16, .6), rgba(15, 17, 16, 0) 100%); }
 .zh-neu .zh-neu-hero-inhalt { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 56px 0; text-align: center; }
 .zh-neu .zh-neu-hero-inhalt { padding: 58px 0 44px; }
 .zh-neu .zh-neu-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
@@ -98,7 +99,9 @@ body.zh-home main.zh-neu .zh-neu-phase h3 { margin: 0 0 6px; font: 700 14.5px/1.
     /* Hier steht die Kopfzeile im Fluss der Seite, der Platz für sie ist schon da. */
     body.zh-home main.zh-neu { padding-top: 0; }
     .zh-neu .zh-neu-hero { min-height: 0; }
-    .zh-neu .zh-neu-hero::before { background-position: 26% 40%; }
+    /* Handy: die kleinere Fassung; bei dichten Bildschirmen die volle, damit das Bild nicht hochgezogen wird */
+    .zh-neu .zh-neu-hero::before { width: 100%; background-image: url("../images/gameplay/zh-start-flugzeug-scharf-1280.webp"); background-image: image-set(url("../images/gameplay/zh-start-flugzeug-scharf-1280.webp") 1x, url("../images/gameplay/zh-start-flugzeug-scharf-2610.webp") 2x); background-position: 30% 45%; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+    .zh-neu .zh-neu-hero::after { background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(15, 17, 16, .55), rgba(15, 17, 16, 0) 100%); }
     .zh-neu .zh-neu-hero-inhalt { padding: 40px 0 32px; }
     .zh-neu .zh-neu-abschnitt { padding: 28px 0; }
     .zh-neu .zh-neu-abschnitt:last-of-type { padding-bottom: 48px; }
