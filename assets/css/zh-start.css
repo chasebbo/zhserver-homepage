@@ -81,7 +81,8 @@ body.zh-home main.zh-neu .zh-neu-karte h3 { margin: 0 0 6px; font: 700 15.5px/1.
 .zh-neu .zh-neu-bild figcaption span { color: var(--neu-text); }
 
 /* Roadmap */
-.zh-neu .zh-neu-roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+/* Roadmap (18.12.2026): zwei Abschnitte nebeneinander, Läuft und Geplant */
+.zh-neu .zh-neu-roadmap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
 .zh-neu .zh-neu-phase { padding: 16px; }
 .zh-neu .zh-neu-status { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .zh-neu .zh-neu-st-ok { background: rgba(56, 183, 120, .16); color: #6ce0a6; }
@@ -92,9 +93,6 @@ body.zh-home main.zh-neu .zh-neu-phase h3 { margin: 0 0 6px; font: 700 14.5px/1.
 .zh-neu .zh-neu-phase li { margin-bottom: 3px; }
 #roadmap { scroll-margin-top: calc(var(--zh-head-h, 72px) + 16px); }
 
-@media (max-width: 1100px) {
-    .zh-neu .zh-neu-roadmap { grid-template-columns: repeat(2, 1fr); }
-}
 @media (max-width: 900px) {
     /* Hier steht die Kopfzeile im Fluss der Seite, der Platz für sie ist schon da. */
     body.zh-home main.zh-neu { padding-top: 0; }
@@ -109,7 +107,9 @@ body.zh-home main.zh-neu .zh-neu-phase h3 { margin: 0 0 6px; font: 700 14.5px/1.
 }
 /* Erst schmale Handys (hochkant) bekommen eine Spalte; quer und Tablet behalten das Raster wie am PC. */
 @media (max-width: 640px) {
-    .zh-neu .zh-neu-karten, .zh-neu .zh-neu-bilder, .zh-neu .zh-neu-roadmap { grid-template-columns: 1fr; }
+    .zh-neu .zh-neu-karten, .zh-neu .zh-neu-bilder { grid-template-columns: 1fr; }
+    .zh-neu .zh-neu-roadmap { gap: 10px; }
+    .zh-neu .zh-neu-phase { padding: 14px; }
 }
 @media (max-width: 520px) {
     .zh-neu .zh-neu-titel { font-size: clamp(44px, 14vw, 56px); }
