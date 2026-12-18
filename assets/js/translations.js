@@ -4528,7 +4528,7 @@ Object.assign(window.ZHTranslations.copy, {
   "start-neu-plaene": {de:"Pläne",en:"Plans"},
   "start-neu-vorhaben": {de:"Was wir vorhaben",en:"What we have planned"},
   "start-neu-roadmap-sub": {de:"Feste Termine gibt es dafür nicht.",en:"There are no fixed dates for this."},
-  "start-neu-aktiv": {de:">Läuft<",en:"Running"},
+  "start-neu-aktiv": {de:"Läuft",en:"Running"},
   "start-neu-naechstes": {de:"Als Nächstes",en:"Up next"},
   "start-neu-geplant": {de:"Geplant",en:"Planned"},
   "start-neu-p1": {de:"1. Grundlagen",en:"1. The basics"},
