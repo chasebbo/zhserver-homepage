@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="assets/css/header.css?v=20261001-original-logo">
     <link rel="stylesheet" href="assets/css/community-stats.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/identity.css?v=20261027-google1">
-    <script src="assets/js/translations.js?v=20261215-server1"></script>
+    <script src="assets/js/translations.js?v=20261218-neu1"></script>
     <link rel="stylesheet" href="assets/css/community-pulse.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/homepage-chapters.css?v=20261025-band1">
     <link rel="stylesheet" href="assets/css/home-community.css?v=20261025-band1">
@@ -53,6 +53,7 @@
     <link rel="stylesheet" href="assets/css/zh-2026.css?v=20261216-since1">
     <link rel="stylesheet" href="assets/css/zh-pages.css?v=20261215-start1">
     <link rel="stylesheet" href="assets/css/zh-kopf.css?v=20261122-stimmig1">
+    <link rel="stylesheet" href="assets/css/zh-start.css?v=20261218-neu1">
     <script>
         // Abschnitte der früheren Startseite liegen jetzt im Archiv: alte Links und Anker weiterleiten.
         (function () {
@@ -65,7 +66,7 @@
             else if (moved.test(id)) location.replace("archiv.html" + location.search + location.hash);
         })();
     </script>
-<script async src="assets/js/visitor-counter.js?v=20261215-server1"></script>
+<script async src="assets/js/visitor-counter.js?v=20261218-neu1"></script>
 </head>
 
 <body class="home-page home-chapters zh-2026 zh-home">
@@ -107,245 +108,111 @@
 
 <!-- Start -->
 
-<main id="hero" class="zh-start" aria-labelledby="era-title">
+<main id="hero" class="zh-start zh-neu" aria-labelledby="neu-titel">
 
-<div class="zh-home-top">
-<section class="zh-hero-sec" aria-labelledby="era-title">
-    <div class="zh-wrap">
-        <div class="zh-panel zh-gold-frame zh-hero">
-            <div class="zh-hero-slides zh-hero-mosaik" data-hero-slides>
-                <div class="zh-mosaik-feld zh-mosaik-flugzeug"><img class="zh-hero-image is-current" src="assets/images/gameplay/zh-03-airbase-c130-wreck-960.webp" width="960" height="540" alt="Wrack der abgestürzten C-130 am Fliegerhorst" fetchpriority="high" decoding="async"></div>
-            </div>
-            <video class="zh-hero-video" data-zh-feature="heroVideo" muted loop playsinline preload="none" aria-hidden="true"></video>
-            <div class="zh-hero-shade" aria-hidden="true"></div>
-            <div class="zh-hero-pills">
-                <span class="zh-pill zh-pill-green" data-live-server data-state="checking" data-nosnippet><span class="zh-dot" aria-hidden="true"></span><span data-live-server-text data-i18n-ignore></span></span>
-                <span class="zh-pill zh-pill-gold" data-live-release data-i18n-ignore hidden></span>
-            </div>
-            <div class="zh-hero-copy">
-                <h1 id="era-title" class="zh-hero-title"><span data-zh-msg="brand.main">Zombiehölle</span> <span class="zh-hero-title-sub" data-zh-msg="brand.sub">Survival</span></h1>
-                <p class="zh-hero-tagline">Sofort spielbar · Noch in Entwicklung, Grafik &amp; Inhalt werden stetig verbessert</p>
-                <div class="zh-hero-actions">
-                    <a href="game.html" class="zh-btn zh-btn-gold zh-btn-big">Jetzt spielen</a>
-                    <span class="zh-hero-age">Ab 16 Jahren · Gewalt, Chats · Einstufung durch Anbieter</span>
-                </div>
-            </div>
-            <div class="zh-wechsel" data-zh-wechsel role="group" aria-label="Bilder aus dem Spiel">
-                <figure class="zh-wechsel-bild is-current" style="--fokus: 56%"><img src="assets/images/gameplay/zh-start-wechsel-ritter-640.webp" srcset="assets/images/gameplay/zh-start-wechsel-ritter-640.webp 640w, assets/images/gameplay/zh-start-wechsel-ritter-1280.webp 1280w" sizes="(min-width: 981px) 1200px, 100vw" width="1280" height="720" alt="" decoding="async"><figcaption>Kämpf mit herkömmlichen Waffen oder in einer Ritterrüstung. Das ist dir überlassen.</figcaption></figure>
-                <figure class="zh-wechsel-bild zh-wechsel-weit" style="--fokus: 100%; --zoom: 1.765; --links: -76.5%"><img data-src="assets/images/gameplay/zh-start-wechsel-horde-640.webp" data-srcset="assets/images/gameplay/zh-start-wechsel-horde-640.webp 640w, assets/images/gameplay/zh-start-wechsel-horde-1280.webp 1280w" data-sizes="(min-width: 981px) 1600px, 140vw" width="1280" height="533" alt="" decoding="async"><figcaption>Nachts zieht eine Zombiehorde herum. Hoffe, dass sie dich nicht findet.</figcaption></figure>
-                <figure class="zh-wechsel-bild" style="--fokus: 53%"><img data-src="assets/images/gameplay/zh-start-wechsel-basis-640.webp" data-srcset="assets/images/gameplay/zh-start-wechsel-basis-640.webp 640w, assets/images/gameplay/zh-start-wechsel-basis-1280.webp 1280w" data-sizes="(min-width: 981px) 1600px, 140vw" width="1280" height="533" alt="" decoding="async"><figcaption>Bau dir eine Basis oder besetz ein Haus in der Stadt.</figcaption></figure>
-                <figure class="zh-wechsel-bild" style="--fokus: 55%"><img data-src="assets/images/gameplay/zh-start-wechsel-kaldra-640.webp" data-srcset="assets/images/gameplay/zh-start-wechsel-kaldra-640.webp 640w, assets/images/gameplay/zh-start-wechsel-kaldra-1280.webp 1280w" data-sizes="(min-width: 981px) 1200px, 100vw" width="1280" height="720" alt="" decoding="async"><figcaption>Schau, wie viele Wellen du schaffst.</figcaption></figure>
-                <figure class="zh-wechsel-bild" style="--fokus: 20%"><img data-src="assets/images/gameplay/zh-start-wechsel-keller-640.webp" data-srcset="assets/images/gameplay/zh-start-wechsel-keller-640.webp 640w, assets/images/gameplay/zh-start-wechsel-keller-1280.webp 1280w" data-sizes="(min-width: 981px) 1200px, 100vw" width="1280" height="720" alt="" decoding="async"><figcaption>Betritt den Keller und schau, ob du lebend wieder rauskommst.</figcaption></figure>
-                <figure class="zh-wechsel-bild zh-wechsel-weit" style="--fokus: 50%; --fokus-handy: 91%; --zoom: 1.6; --links: -54.7%"><img data-src="assets/images/gameplay/zh-start-wechsel-fahrt-640.webp" data-srcset="assets/images/gameplay/zh-start-wechsel-fahrt-640.webp 640w, assets/images/gameplay/zh-start-wechsel-fahrt-1280.webp 1280w" data-sizes="(min-width: 981px) 1600px, 140vw" width="1280" height="533" alt="Militärfahrzeug auf der Straße, daneben Zombies" decoding="async"></figure>
-                <figure class="zh-wechsel-bild" style="--fokus: 46%"><img data-src="assets/images/gameplay/zh-start-wechsel-lager-640.webp" data-srcset="assets/images/gameplay/zh-start-wechsel-lager-640.webp 640w, assets/images/gameplay/zh-start-wechsel-lager-1280.webp 1280w" data-sizes="(min-width: 981px) 1600px, 140vw" width="1280" height="533" alt="Lagerfeuer mit Überlebenden" decoding="async"></figure>
-                <figure class="zh-wechsel-bild" style="--fokus: 50%"><img data-src="assets/images/gameplay/zh-start-safezone-960.webp" data-srcset="assets/images/gameplay/zh-start-safezone-640.webp 640w, assets/images/gameplay/zh-start-safezone-960.webp 960w" data-sizes="(min-width: 981px) 1200px, 100vw" width="960" height="540" alt="Abend am Lagerfeuer in der Safezone" decoding="async"></figure>
-                <figure class="zh-wechsel-bild" style="--fokus: 35%"><img data-src="assets/images/gameplay/zh-start-ritter-640.webp" data-srcset="assets/images/gameplay/zh-start-ritter-400.webp 400w, assets/images/gameplay/zh-start-ritter-640.webp 640w" data-sizes="(min-width: 981px) 1200px, 100vw" width="640" height="480" alt="Kämpfer in Ritterrüstung mit Schild" decoding="async"></figure>
-                <figure class="zh-wechsel-bild zh-wechsel-weit" style="--fokus: 30%; --fokus-handy: 0%; --zoom: 1; --links: 0"><img data-src="assets/images/gameplay/zh-start-schuss-640.webp" data-srcset="assets/images/gameplay/zh-start-schuss-400.webp 400w, assets/images/gameplay/zh-start-schuss-640.webp 640w" data-sizes="(min-width: 981px) 1200px, 100vw" width="640" height="480" alt="Soldat schießt vor einem Wachturm" decoding="async"></figure>
-            </div>
+<section class="zh-neu-hero" aria-labelledby="neu-titel">
+    <div class="zh-neu-wrap zh-neu-hero-inhalt">
+        <div class="zh-neu-badges">
+            <span class="zh-pill zh-neu-badge" data-live-server data-state="checking" data-nosnippet><span class="zh-dot" aria-hidden="true"></span><span data-live-server-text data-i18n-ignore></span></span>
+            <a class="zh-neu-badge" href="forum/#category/changelog" data-live-release data-i18n-ignore hidden></a>
+        </div>
+        <h1 id="neu-titel" class="zh-neu-titel"><span data-zh-msg="brand.main">Zombiehölle</span> <span class="zh-neu-sub" data-zh-msg="brand.sub">Survival</span></h1>
+        <p class="zh-neu-lead">Top-Down-Survival im Browser. Loot suchen, Basis bauen, U-Bahn nutzen und überleben.</p>
+        <div class="zh-neu-knoepfe">
+            <a class="zh-neu-btn zh-neu-btn-primary" href="game.html">Jetzt spielen</a>
+            <a class="zh-neu-btn" href="#roadmap">Roadmap</a>
+            <a class="zh-neu-btn" href="forum/" data-forum-route>Forum</a>
+        </div>
+        <p class="zh-neu-hinweis">Ab 16 Jahren · Gewalt, Chats · Einstufung durch Anbieter</p>
+        <p class="zh-neu-zahlen" data-nosnippet>
+            <span class="zh-neu-zahl zh-zombie-total" data-zh-feature="worldZombieTotal"><span class="zh-neu-zahl-wert" data-zombie-total data-i18n-ignore aria-live="polite"></span><span>Zombies getötet</span><span class="zh-wl-status" data-zombie-status role="status" data-i18n-ignore hidden></span></span>
+            <span class="zh-neu-zahl zh-kaldraner-total" data-zh-feature="worldKaldranerTotal" hidden><span class="zh-neu-zahl-wert" data-kaldraner-total data-i18n-ignore aria-live="polite"></span><span>Kaldraner getötet</span></span>
+        </p>
+    </div>
+</section>
+
+<section class="zh-neu-abschnitt" aria-label="Zombiehölle Survival">
+    <div class="zh-neu-wrap zh-neu-karten">
+        <div class="zh-neu-karte">
+            <h3>Große Welt &amp; U-Bahn</h3>
+            <p>Vom Handelsdistrikt über Weststadt und Fliegerhorst Westheide bis zur Grenzstadt.</p>
+        </div>
+        <div class="zh-neu-karte">
+            <h3>Basenbau &amp; Handel</h3>
+            <p>Eigene Basis hochziehen, Stände im Handelsdistrikt nutzen und Ausrüstung pflegen.</p>
+        </div>
+        <div class="zh-neu-karte">
+            <h3>Risiko nach außen</h3>
+            <p>Je weiter raus, desto härter die Lage und desto besser die Beute.</p>
         </div>
     </div>
 </section>
 
-<section id="lage" class="zh-sec zh-sec-a zh-lage-sec" aria-labelledby="lage-title">
-    <div class="zh-wrap">
-        <h2 id="lage-title" class="zh-eyebrow zh-lage-head">Lagezentrum</h2>
-        <div class="zh-panel zh-lage-box" data-nosnippet>
-            <div class="zh-lage-field zh-world-card" data-zh-feature="worldStatus" data-world-card aria-labelledby="world-title">
-                <a id="world-title" class="zh-lage-label zh-lage-label-link" href="game.html#weltlage">Weltlage</a>
-                <div class="zh-lage-karte" data-world-map aria-hidden="true" hidden><div class="zh-lage-karte-teil" data-map-part="west"></div><div class="zh-lage-karte-teil" data-map-part="ost"></div></div>
-                <dl class="zh-wl-values" hidden>
-                    <div data-world-value="militaer"><dt>Militär</dt><dd class="zh-wl-num" data-i18n-ignore></dd></div>
-                    <div data-world-value="ueberlebende"><dt>Überlebende</dt><dd class="zh-wl-num" data-i18n-ignore></dd></div>
-                    <div data-world-value="infiziert"><dt>Infizierte</dt><dd class="zh-wl-num" data-i18n-ignore></dd></div>
-                    <div data-world-value="umkaempft"><dt>Umkämpft</dt><dd class="zh-wl-num" data-i18n-ignore></dd></div>
-                </dl>
-                <p class="zh-wl-status" data-world-status role="status" data-i18n-ignore hidden></p>
-            </div>
-
-            <div class="zh-lage-field zh-zombie-total" data-zh-feature="worldZombieTotal" aria-labelledby="zombie-total-title">
-                <span id="zombie-total-title" class="zh-lage-label">Zombies erledigt</span>
-                <span class="zh-zombie-number" data-zombie-total data-i18n-ignore aria-live="polite"></span>
-                <p class="zh-wl-status" data-zombie-status role="status" data-i18n-ignore hidden></p>
-            </div>
-
-            <div class="zh-lage-field zh-kaldraner-total" data-zh-feature="worldKaldranerTotal" aria-labelledby="kaldraner-total-title" hidden>
-                <span id="kaldraner-total-title" class="zh-lage-label">Kaldraner erledigt</span>
-                <span class="zh-zombie-number" data-kaldraner-total data-i18n-ignore aria-live="polite"></span>
-            </div>
+<section class="zh-neu-abschnitt" aria-labelledby="neu-eindruecke">
+    <div class="zh-neu-wrap">
+        <div class="zh-neu-kopf">
+            <h2 id="neu-eindruecke">Aktuelle Eindrücke</h2>
+            <p>Direkt aus der aktuellen Alpha</p>
         </div>
-
-        <div class="zh-lage-grid">
-
-            <div class="zh-panel zh-hov zh-pad-s zh-gates" data-zh-feature="gates" aria-labelledby="gates-title">
-                <span id="gates-title" class="zh-eyebrow">Tore des Handelsdistrikts</span>
-                <div class="zh-gate" data-gate="north"><span class="zh-gate-row"><span>Nord</span><span data-gate-state></span></span><span class="zh-gate-bar"><span data-gate-fill></span></span><span class="zh-gate-funk" data-gate-funk data-i18n-ignore hidden></span></div>
-                <div class="zh-gate" data-gate="west"><span class="zh-gate-row"><span>West</span><span data-gate-state></span></span><span class="zh-gate-bar"><span data-gate-fill></span></span><span class="zh-gate-funk" data-gate-funk data-i18n-ignore hidden></span></div>
-                <div class="zh-gate" data-gate="east"><span class="zh-gate-row"><span>Ost</span><span data-gate-state></span></span><span class="zh-gate-bar"><span data-gate-fill></span></span><span class="zh-gate-funk" data-gate-funk data-i18n-ignore hidden></span></div>
-                <div class="zh-gate" data-gate="south"><span class="zh-gate-row"><span>Süd</span><span data-gate-state></span></span><span class="zh-gate-bar"><span data-gate-fill></span></span><span class="zh-gate-funk" data-gate-funk data-i18n-ignore hidden></span></div>
-                <span class="zh-small zh-funk-note" data-lage-example data-i18n-ignore hidden></span>
-            </div>
-
-            <div class="zh-panel zh-pad-s zh-horde" data-zh-feature="hordeRadio" aria-labelledby="horde-title">
-                <span class="zh-horde-head"><span id="horde-title" class="zh-eyebrow">Funk · nächste Horde</span><span class="zh-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
-                <span class="zh-h3" data-horde-place></span>
-                <span class="zh-num zh-horde-time" data-horde-countdown></span>
-                <span class="zh-horde-message" data-horde-message></span>
-            </div>
-
-            <div class="zh-panel zh-pad-s zh-funk" data-zh-feature="radioTicker" data-radio-panel aria-labelledby="funk-title">
-                <span class="zh-horde-head"><span id="funk-title" class="zh-eyebrow">Funk aus dem Spiel</span><span class="zh-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
-                <ul class="zh-funk-list" data-radio-list data-i18n-ignore aria-live="polite"></ul>
-                <span class="zh-small zh-funk-note" data-radio-example hidden></span>
-            </div>
-        </div>
-        <div class="home-changelog-band" hidden></div>
-    </div>
-</section>
-</div>
-
-<section id="mitreden" class="zh-sec zh-sec-c" aria-labelledby="pulse-title">
-    <div class="zh-wrap zh-talk-grid">
-        <article class="zh-panel zh-gold-frame zh-pad era-pulse" id="community-pulse-card" aria-labelledby="pulse-title">
-            <span class="pulse-eyebrow zh-eyebrow">COMMUNITY PULSE</span>
-            <h2 id="pulse-title" class="zh-h2" data-i18n-message="pulse.title">Du entscheidest mit.</h2>
-            <p class="pulse-intro zh-copy" data-i18n-message="pulse.intro">Sag uns, was als Nächstes in Zombiehölle Survival kommen soll.</p>
-            <p id="pulse-status" role="status" data-i18n-message="pulse.preparing">Neue Abstimmungen werden vorbereitet.</p>
-            <div id="pulse-body" hidden>
-                <h3 id="pulse-question" data-i18n-ignore></h3>
-                <div id="pulse-options" class="pulse-options"></div>
-                <div class="pulse-messages">
-                    <p id="pulse-total" class="pulse-quiet" hidden></p>
-                    <p id="pulse-feedback" class="pulse-quiet" role="status" aria-live="polite" hidden></p>
-                    <p id="pulse-closed" class="pulse-quiet" data-i18n-message="pulse.closed" hidden>Diese Abstimmung ist geschlossen.</p>
-                    <p id="pulse-account" class="pulse-account">
-                        <span data-i18n-message="pulse.accountNote">Zum Abstimmen brauchst du deinen ZHServer-Account.</span>
-                        <a id="pulse-login" href="account/?next=%2F%23mitreden" data-i18n-message="account.signIn">Anmelden</a>
-                        <span aria-hidden="true"> · </span>
-                        <a href="account/?mode=register&amp;next=%2F%23mitreden" data-i18n-message="account.register">Registrieren</a>
-                    </p>
-                </div>
-                <div class="pulse-nav" aria-label="Abstimmungen" data-i18n-ignore>
-                    <button type="button" id="pulse-prev" data-i18n-message="pulse.previous">Zurück</button>
-                    <span id="pulse-position"></span>
-                    <button type="button" id="pulse-next" data-i18n-message="pulse.next">Weiter</button>
-                </div>
-                <div id="pulse-dots" class="pulse-dots"></div>
-            </div>
-        </article>
-        <aside class="zh-panel zh-warm zh-pad home-forum-teaser" aria-labelledby="home-forum-title">
-            <h3 id="home-forum-title" class="zh-eyebrow" data-i18n-message="home.forum.title">AKTUELLE THEMEN</h3>
-            <p class="home-forum-kicker zh-small" data-i18n-message="home.forum.kicker">AUS DEM FORUM</p>
-            <p id="home-forum-status" class="home-forum-status" role="status" data-i18n-message="forum.loading">Wird geladen …</p>
-            <ul id="home-forum-topics" class="home-forum-topics" hidden></ul>
-            <a class="home-forum-link zh-link" href="forum/"><span data-i18n-message="home.forum.allTopics">Zum Forum</span></a>
-        </aside>
-    </div>
-</section>
-
-<section id="welt" class="zh-sec zh-sec-b" aria-labelledby="era-present-title">
-    <div class="zh-wrap">
-        <div class="zh-sec-center">
-            <span id="era-present-title" class="zh-eyebrow">Zombiehölle Survival heute</span>
-            <h2 class="zh-h2">Eine Welt, die weiterwächst</h2>
-            <p class="zh-copy zh-world-intro">Zombiehölle Survival ist eine 3D-Multiplayer-Welt, sofort spielbar und ohne Download. Dein Fortschritt bleibt gespeichert. Du suchst Ausrüstung, baust dir eine Basis und überlebst zusammen mit anderen. Die Welt wird laufend größer und besser.</p>
-        </div>
-        <div class="zh-chapters">
-            <article class="zh-chapter">
-                <div class="zh-pic-wrap"><img src="assets/images/gameplay/zh-01-safezone-campfire-evening-960.webp" width="960" height="540" alt="Lagerfeuer im Handelsdistrikt am Abend" loading="lazy" decoding="async"></div>
-                <div class="zh-chapter-copy">
-                    <span class="zh-eyebrow zh-chapter-no">Kapitel</span>
-                    <h3 class="zh-h2">Der Handelsdistrikt</h3>
-                    <p class="zh-copy">Hier fängst du an. Es gibt Händler, Aufträge und ein Lagerfeuer, an dem sich alle treffen.</p>
-                </div>
-            </article>
-            <article class="zh-chapter" data-zh-feature="gates">
-                <div class="zh-pic-wrap"><img src="assets/images/gameplay/zh-15-safezone-north-gate-960.webp" width="960" height="540" alt="Tor Nord des Handelsdistrikts" loading="lazy" decoding="async"></div>
-                <div class="zh-chapter-copy">
-                    <span class="zh-eyebrow zh-chapter-no">Kapitel</span>
-                    <h3 class="zh-h2">Die Tore</h3>
-                    <p class="zh-copy">Nachts drücken die Horden gegen die Tore. Die Wachen halten, solange die Vorräte reichen.</p>
-                </div>
-            </article>
-            <article class="zh-chapter">
-                <div class="zh-pic-wrap"><img src="assets/images/gameplay/zh-06-military-base-east-960.webp" width="960" height="540" alt="Militärbasis Ost von oben" loading="lazy" decoding="async"></div>
-                <div class="zh-chapter-copy">
-                    <span class="zh-eyebrow zh-chapter-no">Kapitel</span>
-                    <h3 class="zh-h2">Militärbasis Ost</h3>
-                    <p class="zh-copy">Das Militär bewacht das Portal und redet nicht gern darüber. Wer mit anpackt, bekommt Arbeit.</p>
-                </div>
-            </article>
-            <article class="zh-chapter">
-                <div class="zh-pic-wrap"><img src="assets/images/gameplay/zh-07-farm-tractor-960.webp" width="960" height="540" alt="Bauernhof mit Traktor" loading="lazy" decoding="async"></div>
-                <div class="zh-chapter-copy">
-                    <span class="zh-eyebrow zh-chapter-no">Kapitel</span>
-                    <h3 class="zh-h2">Bauen und halten</h3>
-                    <p class="zh-copy">Aus Holz und Stein ziehst du deine eigene Basis hoch. Mit Gruppe oder Clan wird sie größer.</p>
-                </div>
-            </article>
+        <div class="zh-neu-bilder">
+            <figure class="zh-neu-bild">
+                <img src="assets/images/gameplay/zh-start-eindruck-handel-640.webp" srcset="assets/images/gameplay/zh-start-eindruck-handel-640.webp 640w, assets/images/gameplay/zh-start-eindruck-handel-1200.webp 1200w" sizes="(min-width: 901px) 570px, 92vw" width="1200" height="674" alt="Handelsdistrikt mit Marktständen in Zombiehölle Survival" loading="lazy" decoding="async">
+                <figcaption><strong>Handelsdistrikt</strong> <span>Vorbereiten, handeln, durchatmen</span></figcaption>
+            </figure>
+            <figure class="zh-neu-bild">
+                <img src="assets/images/gameplay/zh-start-eindruck-lagerfeuer-640.webp" srcset="assets/images/gameplay/zh-start-eindruck-lagerfeuer-640.webp 640w, assets/images/gameplay/zh-start-eindruck-lagerfeuer-1200.webp 1200w" sizes="(min-width: 901px) 570px, 92vw" width="1200" height="673" alt="Startbereich mit Lagerfeuer in Zombiehölle Survival" loading="lazy" decoding="async">
+                <figcaption><strong>Startbereich am Lagerfeuer</strong></figcaption>
+            </figure>
         </div>
     </div>
 </section>
 
-<section id="vorgeschichte" class="zh-sec zh-sec-a" data-zh-release="v131" aria-labelledby="vorgeschichte-title">
-    <div class="zh-wrap">
-        <div class="zh-panel zh-hov zh-pad zh-camp-gold zh-backstory">
-            <span id="vorgeschichte-title" class="zh-eyebrow">Die Vorgeschichte</span>
-            <p class="zh-copy">Vier Bergsteiger waren in den deutschen Alpen unterwegs.</p>
-            <p class="zh-copy">Tief unten schimmerte Wasser, und darüber stand ein gelber Ring. Ein Portal.</p>
+<section id="roadmap" class="zh-neu-abschnitt" aria-labelledby="neu-roadmap">
+    <div class="zh-neu-wrap">
+        <div class="zh-neu-kopf">
+            <h2 id="neu-roadmap">Roadmap</h2>
+            <p>Phasen statt starrer Termine</p>
         </div>
-        <p class="zh-camps-more"><a data-zh-href="geschichte.html" class="zh-btn zh-btn-dark">Die ganze Geschichte lesen</a></p>
-    </div>
-</section>
-
-<section id="news" class="zh-sec zh-sec-b" aria-labelledby="news-title" hidden>
-    <div class="zh-wrap">
-        <div class="zh-sec-head">
-            <div><span class="zh-eyebrow">Changelog</span><h2 id="news-title" class="zh-h2">Neuigkeiten</h2></div>
-            <a href="forum/#category/changelog" class="zh-link">Alle Änderungen im Forum</a>
-        </div>
-        <div class="zh-news-grid" data-i18n-ignore></div>
-    </div>
-</section>
-
-<section id="damals" class="zh-sec zh-sec-a" aria-labelledby="era-past-title">
-    <div class="zh-wrap zh-then">
-        <a href="archiv.html" class="zh-panel zh-hov zh-then-card">
-            <img src="assets/images/umbau/adminbase2.webp" width="720" height="405" alt="Die Adminbase in Chernarus" loading="lazy" decoding="async">
-            <div class="zh-pad">
-                <span class="zh-eyebrow">Seit 2013</span>
-                <h2 id="era-past-title" class="zh-h2">Zombiehölle damals</h2>
-                <p class="zh-copy">Angefangen hat alles mit einem Arma 2 DayZ Server. Timeline, alte Bilder und Erinnerungen findest du im Archiv.</p>
-                <span class="zh-btn zh-btn-dark">Zur Geschichte</span>
+        <div class="zh-neu-roadmap">
+            <div class="zh-neu-phase">
+                <span class="zh-neu-status zh-neu-st-ok">Aktiv</span>
+                <h3>1. Fundament</h3>
+                <ul>
+                    <li>Spiel im Browser</li>
+                    <li>Welt, U-Bahn &amp; Basisbau</li>
+                    <li>Forum &amp; Community</li>
+                </ul>
             </div>
-        </a>
+            <div class="zh-neu-phase">
+                <span class="zh-neu-status zh-neu-st-wip">Als Nächstes</span>
+                <h3>2. Wirtschaft</h3>
+                <ul>
+                    <li>Knappheit &amp; Rotation bei NPCs</li>
+                    <li>Sofortkauf-Marktplatz</li>
+                    <li>Kern-Loot nur draußen</li>
+                </ul>
+            </div>
+            <div class="zh-neu-phase">
+                <span class="zh-neu-status zh-neu-st-plan">Geplant</span>
+                <h3>3. Fahrzeuge &amp; Zonen</h3>
+                <ul>
+                    <li>Zonen-Gefälle nach außen</li>
+                    <li>Wracks &amp; Verschleiß</li>
+                    <li>Events &amp; Tages-Aufträge</li>
+                </ul>
+            </div>
+            <div class="zh-neu-phase">
+                <span class="zh-neu-status zh-neu-st-plan">Geplant</span>
+                <h3>4. Fraktionen &amp; Ausbau</h3>
+                <ul>
+                    <li>Fraktionen &amp; Rufsystem</li>
+                    <li>Schwarzmarkt-Händler</li>
+                    <li>Skills &amp; Karten-Ausbau</li>
+                </ul>
+            </div>
+        </div>
     </div>
 </section>
-
-<section id="support" class="zh-sec zh-sec-b zh-shop-sec" aria-labelledby="shop-title">
-    <div class="zh-wrap">
-        <div class="zh-sec-head">
-            <div><span class="zh-eyebrow">Mach mit</span><h2 id="shop-title" class="zh-h2">Merch und Unterstützung</h2></div>
-        </div>
-        <div class="zh-shop-grid">
-            <a href="https://Zhoelle.myspreadshop.de" class="zh-panel zh-hov zh-shop" target="_blank" rel="noopener noreferrer">
-                <img src="assets/images/merch/mug.webp" width="576" height="502" alt="" loading="lazy" decoding="async">
-                <span class="zh-eyebrow">Shop</span>
-                <span class="zh-h3">ZHServer Merch</span>
-                <span class="zh-copy">Der Merchandise-Shop ist kein Geschäftsmodell und ich verdiene daran nichts.</span>
-                <span class="zh-copy">Ich freue mich einfach, wenn du ein Stück Zombiehölle bei dir hast.</span>
-                <span class="zh-link">Zum ZHServer Shop</span>
-            </a>
-            <a href="https://paypal.me/ZHServerDE" class="zh-panel zh-hov zh-shop" target="_blank" rel="noopener noreferrer">
-                <img src="assets/images/support/kaffeekasse-zh.webp" width="640" height="427" alt="" loading="lazy" decoding="async">
-                <span class="zh-eyebrow">Kaffeekasse</span>
-                <span class="zh-h3">ZH-Kaffeekasse</span>
-                <span class="zh-copy">Wenn du freiwillig etwas gibst, hilft das, das Archiv online zu halten und Hosting und Entwicklung des Spiels zu bezahlen.</span>
-                <span class="zh-link">Was in die Kaffeekasse werfen (PayPal)</span>
-            </a>
-        </div>
-    </div>
-</section>
-
 
 </main>
 
@@ -403,15 +270,9 @@
 <script src="assets/js/main.js?v=20261207-symbole1"></script>
 <script src="assets/js/identity.js?v=20261027-google1"></script>
 <script src="assets/js/community-features.js?v=20261013-pulse-active1"></script>
-<script src="assets/js/community-pulse-api.js?v=20261015-release1"></script>
-<script src="assets/js/community-pulse.js?v=20261130-ohne-stimmen1"></script>
-<script src="assets/js/home-forum-teaser.js?v=20261207-symbole1"></script>
-<script src="assets/js/home-changelog-band.js?v=20261205-band2"></script>
 
 <script src="assets/js/zh-ui.js?v=20261214-lage1"></script>
 <script src="assets/js/zh-ranks.js?v=20261202-kaldraner1"></script>
-<script src="assets/js/zh-live.js?v=20261214-lage2"></script>
-<script src="assets/js/zh-wechsel.js?v=20261214-wechsel2"></script>
 
 </body>
 
