@@ -4,3 +4,14 @@ game/*.import
 .env
 .env.*
 !.env.example
+
+# Interne Dateien: nur lokal, nicht auf GitHub und nicht auf der Webseite.
+/AGENTS.md
+/CLAUDE.md
+/docs/
+/tools/
+/cloudflare/
+/game/README.md
+/game/*.sql
+/assets/images/merch/SOURCES.md
+/assets/images/support/SOURCES.md
