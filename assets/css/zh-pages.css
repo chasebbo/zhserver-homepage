@@ -787,6 +787,10 @@ body.zh-play-page .zh-play-lage .zh-lage-label { color: #e09f24; }
 body.zh-play-page .zh-play-lage .zh-wl-num { color: var(--zh-w); }
 body.zh-play-page .zh-play-lage .zh-lage-field + .zh-lage-field, body.zh-play-page .zh-play-lage .zh-lage-field.zh-world-card { border-color: rgba(255, 255, 255, .08); }
 body.zh-play-page .zh-play-lage .zh-funk .zh-eyebrow { color: #f0a08f; }
+/* Orte und Farben (19.12.2026): eigener Kasten unter Toren und Funk */
+body.zh-play-page .zh-play-lage .zh-play-orte { margin-top: 20px; padding: 22px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; background: #171a18; box-shadow: none; }
+body.zh-play-page .zh-play-lage .zh-play-orte::before, body.zh-play-page .zh-play-lage .zh-play-orte::after { content: none; }
+body.zh-play-page .zh-play-lage .zh-play-orte .zh-wp-grid { margin-top: 0; padding-top: 0; border-top: 0; }
 /* Merch und Kaffeekasse ganz unten, wie früher auf der Startseite */
 body.zh-play-page .zh-play-support { margin-top: 24px; }
 body.zh-play-page .zh-play-support > .zh-eyebrow { margin: 0 0 12px; color: #e09f24; }
