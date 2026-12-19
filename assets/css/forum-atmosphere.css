@@ -181,8 +181,9 @@
 .forum-page .forum-active-topic:hover,
 .forum-page .forum-active-topic:focus-within { background: rgba(201, 120, 52, .07); }
 
+/* Seit 19.12.2026 bleibt der Kasten am Lagerfeuer an seiner Stelle und scrollt mit der Seite weg (Auftrag Sebastian). */
 @media (min-width: 901px) {
-    .forum-page .forum-sidebar { position: sticky; top: 172px; }
+    .forum-page .forum-sidebar { position: static; }
 }
 
 /* Campfire scene: overview only, fades into the card. */

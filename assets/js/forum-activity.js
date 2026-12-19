@@ -118,7 +118,10 @@
         refreshAccents();
         if (!controller || !snapshot) return;
         const topics = publicTopics();
-        $('forum-top-topics').replaceChildren(...topics.slice(0, 5).map(topic => {
+        // Top 5 (Sebastian 19.12.2026): nur der neueste Changelog, die übrigen Plätze gehen an Themen der Spieler
+        const newestLog = summary.find(item => item.category === 'changelog')?.latest_topic?.id || topics.find(topic => topic.category === 'changelog')?.id;
+        const top = topics.filter(topic => topic.category !== 'changelog' || topic.id === newestLog);
+        $('forum-top-topics').replaceChildren(...top.slice(0, 5).map(topic => {
             const item = node('li', '', 'forum-active-topic'), link = node('a', topic.title, 'forum-active-title');
             link.href = '#thread/' + topic.id;
             const meta = node('span', '', 'forum-active-meta'), category = node('a', controller.title(topic.category));
