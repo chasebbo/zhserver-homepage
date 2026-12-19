@@ -776,8 +776,21 @@ body.zh-home .zh-hero-age { align-self: center; font-size: 13px; line-height: 1.
 }
 /* Weltlage auf der Spielseite (Sebastian 18.12.2026): kommt von der Startseite hierher, mit der Karte, unter dem Spielfeld.
    Aussehen wie die neue Startseite: ruhige dunkle Karte, feiner Rand, runde Ecken, goldene Beschriftung. Lädt erst mit den Daten, das Spiel bleibt frei. */
-body.zh-play-page .zh-play-world .zh-world-card { gap: 16px; padding: 22px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; background: #171a18; box-shadow: none; }
-body.zh-play-page .zh-play-world .zh-world-card::before, body.zh-play-page .zh-play-world .zh-world-card::after { content: none; }
+/* Lagezentrum auf der Spielseite (Sebastian 19.12.2026): wieder wie früher auf der Startseite, Weltlage mit Karte und Zählern, darunter Tore und Funk.
+   Felder und Kästen in den Farben der neuen Seite. */
+body.zh-play-page .zh-play-lage .zh-lage-head { margin: 0 0 12px; }
+body.zh-play-page .zh-play-lage :is(.zh-lage-box, .zh-gates, .zh-funk) { border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; background: #171a18; box-shadow: none; }
+body.zh-play-page .zh-play-lage .zh-funk { border-color: rgba(232, 96, 74, .38); background: radial-gradient(ellipse 60% 120px at 15% 0, rgba(232, 96, 74, .07), transparent 80%), #171a18; }
+body.zh-play-page .zh-play-lage :is(.zh-lage-box, .zh-gates, .zh-funk, .zh-world-card)::before, body.zh-play-page .zh-play-lage :is(.zh-lage-box, .zh-gates, .zh-funk, .zh-world-card)::after { content: none; }
+body.zh-play-page .zh-play-lage .zh-lage-label { color: #e09f24; }
+/* Prozente in den Farben der Karte, Infizierte rot wie bisher auf der Spielseite */
+body.zh-play-page .zh-play-lage .zh-wl-num { color: var(--zh-w); }
+body.zh-play-page .zh-play-lage .zh-lage-field + .zh-lage-field, body.zh-play-page .zh-play-lage .zh-lage-field.zh-world-card { border-color: rgba(255, 255, 255, .08); }
+body.zh-play-page .zh-play-lage .zh-funk .zh-eyebrow { color: #f0a08f; }
+/* Merch und Kaffeekasse ganz unten, wie früher auf der Startseite */
+body.zh-play-page .zh-play-support { margin-top: 24px; }
+body.zh-play-page .zh-play-support > .zh-eyebrow { margin: 0 0 12px; color: #e09f24; }
+body.zh-play-page .zh-play-support .zh-shop { border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; }
 body.zh-play-page .zh-play-world .zh-eyebrow { color: #e09f24; }
 body.zh-play-page .zh-play-world .zh-lage-karte { border-color: rgba(255, 255, 255, .1); border-radius: 10px; }
 body.zh-play-page .zh-play-world .zh-wl-values dt, body.zh-play-page .zh-play-world .zh-wl-status { color: #a6afa7; }
