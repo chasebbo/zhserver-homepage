@@ -108,3 +108,5 @@ body.zh-2026 .zh-news-sec h2.zh-news-title { margin: 0; text-transform: none; le
     .zh-news-note-item { padding-top: 12px; }
     .zh-news-note { margin-left: 0; font-size: 28px; transform: rotate(1.2deg); }
 }
+/* Seit 19.12.2026 beginnt die Seite direkt mit der Zeitung: die Fläche unter der Kopfzeile hat dieselbe Farbe */
+main.zh-story { background: #121212; }
