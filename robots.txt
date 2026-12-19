@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /admin/
+Disallow: /game/
 Allow: /
 
 Sitemap: https://www.zhserver.de/sitemap.xml

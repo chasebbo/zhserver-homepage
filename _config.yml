@@ -1,0 +1,11 @@
+# Interne Dateien nicht auf der Webseite ausliefern.
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - docs/
+  - tools/
+  - cloudflare/
+  - game/README.md
+  - game/online_status_migration.sql
+  - assets/images/merch/SOURCES.md
+  - assets/images/support/SOURCES.md
