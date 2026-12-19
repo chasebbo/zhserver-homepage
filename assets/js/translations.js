@@ -4509,7 +4509,7 @@ Object.assign(window.ZHTranslations.copy, {
   "start-wechsel-lager-alt": {de:"Lagerfeuer mit Überlebenden",en:"Campfire with survivors"},
   "start-wechsel-label": {de:"Bilder aus dem Spiel",en:"Pictures from the game"},
   "start-alpha-pill": {de:"Sofort spielbar · Noch in Entwicklung, Grafik & Inhalt werden stetig verbessert",en:"Play now · In development, graphics & content are constantly being improved"},
-  "start-neu-lead": {de:"Ein Überlebensspiel, das du direkt im Browser spielst. Such dir Ausrüstung zusammen und bau dir eine Basis.",en:"A survival game you play right in your browser. Gather gear and build yourself a base."},
+  "start-neu-lead": {de:"Ein Überlebensspiel, das du direkt im Browser spielst. Du triffst andere Spieler in derselben Welt, und deine Basis bleibt stehen, auch wenn du offline bist.",en:"A survival game you play right in your browser. You meet other players in the same world, and your base stays standing even when you are offline."},
   "start-neu-zombies": {de:"Zombies getötet",en:"Zombies killed"},
   "start-neu-kaldraner": {de:"Kaldraner getötet",en:"Kaldraner killed"},
   "start-neu-karte1": {de:"Eine große Welt",en:"A big world"},
