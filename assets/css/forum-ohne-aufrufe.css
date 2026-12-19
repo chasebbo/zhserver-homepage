@@ -1,0 +1,14 @@
+/* Forum ohne Aufrufzahlen (Auftrag Sebastian 19.12.2026). Die Übersicht nutzt wieder ihre Spalten ohne Aufrufe aus forum-polish.css.
+   Themenliste und Changelog: drei Spalten (Thema, Antworten oder Likes, Letzte Aktivität oder Datum), Breiten wie vorher. */
+.forum-page .forum-server-topic, .forum-page .forum-topic-heading { grid-template-columns: minmax(0, 1fr) 58px 170px; }
+.forum-page .forum-topic-heading span:nth-child(3) { text-align: left; padding-left: 33px; }
+.forum-page .forum-topic-count { border-right: 0; border-radius: 5px; }
+@media (max-width: 1100px) and (min-width: 901px) {
+    .forum-page .forum-server-topic, .forum-page .forum-topic-heading { grid-template-columns: minmax(0, 1fr) 48px 145px; }
+}
+@media (max-width: 700px) {
+    .forum-page .forum-server-topic, .forum-page .forum-topic-heading { grid-template-columns: minmax(0, 1fr) 52px; }
+}
+@media (max-width: 600px) {
+    .forum-page .forum-server-topic { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}

@@ -71,8 +71,8 @@
         if(official){
             const likes=textNode('span',Number.isSafeInteger(topic.changelog?.likes)?String(topic.changelog.likes):'—','forum-topic-likes');
             likes.dataset.label=lang.t('forum.changelogLikes');likes.setAttribute('aria-label',lang.t('forum.changelogLikes'));
-            row.append(main,likes,window.ZHForumViews.cell(topic),textNode('span',window.ZHForumChangelog.date(topic),'forum-topic-activity'));
-        }else row.append(main, replies, window.ZHForumViews.cell(topic), window.ZHForumActivity.topicCell(topic));
+            row.append(main,likes,textNode('span',window.ZHForumChangelog.date(topic),'forum-topic-activity'));
+        }else row.append(main, replies, window.ZHForumActivity.topicCell(topic)); // ohne Aufrufzahl (19.12.2026)
         window.ZHForumLinks.bind(row, link);
         return row;
     }

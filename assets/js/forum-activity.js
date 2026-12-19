@@ -5,7 +5,11 @@
     const api = window.ZHForum, identity = window.ZHIdentity, lang = window.ZHLanguage;
     const $ = id => document.getElementById(id);
     const scope = () => (identity.state.userId || 'guest') + ':' + identity.state.status;
-    const recentFirst = (a, b) => Date.parse(b.last_activity_at) - Date.parse(a.last_activity_at) || a.id.localeCompare(b.id);
+    // Changelog (19.12.2026): last_activity_at steht auf Mitternacht des Changelog-Datums, eine Ergänzung setzt nur updated_at.
+    // Für die Reihenfolge zählt beim Changelog deshalb der spätere der beiden Zeitpunkte.
+    const activityAt = topic => topic.category === 'changelog' ? Math.max(Date.parse(topic.last_activity_at) || 0, Date.parse(topic.updated_at) || 0) : Date.parse(topic.last_activity_at);
+    const activityIso = topic => topic.category === 'changelog' && Number.isFinite(activityAt(topic)) && activityAt(topic) > 0 ? new Date(activityAt(topic)).toISOString() : topic.last_activity_at;
+    const recentFirst = (a, b) => activityAt(b) - activityAt(a) || a.id.localeCompare(b.id);
     const node = (tag, text = '', cls = '') => {
         const el = document.createElement(tag); el.textContent = text; el.className = cls;
         el.setAttribute('data-i18n-ignore', ''); return el;
@@ -31,7 +35,8 @@
         }
         return el;
     }
-    const publicTopics = () => snapshot ? snapshot.topics.filter(topic => !topic.hidden && topic.category!=='changelog').sort(recentFirst) : [];
+    // Eine Liste für Kopfzeile, Top 5 und Letzte Aktivität (19.12.2026): alle öffentlichen Themen samt Changelog, neueste Aktivität zuerst.
+    const publicTopics = () => snapshot ? snapshot.topics.filter(topic => !topic.hidden).sort(recentFirst) : [];
     const replies = count => lang.t(count === 1 ? 'forum.replyCountOne' : 'forum.replyCount', { count:count.toLocaleString(lang.locale) });
     function isRecent(value) {
         const age = Date.now() - Date.parse(value);
@@ -91,10 +96,7 @@
             const count = row.querySelector('.forum-category-count span:last-child');
             count.removeAttribute('data-forum-label'); count.removeAttribute('aria-label');
             count.setAttribute('data-i18n-ignore', ''); count.textContent = String(stat?.topics ?? 0);
-            // Sum of the per-topic views of the published topics, read from the forum summary; no own counting.
-            const views = row.querySelector('.forum-category-views span:last-child');
-            views.removeAttribute('data-forum-label'); views.removeAttribute('aria-label'); views.setAttribute('data-i18n-ignore', '');
-            views.textContent = Number.isSafeInteger(stat?.views) && stat.views >= 0 ? stat.views.toLocaleString(lang.locale) : stat ? '—' : '0';
+            // Aufrufzahlen werden seit 19.12.2026 nicht mehr angezeigt (Auftrag Sebastian).
             const activity = row.querySelector('.forum-category-activity');
             activity.removeAttribute('data-forum-i18n'); activity.setAttribute('data-i18n-ignore', '');
             activity.replaceChildren();
@@ -124,7 +126,9 @@
             meta.append(category, node('span', replies(topic.replies)));
             item.append(link);
             const suggestion = window.ZHForumSuggestion?.badge(topic); if (suggestion) item.append(suggestion);
-            item.append(meta, authorLine(null, true), timestamp(topic.last_activity_at));
+            // Changelog ohne Ergänzung: nur das Datum, die Datenbank kennt dort keine Uhrzeit
+            const onlyDate = topic.category === 'changelog' && activityAt(topic) === Date.parse(topic.last_activity_at);
+            item.append(meta, authorLine(null, true), onlyDate ? node('time', window.ZHForumChangelog.date(topic)) : timestamp(activityIso(topic)));
             const ticket = generation;
             latest(topic).then(post => {
                 if (ticket === generation && item.isConnected) item.querySelector('.forum-last-author').replaceWith(authorLine(post, true));
@@ -156,6 +160,16 @@
                     if (!page.topics.length) throw new Error('forum.networkError');
                     topics.push(...page.topics);
                 }
+                // Die Gesamtliste vom Server lässt den Changelog aus; seine Seiten kommen dazu, damit er wie jedes Thema zählt.
+                let log = await api.rpc('get_zh_forum', { p_category:'changelog' });
+                const changelog = log.topics.slice();
+                while (changelog.length < log.total) {
+                    if (ticket !== generation) return null;
+                    log = await api.rpc('get_zh_forum', { p_category:'changelog', p_offset:changelog.length });
+                    if (!log.topics.length) throw new Error('forum.networkError');
+                    changelog.push(...log.topics);
+                }
+                topics.push(...changelog);
                 const data = { ...first, topics:[...new Map(topics.map(topic => [topic.id, topic])).values()] };
                 if (ticket !== generation || currentScope !== scope()) return null;
                 snapshot = data; summary = data.categories; loadedAt = Date.now(); render(); return data;
@@ -180,5 +194,5 @@
         identity.subscribe(backgroundRefresh);
         backgroundRefresh();
     }
-    window.ZHForumActivity = Object.freeze({ connect, refresh, invalidate, categories, topicCell, replies, isRecent, lastAuthor:latest, authorLine });
+    window.ZHForumActivity = Object.freeze({ connect, refresh, invalidate, categories, topicCell, replies, isRecent, lastAuthor:latest, authorLine, topics:publicTopics, activityIso });
 })();

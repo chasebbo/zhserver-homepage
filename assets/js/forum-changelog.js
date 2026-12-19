@@ -20,7 +20,7 @@
         const active=controller?.route().category==='changelog';
         $('forum-category').classList.toggle('forum-changelog-category',active);
         const heading=document.querySelector('#forum-category .forum-topic-heading');
-        if(heading){const cells=heading.children;lang.bind(cells[1],active?'forum.changelogLikes':'forum.replies');lang.bind(cells[3],active?'forum.changelogDate':'forum.lastActivity');}
+        if(heading){const cells=heading.children;lang.bind(cells[1],active?'forum.changelogLikes':'forum.replies');lang.bind(cells[cells.length-1],active?'forum.changelogDate':'forum.lastActivity');}
         for(const id of ['forum-category-compose','forum-new-draft']){
             const button=$(id);if(!button)continue;
             if(active){button.hidden=data.changelog_version!==1||!data.can_publish_changelog;lang.bind(button,'forum.changelogNew');}

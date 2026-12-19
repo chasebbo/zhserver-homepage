@@ -36,15 +36,16 @@
     }
 
     function renderPulse() {
-        const topics = data ? data.topics.filter(topic => !topic.hidden) : [];
+        // Dieselbe sortierte Liste wie Top 5 und Letzte Aktivität, mit Changelog (19.12.2026)
+        const topics = data ? activity.topics() : [];
         if (!topics.length) { pulse.hidden = true; pulse.replaceChildren(); return; }
-        const latest = topics.reduce((a, b) => Date.parse(b.last_activity_at) > Date.parse(a.last_activity_at) ? b : a);
+        const latest = topics[0], latestAt = activity.activityIso(latest);
         const replies = topics.reduce((sum, topic) => sum + (Number(topic.replies) || 0), 0);
         const link = node('a', latest.title, 'forum-pulse-topic');
         link.href = '#thread/' + latest.id;
-        const when = relative(latest.last_activity_at);
+        const when = relative(latestAt);
         const time = node('time', when);
-        time.dateTime = latest.last_activity_at;
+        time.dateTime = latestAt;
         const counts = node('span', lang.t(topics.length === 1 ? 'forum.pulse.topicsOne' : 'forum.pulse.topics', { count: topics.length })
             + ' · ' + activity.replies(replies), 'forum-pulse-counts');
         pulse.replaceChildren(node('span', lang.t('forum.pulse.latest'), 'forum-pulse-label'), link);

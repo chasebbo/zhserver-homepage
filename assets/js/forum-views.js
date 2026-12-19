@@ -14,11 +14,8 @@
         document.querySelectorAll('[data-forum-views]').forEach(cell=>{
             if(cell.dataset.forumViews===topic.id) cell.textContent=value===null?'—':value.toLocaleString(lang.locale);
         });
-        const line=document.getElementById('forum-thread-views');
-        if(controller?.route().id===topic.id) {
-            line.hidden=false; lang.bind(line,'forum.viewCount',{count:value===null?'—':value.toLocaleString(lang.locale)});
-            line.title=lang.t(value===null?'forum.viewsPending':'forum.viewsSinceStart');
-        }
+        // Die Zeile mit der Aufrufzahl über dem Thema bleibt seit 19.12.2026 ausgeblendet; gezählt wird weiter auf dem Server.
+        document.getElementById('forum-thread-views').hidden=true;
     }
     function cell(topic) {
         const node=document.createElement('span'); node.className='forum-topic-views'; node.dataset.forumViews=topic.id;
