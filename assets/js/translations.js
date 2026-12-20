@@ -4552,6 +4552,7 @@ Object.assign(window.ZHTranslations.copy, {
   "spiel-bild-strasse": {de:"Soldat kämpft auf der Straße gegen Zombies",en:"Soldier fighting zombies on the road"},
   "spiel-bild-militaerbasis": {de:"Militärbasis Ost mit dem Portal",en:"Military Base East with the portal"},
   "kopf-vorgeschichte": {de:"Vorgeschichte",en:"Backstory"},
+  "zh-damals": {de:"Zombiehölle damals",en:"Zombiehölle back then"},
   "start-neu-arbeit-1": {de:"Kaldra ausbauen: mehr MGs vor dem Portal, stärkere Soldaten",en:"Expanding Kaldra: more machine guns in front of the portal, stronger soldiers"},
   "start-neu-arbeit-2": {de:"Weniger Ruckeln und Verbindungsabbrüche",en:"Less stutter and fewer disconnects"},
   "start-neu-arbeit-3": {de:"Besser laufen am Handy",en:"Running better on phones"},
