@@ -54,6 +54,7 @@ body.zh-2026 .zh-news-sec h2.zh-news-title { margin: 0; text-transform: none; le
 .zh-news-item:nth-child(3) .zh-news-clip { transform: rotate(-1deg); }
 .zh-news-item:nth-child(4) .zh-news-clip { transform: rotate(.9deg); }
 .zh-news-item:nth-child(5) .zh-news-clip { transform: rotate(-1.2deg); }
+.zh-news-item:nth-child(7) .zh-news-clip { transform: rotate(1deg); }
 .zh-news-item:nth-child(even) .zh-news-clip::before { transform: rotate(1.5deg); }
 
 .zh-news-mast { display: flex; align-items: baseline; gap: 12px; }
