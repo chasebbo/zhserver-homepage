@@ -6857,6 +6857,327 @@
       }
     },
     {
+      "id": "world_pool_east_01",
+      "name": "Freibad Ost",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_pool_east_01",
+      "image": "assets/images/wiki/spiel-v134-35/freibad_ost.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-water",
+      "icon_color": "",
+      "description": "Im Osten liegt das Freibad mit Becken, hohem Sprungturm, Kasse, Umkleide, Kiosk und einem Erste-Hilfe-Haus. Alle Häuser kannst du betreten. Wer im Freibad stirbt, kann im Erste-Hilfe-Haus aufwachen. Vom hohen Sprungturm kommst du in die Instanz „Das alte Hallenbad“. Das Freibad steht mit Namen auf der Karte, und die Funkerin schickt dich jede Woche hierher.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Freibad",
+        "Osten"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_pool_instance_01",
+          "npc_radio_operator_01"
+        ]
+      }
+    },
+    {
+      "id": "world_steelworks_01",
+      "name": "Altes Stahlwerk",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_steelworks_01",
+      "image": "assets/images/wiki/spiel-v134-35/altes_stahlwerk.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-industry",
+      "icon_color": "",
+      "description": "Hinter der Ostroute stehen Hochofen, Hallen und Förderturm. Die Hallen kannst du betreten, drinnen gibt es Beute. Hier und an der Ostroute sind Säure-Zombies unterwegs, Spucker und Platzer. Ihre Säure bleibt eine Weile als Pfütze liegen. Das Stahlwerk steht mit Namen auf der Karte, und die Funkerin schickt dich jede Woche hierher.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Stahlwerk",
+        "Osten",
+        "Gegner"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "armor_acid_suit_01",
+          "npc_radio_operator_01"
+        ]
+      }
+    },
+    {
+      "id": "world_harbour_01",
+      "name": "Hafen",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_harbour_01",
+      "image": "assets/images/wiki/spiel-v134-35/hafen.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-anchor",
+      "icon_color": "",
+      "description": "Im Süden liegt der Hafen mit Kränen, Containern und Hallen. Die Hallen kannst du betreten. Die Funkerin schickt dich jede Woche hierher.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Hafen",
+        "Süden"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "npc_radio_operator_01"
+        ]
+      }
+    },
+    {
+      "id": "world_castle_ruin_01",
+      "name": "Burgruine",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_castle_ruin_01",
+      "image": "assets/images/wiki/spiel-v134-35/burgruine.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-chess-rook",
+      "icon_color": "",
+      "description": "Auf einem Hügel nördlich der Weststadt steht eine Burgruine. Ein Weg führt hinauf zu Burghof und Bergfried, dort gibt es Beute. Pass auf, sie ist nicht leer. Die Burgruine steht mit Namen auf der Karte, und die Funkerin schickt dich jede Woche hierher.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Burgruine",
+        "Weststadt",
+        "Gegner"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "npc_radio_operator_01"
+        ]
+      }
+    },
+    {
+      "id": "world_tank_workshop_01",
+      "name": "Panzerwerkstatt",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_tank_workshop_01",
+      "image": "assets/images/wiki/spiel-v134-35/panzerwerkstatt.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-screwdriver-wrench",
+      "icon_color": "",
+      "description": "Eine Werkstatt mit Grube und Kran. Ein Schweißer arbeitet dort an einem Panzer.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Werkstatt"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": []
+      }
+    },
+    {
+      "id": "world_forest_hut_01",
+      "name": "Waldhütte",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_forest_hut_01",
+      "image": "assets/images/wiki/spiel-v134-35/waldhuette.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-tree",
+      "icon_color": "",
+      "description": "Vor dem Nordtor steht eine kleine Hütte zwischen den Bäumen.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Wald",
+        "Nordtor"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": []
+      }
+    },
+    {
+      "id": "world_kaldrais_01",
+      "name": "Kaldrais",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_kaldrais_01",
+      "image": "assets/images/wiki/spiel-v134-35/kaldrais_portal.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-circle-radiation",
+      "icon_color": "",
+      "description": "Kaldrais ist eine Instanz hinter einem Portal. Dort hältst du Welle um Welle durch, die Bestenliste am Portal zeigt, wer am weitesten gekommen ist. Vorne stehen MGs, Soldaten halten die Sandsäcke, und der Aufstieg ist leicht zu finden. Mit Kaldraissplittern baust du Sperren, Minen und MG-Stellungen. Waffen und Westen, die du in Kaldrais aufhebst, bleiben dort, wenn du gehst. Munition und Verbände nimmst du mit.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Kaldrais",
+        "Instanz",
+        "Gegner"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "build_kaldrais_01",
+          "world_prison_cellar_01",
+          "world_pool_instance_01"
+        ]
+      }
+    },
+    {
+      "id": "build_kaldrais_01",
+      "name": "Bauen in Kaldrais",
+      "category": "bausystem",
+      "subcategory": "abwehr",
+      "visual_id": "build_kaldrais_01",
+      "image": "assets/images/wiki/spiel-v134-35/kaldrais_baumenue.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-trowel-bricks",
+      "icon_color": "",
+      "description": "In Kaldrais baust du nicht mit Holz oder Metall, sondern mit Kaldraissplittern. Mit B öffnest du das Baumenü und wählst mit der Ziffer oder durch Tippen. Esc schließt es.",
+      "usage": "Baumenü in Kaldrais (B)",
+      "status": "IM SPIEL",
+      "tags": [
+        "Kaldrais",
+        "Bauen",
+        "Abwehr"
+      ],
+      "stats": [
+        {
+          "label": "Betonsperre reparieren",
+          "value": "0 Kaldraissplitter, neu 25"
+        },
+        {
+          "label": "Soldat rufen",
+          "value": "20 Splitter, kommt durchs Portal und hält die Sandsäcke"
+        },
+        {
+          "label": "Betonsperre",
+          "value": "25 Splitter, schwere Deckung"
+        },
+        {
+          "label": "Stacheldraht",
+          "value": "8 Splitter, bremst und verletzt"
+        },
+        {
+          "label": "Mine",
+          "value": "12 Splitter, geht unter Zombies hoch"
+        },
+        {
+          "label": "MG-Stellung",
+          "value": "60 Splitter"
+        },
+        {
+          "label": "Brandfass",
+          "value": "15 Splitter, verbrennt Zombies daneben"
+        }
+      ],
+      "stats_title": "Kosten",
+      "presentation": {
+        "availability": "available",
+        "role": "game_ui",
+        "related_entries": [
+          "world_kaldrais_01"
+        ]
+      }
+    },
+    {
+      "id": "armor_acid_suit_01",
+      "name": "Säure-Schutzanzug",
+      "category": "ausruestung",
+      "subcategory": "schutz",
+      "visual_id": "armor_acid_suit_01",
+      "image": "assets/images/wiki/spiel-v134-35/saeure_schutzanzug.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-shield-halved",
+      "icon_color": "",
+      "description": "Mit dem Anzug nimmst du weniger Säureschaden. Im Wasser bist du nicht langsamer, und du hältst den Atem länger an. Gut gegen Spucker und Platzer an der Ostroute und im Alten Stahlwerk.",
+      "usage": "Anzug",
+      "status": "IM SPIEL",
+      "tags": [
+        "Ausrüstung",
+        "Schutz",
+        "Säure"
+      ],
+      "stats": [],
+      "stats_title": "Werte",
+      "presentation": {
+        "availability": "available",
+        "role": "item",
+        "related_entries": [
+          "world_steelworks_01"
+        ]
+      }
+    },
+    {
+      "id": "weapon_air_harpoon_01",
+      "name": "Druckluft-Harpune",
+      "category": "ausruestung",
+      "subcategory": "waffen",
+      "visual_id": "weapon_air_harpoon_01",
+      "image": "assets/images/wiki/spiel-v134-35/druckluft_harpune.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-shield-halved",
+      "icon_color": "",
+      "description": "Leise und stark gegen Bosse. Ein Treffer hält Zombies kurz fest. Die Bolzen kannst du oft wieder aufsammeln.",
+      "usage": "Waffe",
+      "status": "IM SPIEL",
+      "tags": [
+        "Ausrüstung",
+        "Waffe",
+        "Leise"
+      ],
+      "stats": [],
+      "stats_title": "Werte",
+      "presentation": {
+        "availability": "available",
+        "role": "item",
+        "related_entries": [
+          "world_pool_instance_01"
+        ]
+      }
+    },
+    {
       "id": "world_vehicle_hall_01",
       "name": "Kfz-Werkstatt",
       "category": "welt",
