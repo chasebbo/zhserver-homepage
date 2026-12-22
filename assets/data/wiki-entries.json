@@ -6808,6 +6808,55 @@
       }
     },
     {
+      "id": "world_pool_instance_01",
+      "name": "Das alte Hallenbad",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_pool_instance_01",
+      "image": "assets/images/wiki/spiel-v134-35/instanz_hallenbad.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-person-swimming",
+      "icon_color": "",
+      "description": "Eine Instanz unter dem Freibad Ost. Du kommst hinein, wenn du im Freibad vom hohen Sprungturm springst. Unten warten Rätsel, der Bademeister und der Kachelgreifer. Wer im Freibad stirbt, kann im Erste-Hilfe-Haus am Freibad aufwachen. Erst wenn du den Kachelgreifer besiegt hast, kannst du beim Spezialhändler neben dem Schmied kaufen.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Freibad",
+        "Instanz",
+        "Gegner"
+      ],
+      "stats": [
+        {
+          "label": "Eingang",
+          "value": "hoher Sprungturm im Freibad Ost"
+        },
+        {
+          "label": "Gegner",
+          "value": "Bademeister und Kachelgreifer"
+        },
+        {
+          "label": "Aufwachen",
+          "value": "im Erste-Hilfe-Haus am Freibad"
+        },
+        {
+          "label": "Belohnung",
+          "value": "nach dem Kachelgreifer kannst du beim Spezialhändler kaufen"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_prison_cellar_01",
+          "world_smithy_01",
+          "npc_radio_operator_01"
+        ]
+      }
+    },
+    {
       "id": "world_vehicle_hall_01",
       "name": "Kfz-Werkstatt",
       "category": "welt",
