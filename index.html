@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="assets/css/header.css?v=20261001-original-logo">
     <link rel="stylesheet" href="assets/css/community-stats.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/identity.css?v=20261027-google1">
-    <script src="assets/js/translations.js?v=20261222-spielseite1"></script>
+    <script src="assets/js/translations.js?v=20261222-erwartet1"></script>
     <link rel="stylesheet" href="assets/css/community-pulse.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/homepage-chapters.css?v=20261025-band1">
     <link rel="stylesheet" href="assets/css/home-community.css?v=20261025-band1">
@@ -54,7 +54,7 @@
     <link rel="stylesheet" href="assets/css/zh-2026.css?v=20261216-since1">
     <link rel="stylesheet" href="assets/css/zh-pages.css?v=20261222-spielseite1">
     <link rel="stylesheet" href="assets/css/zh-kopf.css?v=20261122-stimmig1">
-    <link rel="stylesheet" href="assets/css/zh-start.css?v=20261222-statistik1">
+    <link rel="stylesheet" href="assets/css/zh-start.css?v=20261222-erwartet1">
     <script>
         // Abschnitte der früheren Startseite liegen jetzt im Archiv: alte Links und Anker weiterleiten.
         (function () {
@@ -147,38 +147,211 @@
     </div>
 </section>
 
-<section class="zh-neu-abschnitt" aria-label="Zombiehölle Survival">
-    <div class="zh-neu-wrap zh-neu-karten">
-        <div class="zh-neu-karte">
-            <h3>Eine große Welt</h3>
-            <p>Mit der U-Bahn kommst du vom Handelsdistrikt nach Weststadt, zum Fliegerhorst Westheide und bis zur Grenzstadt.</p>
+<section class="zh-neu-abschnitt" aria-labelledby="neu-erwartet">
+    <div class="zh-neu-wrap zh-erwartet" data-erwartet>
+        <div class="zh-neu-kopf"><h2 id="neu-erwartet">Was dich erwartet</h2></div>
+        <div class="zh-erwartet-tabs" role="tablist" aria-labelledby="neu-erwartet">
+            <button type="button" id="erwartet-instanzen" role="tab" aria-selected="true" aria-controls="erwartet-instanzen-inhalt">Instanzen</button>
+            <button type="button" id="erwartet-gegner" role="tab" aria-selected="false" aria-controls="erwartet-gegner-inhalt" tabindex="-1">Zombies &amp; Kaldraier</button>
+            <button type="button" id="erwartet-ausruestung" role="tab" aria-selected="false" aria-controls="erwartet-ausruestung-inhalt" tabindex="-1">Rüstung &amp; Waffen</button>
+            <button type="button" id="erwartet-welt" role="tab" aria-selected="false" aria-controls="erwartet-welt-inhalt" tabindex="-1">Welt &amp; Basis</button>
         </div>
-        <div class="zh-neu-karte">
-            <h3>Basis und Handel</h3>
-            <p>Bau dir eine eigene Basis. Was du findest, kannst du an den Ständen im Handelsdistrikt verkaufen.</p>
-        </div>
-        <div class="zh-neu-karte">
-            <h3>Draußen wird es gefährlich</h3>
-            <p>Weit draußen sind mehr Zombies unterwegs. Dafür findest du dort auch bessere Sachen.</p>
-        </div>
-    </div>
-</section>
-
-<section class="zh-neu-abschnitt" aria-labelledby="neu-eindruecke">
-    <div class="zh-neu-wrap">
-        <div class="zh-neu-kopf">
-            <h2 id="neu-eindruecke">Bilder aus dem Spiel</h2>
-            <p>Aufgenommen in der aktuellen Alpha</p>
-        </div>
-        <div class="zh-neu-bilder">
-            <figure class="zh-neu-bild">
-                <img src="assets/images/gameplay/zh-start-eindruck-handel-640.webp" srcset="assets/images/gameplay/zh-start-eindruck-handel-640.webp 640w, assets/images/gameplay/zh-start-eindruck-handel-1200.webp 1200w" sizes="(min-width: 901px) 570px, 92vw" width="1200" height="674" alt="Handelsdistrikt mit Marktständen in Zombiehölle Survival" loading="lazy" decoding="async">
-                <figcaption><strong>Handelsdistrikt</strong> <span>Hier kaufst und verkaufst du in Ruhe.</span></figcaption>
-            </figure>
-            <figure class="zh-neu-bild">
-                <img src="assets/images/gameplay/zh-start-eindruck-lagerfeuer-640.webp" srcset="assets/images/gameplay/zh-start-eindruck-lagerfeuer-640.webp 640w, assets/images/gameplay/zh-start-eindruck-lagerfeuer-1200.webp 1200w" sizes="(min-width: 901px) 570px, 92vw" width="1200" height="673" alt="Startbereich mit Lagerfeuer in Zombiehölle Survival" loading="lazy" decoding="async">
-                <figcaption><strong>Startbereich am Lagerfeuer</strong></figcaption>
-            </figure>
+        <div class="zh-erwartet-inhalte">
+            <div id="erwartet-instanzen-inhalt" class="zh-erwartet-tab" role="tabpanel" aria-labelledby="erwartet-instanzen">
+                <div id="erwartet-e-keller" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-keller">
+                    <img src="assets/images/gameplay/erwartet/keller-640.webp" srcset="assets/images/gameplay/erwartet/keller-640.webp 640w, assets/images/gameplay/erwartet/keller-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Kampf im Keller unter dem Gefängnis" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Keller</h3>
+                        <p>Unter dem Gefängnis im Norden führt eine blaue Stahltür nach unten. Dort wartet Wärter Likos.</p>
+                        <ul>
+                            <li>Jede Gruppe bekommt ihren eigenen Keller</li>
+                            <li>In jedem Raum ist ein Rätsel</li>
+                            <li>Seltene Beute, wenn du den Wärter besiegst</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-kaldrais" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-kaldrais" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/kaldrais-640.webp" data-srcset="assets/images/gameplay/erwartet/kaldrais-640.webp 640w, assets/images/gameplay/erwartet/kaldrais-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Soldaten und Kaldraier auf dem roten Boden von Kaldrais" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Kaldrais</h3>
+                        <p>Hinter dem Portal kommen die Gegner in Wellen. Soldaten halten mit dir die Sandsäcke.</p>
+                        <ul>
+                            <li>Mit Kaldraissplittern baust du Sperren, Minen und MGs</li>
+                            <li>Die Bestenliste zeigt, wer am weitesten kam</li>
+                            <li>Munition und Verbände nimmst du mit hinaus</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-hallenbad" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-hallenbad" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/hallenbad-640.webp" data-srcset="assets/images/gameplay/erwartet/hallenbad-640.webp 640w, assets/images/gameplay/erwartet/hallenbad-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Der Bademeister sucht mit seiner Lampe im alten Hallenbad" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Das alte Hallenbad</h3>
+                        <p>Im Freibad Ost springst du vom hohen Sprungturm. Unten warten der Bademeister und der Kachelgreifer.</p>
+                        <ul>
+                            <li>Unten musst du Rätsel lösen</li>
+                            <li>Stirbst du, kannst du im Erste-Hilfe-Haus aufwachen</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
+                    <button type="button" id="erwartet-k-keller" role="tab" aria-selected="true" aria-controls="erwartet-e-keller">Keller</button>
+                    <button type="button" id="erwartet-k-kaldrais" role="tab" aria-selected="false" aria-controls="erwartet-e-kaldrais" tabindex="-1">Kaldrais</button>
+                    <button type="button" id="erwartet-k-hallenbad" role="tab" aria-selected="false" aria-controls="erwartet-e-hallenbad" tabindex="-1">Das alte Hallenbad</button>
+                </div>
+            </div>
+            <div id="erwartet-gegner-inhalt" class="zh-erwartet-tab" role="tabpanel" aria-labelledby="erwartet-gegner" hidden>
+                <div id="erwartet-e-horde" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-horde">
+                    <img data-src="assets/images/gameplay/erwartet/horde-640.webp" data-srcset="assets/images/gameplay/erwartet/horde-640.webp 640w, assets/images/gameplay/erwartet/horde-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Drei Überlebende schießen auf eine Horde Zombies" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Horde</h3>
+                        <p>Weit draußen sind mehr Zombies unterwegs. Dafür findest du dort auch bessere Sachen.</p>
+                        <ul>
+                            <li>Zombies hören deine Schüsse</li>
+                            <li>Nachts greifen sie manchmal deine Basis an</li>
+                            <li>An der Ostroute gibt es Zombies mit Säure</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-kaldraier" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-kaldraier" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/kaldraier-640.webp" data-srcset="assets/images/gameplay/erwartet/kaldraier-640.webp 640w, assets/images/gameplay/erwartet/kaldraier-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Kaldraier und Zombies gehen auf einen Soldaten los" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Kaldraier</h3>
+                        <p>Nachts folgt dir weit draußen manchmal ein Kaldraier. Er greift nur an, wenn du ihn zuerst angreifst.</p>
+                        <ul>
+                            <li>Scheinwerfer vertreiben ihn</li>
+                            <li>Ist er schwer verletzt, flieht er</li>
+                            <li>In Kaldrais greift er sofort an</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-waerter" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-waerter" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/waerter-640.webp" data-srcset="assets/images/gameplay/erwartet/waerter-640.webp 640w, assets/images/gameplay/erwartet/waerter-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Wärter Likos mit seiner Keule in der Grube" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Wärter</h3>
+                        <p>Wärter Likos wartet in der Grube im Keller. Zu ihm kommst du erst, wenn die Pumpe läuft.</p>
+                        <ul>
+                            <li>Duck dich, wenn er zum Schwinger ausholt</li>
+                            <li>Zwei Kettenhebel halten seine Heilung kurz an</li>
+                            <li>Danach verkauft dir der Schmied die Ritterrüstung</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-kachelgreifer" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-kachelgreifer" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/kachelgreifer-640.webp" data-srcset="assets/images/gameplay/erwartet/kachelgreifer-640.webp 640w, assets/images/gameplay/erwartet/kachelgreifer-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Der Kachelgreifer mit seinen langen Armen im Becken" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Kachelgreifer</h3>
+                        <p>Der Kachelgreifer wartet im alten Hallenbad unter dem Freibad Ost.</p>
+                        <ul>
+                            <li>Besiegst du ihn, kannst du beim Spezialhändler kaufen</li>
+                            <li>Der Spezialhändler steht neben dem Schmied</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
+                    <button type="button" id="erwartet-k-horde" role="tab" aria-selected="true" aria-controls="erwartet-e-horde">Horde</button>
+                    <button type="button" id="erwartet-k-kaldraier" role="tab" aria-selected="false" aria-controls="erwartet-e-kaldraier" tabindex="-1">Kaldraier</button>
+                    <button type="button" id="erwartet-k-waerter" role="tab" aria-selected="false" aria-controls="erwartet-e-waerter" tabindex="-1">Wärter</button>
+                    <button type="button" id="erwartet-k-kachelgreifer" role="tab" aria-selected="false" aria-controls="erwartet-e-kachelgreifer" tabindex="-1">Kachelgreifer</button>
+                </div>
+            </div>
+            <div id="erwartet-ausruestung-inhalt" class="zh-erwartet-tab" role="tabpanel" aria-labelledby="erwartet-ausruestung" hidden>
+                <div id="erwartet-e-ritter" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-ritter">
+                    <img data-src="assets/images/gameplay/erwartet/ritter-640.webp" data-srcset="assets/images/gameplay/erwartet/ritter-640.webp 640w, assets/images/gameplay/erwartet/ritter-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Ein Spieler in Ritterrüstung kämpft gegen Zombies" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Ritter</h3>
+                        <p>Der Schmied verkauft dir Helm, Harnisch, Schwert und Schild. Vorher musst du Wärter Likos besiegen.</p>
+                        <ul>
+                            <li>Der Harnisch fängt Treffer ab, bevor du Leben verlierst</li>
+                            <li>Der Schmied repariert ihn auch</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-schutzwesten" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-schutzwesten" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/schutzwesten-640.webp" data-srcset="assets/images/gameplay/erwartet/schutzwesten-640.webp 640w, assets/images/gameplay/erwartet/schutzwesten-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Ein Spieler in Militärkleidung schießt nachts auf Zombies" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Schutzwesten</h3>
+                        <p>Ein Treffer geht zuerst auf die Weste und erst danach auf dein Leben.</p>
+                        <ul>
+                            <li>Mit Militärweste blutest du nicht, bis sie leer ist</li>
+                            <li>Der Schmied repariert leere Westen</li>
+                            <li>Die stärkste Weste kannst du nur finden</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-schwerter-schilde" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-schwerter-schilde" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/schwerter-schilde-640.webp" data-srcset="assets/images/gameplay/erwartet/schwerter-schilde-640.webp 640w, assets/images/gameplay/erwartet/schwerter-schilde-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Ein Ritter holt mit dem Schwert aus, am Arm der Schild" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Schwerter und Schilde</h3>
+                        <p>Ein Schild hält von vorn einen Teil des Treffers ab. Hebst du ihn, hält er mehr ab.</p>
+                        <ul>
+                            <li>Schwert und Ritterschild gibt es beim Schmied</li>
+                            <li>Den Rundschild findest du in der Kirche</li>
+                            <li>Mit Schild bist du etwas langsamer</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-gewehre" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-gewehre" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/gewehre-640.webp" data-srcset="assets/images/gameplay/erwartet/gewehre-640.webp 640w, assets/images/gameplay/erwartet/gewehre-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Drei Überlebende zielen mit ihren Gewehren" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Gewehre</h3>
+                        <p>Es gibt Gewehre mit Dauerfeuer und Scharfschützengewehre für weite Schüsse.</p>
+                        <ul>
+                            <li>Ein Treffer am Kopf zählt mehr</li>
+                            <li>Es gibt Schalldämpfer und Zielfernrohre</li>
+                            <li>Sturmgewehre liegen auch im Nordlager</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
+                    <button type="button" id="erwartet-k-ritter" role="tab" aria-selected="true" aria-controls="erwartet-e-ritter">Ritter</button>
+                    <button type="button" id="erwartet-k-schutzwesten" role="tab" aria-selected="false" aria-controls="erwartet-e-schutzwesten" tabindex="-1">Schutzwesten</button>
+                    <button type="button" id="erwartet-k-schwerter-schilde" role="tab" aria-selected="false" aria-controls="erwartet-e-schwerter-schilde" tabindex="-1">Schwerter und Schilde</button>
+                    <button type="button" id="erwartet-k-gewehre" role="tab" aria-selected="false" aria-controls="erwartet-e-gewehre" tabindex="-1">Gewehre</button>
+                </div>
+            </div>
+            <div id="erwartet-welt-inhalt" class="zh-erwartet-tab" role="tabpanel" aria-labelledby="erwartet-welt" hidden>
+                <div id="erwartet-e-welt" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-welt">
+                    <img data-src="assets/images/gameplay/erwartet/welt-640.webp" data-srcset="assets/images/gameplay/erwartet/welt-640.webp 640w, assets/images/gameplay/erwartet/welt-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Im Waggon der U-Bahn" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Welt mit U-Bahn</h3>
+                        <p>Mit der U-Bahn kommst du vom Handelsdistrikt nach Weststadt, zum Fliegerhorst Westheide und bis zur Grenzstadt.</p>
+                        <ul>
+                            <li>Die Fahrt kostet nichts</li>
+                            <li>Burgruine, Freibad, Stahlwerk und Hafen</li>
+                            <li>Hinter einem Hügel bist du vor Kugeln geschützt</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-basis" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-basis" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/basis-640.webp" data-srcset="assets/images/gameplay/erwartet/basis-640.webp 640w, assets/images/gameplay/erwartet/basis-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Eine Basis bei Nacht, Zombies stehen am Zaun" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Basis</h3>
+                        <p>Bau dir eine eigene Basis. Sie bleibt stehen, auch wenn du offline bist.</p>
+                        <ul>
+                            <li>Wände aus Holz, Stein, Metall oder Beton</li>
+                            <li>Mit Stockwerken und Wachturm</li>
+                            <li>Im Beet wächst Gemüse</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-handel" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-handel" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/handel-640.webp" data-srcset="assets/images/gameplay/erwartet/handel-640.webp 640w, assets/images/gameplay/erwartet/handel-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Handelsdistrikt mit Marktständen in Zombiehölle Survival" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Handel</h3>
+                        <p>Was du findest, kannst du an den Ständen im Handelsdistrikt verkaufen. Hier kaufst und verkaufst du in Ruhe.</p>
+                        <ul>
+                            <li>Bezahlt wird mit Münzen</li>
+                            <li>Turmwachen schießen auf Zombies</li>
+                            <li>Einen Handelsposten gibt es auch im Nordwesten</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
+                    <button type="button" id="erwartet-k-welt" role="tab" aria-selected="true" aria-controls="erwartet-e-welt">Welt mit U-Bahn</button>
+                    <button type="button" id="erwartet-k-basis" role="tab" aria-selected="false" aria-controls="erwartet-e-basis" tabindex="-1">Basis</button>
+                    <button type="button" id="erwartet-k-handel" role="tab" aria-selected="false" aria-controls="erwartet-e-handel" tabindex="-1">Handel</button>
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -327,6 +500,7 @@
 
 <script src="assets/js/zh-ui.js?v=20261214-lage1"></script>
 <script src="assets/js/zh-ranks.js?v=20261202-kaldraner1"></script>
+<script src="assets/js/start-tabs.js?v=20261222-erwartet1"></script>
 
 </body>
 

@@ -1,5 +1,5 @@
-/* Startseite neu nach Sebastians Entwurf vom 18.12.2026: großer Bereich oben mit Titel und Knöpfen, drei Karten,
-   „Aktuelle Eindrücke“ mit zwei Bildern, Roadmap mit vier Abschnitten. Kopf- und Fußzeile bleiben die der ganzen Seite.
+/* Startseite neu nach Sebastians Entwurf vom 18.12.2026: großer Bereich oben mit Titel und Knöpfen, Statistik-Leiste,
+   „Was dich erwartet“ mit vier Tabs, Roadmap. Kopf- und Fußzeile bleiben die der ganzen Seite.
    Farben aus startseite-entwurf.html, Schriften der Homepage. Größen und Abstände nach startseite-entwurf-bild.png (Nachtrag 3):
    Das Beispielbild zeigt ein etwa 2444 Pixel breites Fenster auf 1344 Pixel verkleinert (Faktor 0,55). Bei gleicher Fensterbreite
    nebeneinandergelegt und angeglichen (Nachtrag 4); alle Maße unten sind die Maße im Beispielbild geteilt durch 0,55. */
@@ -61,25 +61,35 @@ body.zh-home main.zh-neu {
 body.zh-home main.zh-neu .zh-neu-kopf h2 { margin: 0; font: 700 23px/1.25 var(--zh-text); letter-spacing: .01em; color: var(--neu-text); text-transform: none; }
 .zh-neu .zh-neu-kopf p { margin: 0; color: var(--neu-muted); font-size: 12.5px; }
 
-/* Drei Karten */
-.zh-neu .zh-neu-karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.zh-neu .zh-neu-karte, .zh-neu .zh-neu-phase { padding: 16px; border: 1px solid var(--neu-border); border-radius: 10px; background: var(--neu-surface); }
-body.zh-home main.zh-neu .zh-neu-karte h3 { margin: 0 0 6px; font: 700 15.5px/1.3 var(--zh-text); color: var(--neu-text); }
-.zh-neu .zh-neu-karte p { margin: 0; color: var(--neu-muted); font-size: 12.5px; line-height: 1.45; }
-
-/* Aktuelle Eindrücke: zwei Bilder, ganz gezeigt, Text unten im Bild */
-.zh-neu .zh-neu-bilder { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-.zh-neu .zh-neu-bild { position: relative; margin: 0; overflow: hidden; border: 1px solid var(--neu-border); border-radius: 10px; background: var(--neu-surface); }
-.zh-neu .zh-neu-bild img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 7; object-fit: cover; object-position: center 55%; background: var(--neu-surface-2); }
-.zh-neu .zh-neu-bild figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 26px 14px 11px; background: linear-gradient(0deg, rgba(15, 17, 16, .9), rgba(15, 17, 16, .55) 60%, rgba(15, 17, 16, 0)); font-size: 13px; font-weight: 600; }
-.zh-neu .zh-neu-bild figcaption strong { color: var(--neu-text); font-weight: 700; }
-.zh-neu .zh-neu-bild figcaption span { color: var(--neu-text); }
+/* „Was dich erwartet“ (22.12.2026): vier Tabs, darin ein Eintrag mit Bild und Text. Alle Tabs und Einträge liegen im selben
+   Rasterfeld, die unsichtbaren halten die Höhe. So springt die Seite beim Wechseln nicht. */
+.zh-neu .zh-erwartet { padding-bottom: 26px; border-bottom: 1px solid var(--neu-border); }
+.zh-neu .zh-erwartet .zh-neu-kopf { margin-bottom: 4px; }
+.zh-neu .zh-erwartet button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--neu-muted); font: 600 15px/1.3 var(--zh-text); text-align: left; cursor: pointer; }
+.zh-neu .zh-erwartet button:hover { color: var(--neu-text); }
+.zh-neu .zh-erwartet button:focus-visible { outline: 2px solid var(--neu-accent); outline-offset: 2px; }
+.zh-neu .zh-erwartet-tabs { display: flex; gap: 30px; margin-bottom: 20px; border-bottom: 1px solid var(--neu-border); }
+.zh-neu .zh-erwartet-tabs button { margin-bottom: -1px; border-bottom: 2px solid transparent; }
+.zh-neu .zh-erwartet-tabs button[aria-selected="true"] { border-bottom-color: var(--neu-accent); color: var(--neu-text); }
+.zh-neu .zh-erwartet-inhalte { display: grid; }
+.zh-neu .zh-erwartet-tab { grid-area: 1 / 1; display: grid; grid-template: 1fr auto / minmax(0, 2fr) minmax(0, 1fr); column-gap: 28px; }
+.zh-neu .zh-erwartet-eintrag { display: contents; }
+.zh-neu .zh-erwartet [role="tabpanel"][hidden] { visibility: hidden; }
+.zh-neu .zh-erwartet-eintrag img { grid-area: 1 / 1 / 3 / 2; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--neu-surface-2); }
+.zh-neu .zh-erwartet-text { grid-area: 1 / 2; }
+body.zh-home main.zh-neu .zh-erwartet-text h3 { margin: 0 0 8px; font: 700 23px/1.35 var(--zh-text); letter-spacing: 0; text-transform: none; color: var(--neu-text); }
+.zh-neu .zh-erwartet-text p { margin: 0 0 14px; color: #dfe4e0; font-size: 15px; line-height: 1.5; }
+.zh-neu .zh-erwartet-text ul { margin: 0; padding: 0; list-style: none; color: var(--neu-muted); font-size: 13.5px; line-height: 1.4; }
+.zh-neu .zh-erwartet-text li { padding: 9px 0; border-top: 1px solid var(--neu-border); }
+.zh-neu .zh-erwartet-wahl { grid-area: 2 / 2; display: flex; flex-wrap: wrap; column-gap: 16px; }
+.zh-neu .zh-erwartet-wahl button { min-height: 28px; font-size: 13.5px; font-weight: 500; }
+.zh-neu .zh-erwartet-wahl button[aria-selected="true"] { color: var(--neu-accent); }
 
 /* Roadmap (22.12.2026): Schon im Spiel über die ganze Breite nach Themen, darunter In Arbeit und Geplant nebeneinander */
 .zh-neu .zh-neu-roadmap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
 .zh-neu .zh-neu-phase-breit { grid-column: 1 / -1; }
 .zh-neu .zh-neu-themen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px 20px; }
-.zh-neu .zh-neu-phase { padding: 16px; }
+.zh-neu .zh-neu-phase { padding: 16px; border: 1px solid var(--neu-border); border-radius: 10px; background: var(--neu-surface); }
 .zh-neu .zh-neu-status { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .zh-neu .zh-neu-st-ok { background: rgba(56, 183, 120, .16); color: #6ce0a6; }
 .zh-neu .zh-neu-st-wip { background: rgba(224, 159, 36, .18); color: #f6c25b; }
@@ -99,12 +109,23 @@ body.zh-home main.zh-neu .zh-neu-phase h3 { margin: 0 0 6px; font: 700 14.5px/1.
     .zh-neu .zh-neu-hero-inhalt { padding: 40px 0 32px; }
     .zh-neu .zh-neu-abschnitt { padding: 28px 0; }
     .zh-neu .zh-neu-abschnitt:last-of-type { padding-bottom: 48px; }
-    .zh-neu .zh-neu-karten { gap: 12px; }
+    .zh-neu .zh-erwartet-tab { column-gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .zh-neu .zh-erwartet-wahl button { min-height: 44px; }
     .zh-neu .zh-neu-themen { grid-template-columns: repeat(3, 1fr); }
+}
+/* „Was dich erwartet“ untereinander: Bild, Text, Einträge (Handy und Tablet hochkant) */
+@media (max-width: 640px), (max-width: 900px) and (orientation: portrait) {
+    .zh-neu .zh-erwartet-tab { grid-template: auto 1fr auto / minmax(0, 1fr); }
+    .zh-neu .zh-erwartet-eintrag img { grid-area: 1 / 1; }
+    .zh-neu .zh-erwartet-text { grid-area: 2 / 1; padding: 16px 0 8px; }
+    .zh-neu .zh-erwartet-wahl { grid-area: 3 / 1; }
 }
 /* Erst schmale Handys (hochkant) bekommen eine Spalte; quer und Tablet behalten das Raster wie am PC. */
 @media (max-width: 640px) {
-    .zh-neu .zh-neu-karten, .zh-neu .zh-neu-bilder { grid-template-columns: 1fr; }
+    /* „Was dich erwartet“: Tabs zwei mal zwei */
+    .zh-neu .zh-erwartet { padding-bottom: 12px; }
+    .zh-neu .zh-erwartet-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; border-bottom: 0; }
+    .zh-neu .zh-erwartet-tabs button { margin: 0; border-bottom: 1px solid var(--neu-border); }
     .zh-neu .zh-neu-roadmap, .zh-neu .zh-neu-themen { grid-template-columns: 1fr; }
     .zh-neu .zh-neu-roadmap { gap: 10px; }
     .zh-neu .zh-neu-phase { padding: 14px; }
