@@ -51,12 +51,6 @@ body.zh-home main.zh-neu {
 .zh-neu .zh-neu-lead { max-width: 520px; margin: 0 0 22px; color: #dfe4e0; font-size: 17px; line-height: 1.45; }
 .zh-neu .zh-neu-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; }
 .zh-neu .zh-neu-hinweis { margin: 14px 0 0; color: var(--neu-muted); font-size: 12px; }
-/* Zahlen aus dem Spiel, klein und ruhig unter dem Hinweis */
-.zh-neu .zh-neu-zahlen { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin: 8px 0 0; color: var(--neu-muted); font-size: 12px; }
-.zh-neu .zh-neu-zahl { display: inline-flex; align-items: baseline; gap: 6px; }
-.zh-neu .zh-neu-zahl[hidden], .zh-neu .zh-neu-zahl:has(.zh-wl-status:not([hidden])) { display: none; }
-.zh-neu .zh-neu-zahl-wert { color: var(--neu-text); font: 700 13px/1 "Barlow Condensed", var(--zh-text); letter-spacing: .04em; font-variant-numeric: tabular-nums; }
-.zh-neu .zh-neu-zahl .zh-wl-status { display: none; }
 
 /* Abschnitte */
 .zh-neu .zh-neu-abschnitt { padding: 30px 0; }

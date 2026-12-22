@@ -408,20 +408,27 @@ body.zh-2026 .zh-talk-grid .era-pulse { border: 1px solid rgba(217, 189, 124, .5
 /* Spielseite (game.html). Für das Spielen gilt game-stage.css. */
 body.zh-play-page .zh-play { display: block; max-width: 1200px; margin: 0 auto; padding: 196px 32px 60px; }
 /* Ladehinweis und Kästchen: schmale, gedämpfte Zeile unter dem Rahmen, ohne Wettbewerb zum Startknopf */
-body.zh-play-page .zh-play-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; margin-top: 14px; text-align: center; }
-body.zh-play-page .zh-play-load { margin: 0; color: var(--zh-muted); font-size: 13.5px; line-height: 1.5; }
-body.zh-play-page .zh-play-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-body.zh-play-page .zh-play-pills .zh-pill { min-height: 26px; padding: 2px 10px; background: none; font-size: 12.5px; box-shadow: none; }
-body.zh-play-page .zh-play-pills .zh-pill:not([data-state="offline"]) { border-color: rgba(255, 255, 255, .1); color: var(--zh-muted); }
-body.zh-play-page .zh-play-server { flex-basis: 100%; }
-body.zh-play-page .zh-play-news { text-decoration: none; }
-body.zh-play-page .zh-play-news:hover { border-color: rgba(217, 189, 124, .5); color: #fff; }
-/* Alte Serverleiste: nur die Meldung bei Problemen ist sichtbar */
-body.zh-play-page .zh-play-server .landing-server-bar { margin: 6px 0 0; }
-body.zh-play-page .zh-play-server :is(.landing-server-heading, .landing-server-meta, .landing-server-worlds) { display: none; }
-body.zh-play-page .zh-play-server:not(:has([data-game-server-status][data-state="offline"])) { display: none; }
+/* Zeile unter dem Spielfeld: eine Schrift, eine Größe, ohne Kästchen, Punkte als Trenner */
+body.zh-play-page .zh-play-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 6px 0; margin-top: 14px; text-align: center; color: var(--zh-ink-soft); font-size: 14px; line-height: 1.5; }
+body.zh-play-page .zh-play-load { flex-basis: 100%; margin: 0; color: var(--zh-muted); font-size: 14px; line-height: 1.5; }
+body.zh-play-page .zh-play-pills { display: flex; flex-wrap: wrap; justify-content: center; }
+body.zh-play-page .zh-play-pills .zh-pill { display: inline-block; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; }
+body.zh-play-page .zh-play-pills .zh-pill[hidden], body.zh-play-page .zh-play-pills .zh-dot { display: none; }
+body.zh-play-page .zh-play-pills .zh-pill + .zh-pill::before, body.zh-play-page .landing-server-worlds::before { content: "·"; display: inline-block; margin: 0 9px; color: var(--zh-muted); }
+body.zh-play-page .zh-play-pills .zh-pill[data-state="offline"] { color: #f0a08f; }
+body.zh-play-page .zh-play-pills .zh-play-news { color: var(--zh-gold); text-decoration: none; }
+body.zh-play-page .zh-play-news:hover { text-decoration: underline; text-underline-offset: 3px; }
+body.zh-play-page .zh-play-server .landing-server-bar { margin: 0; }
+body.zh-play-page .zh-play-server :is(.landing-server-heading, .landing-server-meta) { display: none; }
+body.zh-play-page .landing-server-worlds { display: flex; align-items: baseline; justify-content: center; font: inherit; }
+body.zh-play-page .game-worlds-count { margin-left: .3em; }
+/* Der Zustand der einzelnen Welten bleibt für Vorleseprogramme da */
+body.zh-play-page .game-world-segments { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+body.zh-play-page .zh-play-server:not(:has([data-game-server-status][data-state="offline"])) .landing-server-feedback { display: none; }
+body.zh-play-page .zh-play-server:has([data-game-server-status][data-state="offline"]) { flex-basis: 100%; }
+body.zh-play-page .zh-play-server:has([data-game-server-status][data-state="offline"]) .landing-server-worlds::before { content: none; }
 body.zh-play-page .zh-play-server .game-server-message { margin: 0; color: #f0a08f; }
-body.zh-play-page .zh-play-server .game-server-retry { min-height: 44px; margin-top: 8px; padding: 0 14px; border: 1px solid var(--zh-gold-line); border-radius: 9px; background: none; color: #e6cd8e; font: inherit; font-size: 13px; cursor: pointer; }
+body.zh-play-page .zh-play-server .game-server-retry { min-height: 44px; margin-top: 8px; padding: 0 14px; border: 1px solid var(--zh-gold-line); border-radius: 9px; background: none; color: var(--zh-gold); font: inherit; font-size: 13px; cursor: pointer; }
 body.zh-play-page .zh-play-server :is(.game-server-offline-note, .game-server-last-check) { margin: 6px 0 0; color: var(--zh-ink-soft); font-size: 13px; line-height: 1.5; }
 /* Großer Spielrahmen mit atmendem Goldrand und abgedunkeltem Portal */
 body.zh-play-page .zh-play-frame { overflow: hidden; border-radius: 18px; animation-name: zhPlayFrame; }
@@ -471,9 +478,8 @@ body.zh-play-page .game-technical-controls .game-mobile-hint { width: auto; marg
 body.zh-play-page .game-fullscreen-button { min-height: 44px; padding: 0 14px; border: 1px solid var(--zh-gold-line); border-radius: 9px; background: none; color: #e6cd8e; cursor: pointer; }
 /* Hinweiskarten: kleine goldene Beschriftung, darunter normale Schrift */
 body.zh-play-page .zh-play-world { margin-top: 24px; }
-/* Orte und Zustände unter Prozenten und Farbbalken, durch eine feine Linie getrennt; Anker unter dem festen Kopf */
+/* Anker unter dem festen Kopf */
 @media (min-width: 901px) { body.zh-play-page #weltlage { scroll-margin-top: calc(var(--zh-head-h) + 16px); } }
-body.zh-play-page .zh-play-world .zh-wp-grid { margin-top: 6px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, .07); }
 /* Die vier Punkte zum Spiel: Karte wie die Weltlage, Text wie in der Steuerung am Handy */
 body.zh-play-page .zh-play-features { margin-top: 24px; }
 body.zh-play-page .zh-play-features .zh-eyebrow { margin: 0; }
@@ -483,7 +489,6 @@ body.zh-play-page .zh-play-features-grid h3 { margin: 0; font: 600 14px/1.4 var(
 body.zh-play-page .zh-play-features-grid p { margin: 0; line-height: 1.7; color: var(--zh-ink-soft); }
 @media (max-width: 900px) { body.zh-play-page .zh-play-features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { body.zh-play-page .zh-play-features-grid { grid-template-columns: minmax(0, 1fr); } }
-body.zh-play-page .zh-play-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 24px; }
 body.zh-play-page .zh-play-card { display: flex; flex-direction: column; gap: 12px; }
 body.zh-play-page .zh-play-card > * { margin: 0; }
 body.zh-play-page .zh-keys { display: flex; flex-direction: column; gap: 8px; }
@@ -494,7 +499,6 @@ body.zh-play-page .zh-keys kbd { display: inline-flex; justify-content: center; 
 body.zh-play-page .zh-play-list { padding-left: 18px; color: var(--zh-ink-soft); line-height: 1.7; }
 @media (max-width: 900px) { body.zh-play-page .zh-play { padding: 24px 16px 48px; } }
 @media (max-width: 640px) {
-    body.zh-play-page .zh-play-info { grid-template-columns: 1fr; }
     body.zh-play-page .landing-play-stage { aspect-ratio: auto; min-height: 520px; }
     /* Handy: die vier Bilder untereinander, so bleibt von jedem Bild fast alles zu sehen */
     body.zh-play-page .zh-play-bilder { grid-template-columns: 1fr; grid-template-rows: repeat(4, 1fr); }
@@ -780,26 +784,111 @@ body.zh-home .zh-hero-age { align-self: center; font-size: 13px; line-height: 1.
 }
 /* Weltlage auf der Spielseite (Sebastian 18.12.2026): kommt von der Startseite hierher, mit der Karte, unter dem Spielfeld.
    Aussehen wie die neue Startseite: ruhige dunkle Karte, feiner Rand, runde Ecken, goldene Beschriftung. Lädt erst mit den Daten, das Spiel bleibt frei. */
-/* Lagezentrum auf der Spielseite (Sebastian 19.12.2026): wieder wie früher auf der Startseite, Weltlage mit Karte und Zählern, darunter Tore und Funk.
-   Felder und Kästen in den Farben der neuen Seite. */
-body.zh-play-page .zh-play-lage .zh-lage-head { margin: 0 0 12px; }
-body.zh-play-page .zh-play-lage :is(.zh-lage-box, .zh-gates, .zh-funk) { border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; background: #171a18; box-shadow: none; }
-body.zh-play-page .zh-play-lage .zh-funk { border-color: rgba(232, 96, 74, .38); background: radial-gradient(ellipse 60% 120px at 15% 0, rgba(232, 96, 74, .07), transparent 80%), #171a18; }
-body.zh-play-page .zh-play-lage :is(.zh-lage-box, .zh-gates, .zh-funk, .zh-world-card)::before, body.zh-play-page .zh-play-lage :is(.zh-lage-box, .zh-gates, .zh-funk, .zh-world-card)::after { content: none; }
-body.zh-play-page .zh-play-lage .zh-lage-label { color: #e09f24; }
-/* Prozente in den Farben der Karte, Infizierte rot wie bisher auf der Spielseite */
-body.zh-play-page .zh-play-lage .zh-wl-num { color: var(--zh-w); }
-body.zh-play-page .zh-play-lage .zh-lage-field + .zh-lage-field, body.zh-play-page .zh-play-lage .zh-lage-field.zh-world-card { border-color: rgba(255, 255, 255, .08); }
-body.zh-play-page .zh-play-lage .zh-funk .zh-eyebrow { color: #f0a08f; }
-/* Orte und Farben (19.12.2026): eigener Kasten unter Toren und Funk */
-body.zh-play-page .zh-play-lage .zh-play-orte { margin-top: 20px; padding: 22px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; background: #171a18; box-shadow: none; }
-body.zh-play-page .zh-play-lage .zh-play-orte::before, body.zh-play-page .zh-play-lage .zh-play-orte::after { content: none; }
-body.zh-play-page .zh-play-lage .zh-play-orte .zh-wp-grid { margin-top: 0; padding-top: 0; border-top: 0; }
-/* Merch und Kaffeekasse ganz unten, wie früher auf der Startseite */
-body.zh-play-page .zh-play-support { margin-top: 24px; }
-body.zh-play-page .zh-play-support > .zh-eyebrow { margin: 0 0 12px; color: #e09f24; }
-body.zh-play-page .zh-play-support .zh-shop { border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; }
-body.zh-play-page .zh-play-world .zh-eyebrow { color: #e09f24; }
+/* Statistik-Leiste (22.12.2026), dieselbe auf Startseite und Spielseite: flach, nur zwei feine Linien */
+.zh-2026 .zh-statistik { --zh-gold: #d4a84a; --zh-gold-strong: #d4a84a; --play-rand: rgba(255, 255, 255, .1); padding: 18px 0 20px; border: solid var(--play-rand); border-width: 1px 0; text-align: center; }
+.zh-2026 .zh-statistik-zaehler { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; margin-top: 14px; }
+.zh-2026 .zh-statistik-zahl { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.zh-2026 .zh-statistik-zahl[hidden] { display: none; }
+.zh-2026 .zh-statistik-zahl + .zh-statistik-zahl { border-left: 1px solid var(--play-rand); }
+.zh-2026 .zh-statistik-zahl .zh-zombie-number { min-width: 1ch; min-height: 1em; font-size: 44px; animation: none; }
+.zh-2026 .zh-statistik-zahl .zh-zombie-number:has(+ .zh-wl-status:not([hidden])) { display: none; }
+.zh-2026 .zh-statistik-text { display: flex; flex-direction: column; gap: 2px; text-align: left; font-size: 16px; font-weight: 600; line-height: 1.35; color: var(--zh-ink); }
+.zh-2026 .zh-statistik-text small { font-size: 13px; font-weight: 400; color: #a6afa7; }
+.zh-2026 .zh-statistik .zh-eyebrow { margin: 0; font: 600 12px/1.4 var(--zh-text); letter-spacing: .14em; text-transform: uppercase; color: var(--zh-gold); }
+@media (max-width: 640px) {
+    .zh-2026 .zh-statistik-zaehler { grid-auto-flow: row; }
+    .zh-2026 .zh-statistik-zahl { display: grid; grid-template-columns: 1fr 1.6fr; gap: 14px; padding: 14px 0; }
+    .zh-2026 .zh-statistik-zahl .zh-zombie-number { text-align: right; font-size: 38px; }
+    .zh-2026 .zh-statistik-zahl + .zh-statistik-zahl { border-top: 1px solid var(--play-rand); border-left: 0; }
+    .zh-2026 .zh-statistik { padding-bottom: 6px; }
+}
+/* Spielseite nach Bildentwurf (Sebastian 22.12.2026): Statistik-Leiste, zwei gleich hohe Spalten, Merch. Überall ein Gold, ein Abstand, ein Kasten. */
+body.zh-play-page .zh-play { --zh-gold: #d4a84a; --zh-gold-strong: #d4a84a; --play-rand: rgba(255, 255, 255, .1); }
+body.zh-play-page :is(.zh-statistik, .zh-play-spalten, .zh-play-support) { margin-top: 20px; }
+body.zh-play-page .zh-play .zh-eyebrow { letter-spacing: .14em; color: var(--zh-gold); }
+body.zh-play-page :is(.zh-play-kasten, .zh-play-support .zh-shop) { min-width: 0; border: 1px solid var(--play-rand); border-radius: 12px; background-color: #171a18; box-shadow: none; }
+/* Zwei Spalten, gleich breit und gleich hoch */
+body.zh-play-page .zh-play-spalten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+body.zh-play-page .zh-play-spalten [hidden] { display: none; }
+body.zh-play-page .zh-play-kasten { display: flex; flex-direction: column; }
+body.zh-play-page .zh-play-kopf { margin: 0; padding: 14px 20px; border-bottom: 1px solid var(--play-rand); }
+body.zh-play-page .zh-play-karte > div { display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 0; }
+body.zh-play-page .zh-play-karte .zh-lage-karte { grid-template-columns: 1fr; gap: 2px; }
+body.zh-play-page .zh-play-karte .zh-wl-values > div { gap: 4px; }
+body.zh-play-page .zh-play-karte .zh-wl-values dt { font-size: 13px; }
+body.zh-play-page .zh-play-karte .zh-wl-num { font-size: 22px; color: var(--zh-w); }
+/* Meldungen: Uhrzeit und Text in einer Zeile; die Zeilen teilen sich den freien Platz bis zur Unterkante */
+body.zh-play-page .zh-play-karte > .zh-funk { flex: 1 1 auto; gap: 6px; padding-bottom: 20px; background: none; }
+body.zh-play-page .zh-funk-list { display: flex; flex: 1 1 auto; flex-direction: column; gap: 0; }
+body.zh-play-page .zh-funk-list:empty { display: none; }
+body.zh-play-page .zh-funk-list li { flex: 1 0 auto; flex-direction: row; align-items: center; gap: 14px; max-height: 72px; padding: 9px 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+body.zh-play-page .zh-funk-list li:is(:last-child, :has(+ [hidden])) { border-bottom: 0; }
+body.zh-play-page .zh-funk-time { flex: 0 0 auto; min-width: 40px; font-size: 13px; font-variant-numeric: tabular-nums; }
+body.zh-play-page .zh-funk-text { font-size: 14px; font-weight: 500; }
+body.zh-play-page .zh-funk-leer { margin: 6px 0; color: #a6afa7; font-size: 14px; }
+body.zh-play-page .zh-funk-mehr { align-self: flex-end; min-height: 44px; margin-top: 8px; padding: 0 16px; border: 1px solid var(--play-rand); border-radius: 9px; background: none; color: var(--zh-gold); font: 500 13px var(--zh-text); cursor: pointer; }
+body.zh-play-page .zh-funk-mehr:hover { border-color: var(--zh-gold); }
+/* Tabs: am PC liegen alle drei Inhalte übereinander, der höchste bestimmt die Höhe. So springt beim Wechseln nichts. */
+body.zh-play-page .zh-play-tabs { display: flex; flex: 1 1 auto; flex-direction: column; padding: 8px 20px 20px; }
+body.zh-play-page .zh-play-tabliste { display: flex; gap: 26px; border-bottom: 1px solid var(--play-rand); scroll-margin-top: calc(var(--zh-head-h, 72px) + 16px); }
+body.zh-play-page .zh-play-tabliste button { min-height: 44px; margin-bottom: -1px; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; color: #a6afa7; font: 600 14px var(--zh-text); cursor: pointer; }
+body.zh-play-page .zh-play-tabliste button:hover { color: var(--zh-ink); }
+body.zh-play-page .zh-play-tabliste button[aria-selected="true"] { border-bottom-color: var(--zh-gold); color: var(--zh-gold); }
+body.zh-play-page :is(.zh-play-tabliste button, .zh-play-tabinhalt, .zh-funk-mehr, .zh-play-app a):focus-visible { outline: 2px solid var(--zh-gold); outline-offset: 2px; }
+body.zh-play-page .zh-play-inhalte { display: grid; flex: 1 1 auto; }
+body.zh-play-page .zh-play-tabinhalt { display: flex; grid-area: 1 / 1; flex-direction: column; gap: 22px; min-width: 0; padding: 20px 0; font-size: 14px; }
+/* Kürzere Inhalte verteilen sich über die Höhe, damit unten kein Loch bleibt */
+@media (min-width: 901px) {
+    body.zh-play-page .zh-play-inhalte > .zh-play-tabinhalt[hidden] { display: flex; visibility: hidden; }
+    body.zh-play-page :is(#play-panel-orte, #play-panel-hinweise) { justify-content: space-between; }
+    body.zh-play-page .zh-nur-pc, body.zh-play-page .zh-nur-pc .zh-keys { flex: 1 1 auto; align-content: space-between; }
+}
+body.zh-play-page .zh-play-alpha { margin: 0; color: var(--zh-ink-soft); line-height: 1.6; }
+body.zh-play-page .zh-play-card .zh-copy { line-height: 1.6; }
+body.zh-play-page .zh-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+body.zh-play-page .zh-keys > div { display: flex; align-items: center; gap: 12px; }
+body.zh-play-page .zh-keys dt { flex: 0 0 88px; }
+body.zh-play-page .zh-keys kbd { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 88px; min-width: 0; height: 32px; padding: 0; }
+body.zh-play-page .zh-keys dd { min-width: 0; line-height: 1.35; }
+body.zh-play-page .zh-keys dd::first-letter { text-transform: uppercase; }
+/* Steuerung: am PC die Tasten, auf Handy und Tablet die Bedienung mit den Fingern */
+body.zh-play-page .zh-nur-handy { display: none; }
+@media (max-width: 900px), (pointer: coarse) {
+    body.zh-play-page .zh-nur-pc { display: none; }
+    body.zh-play-page .zh-nur-handy { display: flex; }
+}
+body.zh-play-page .zh-play-tabinhalt .zh-gates { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; }
+body.zh-play-page .zh-play-tabinhalt .zh-gates > :is(h3, .zh-funk-note) { grid-column: 1 / -1; margin: 0; }
+body.zh-play-page .zh-play-tabinhalt .zh-wp-panel { gap: 8px; }
+body.zh-play-page .zh-play-tabinhalt .zh-wp-places { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
+body.zh-play-page .zh-play-tabinhalt .zh-wp-places > li { grid-template-columns: 1fr; align-content: start; gap: 1px; min-height: 0; padding: 8px 0; }
+body.zh-play-page .zh-play-tabinhalt .zh-wp-places > li:nth-last-child(-n + 3) { border-bottom: 0; padding-bottom: 0; }
+body.zh-play-page .zh-play-tabinhalt :is(.zh-wp-name, .zh-wp-state, .zh-wp-states dt) { font-size: 13px; }
+body.zh-play-page .zh-play-tabinhalt .zh-wp-states { grid-template-columns: 1fr 1fr; gap: 12px 20px; }
+body.zh-play-page .zh-play-tabinhalt .zh-wp-states > div { grid-template-columns: 1fr; row-gap: 2px; align-content: start; }
+body.zh-play-page .zh-play-tabinhalt .zh-wp-states dd { margin: 0; font-size: 13px; }
+body.zh-play-page .zh-play-app { margin: 0; padding-top: 16px; border-top: 1px solid var(--play-rand); color: #a6afa7; font-size: 13px; line-height: 1.6; }
+body.zh-play-page .zh-play-app a { color: var(--zh-gold); text-underline-offset: 3px; }
+@media (max-width: 900px) {
+    body.zh-play-page .zh-play-spalten { grid-template-columns: minmax(0, 1fr); }
+    body.zh-play-page .zh-funk-list li { max-height: none; }
+}
+@media (max-width: 640px) {
+    body.zh-play-page .zh-play-kopf { padding: 14px 16px; }
+    body.zh-play-page .zh-play-karte > div { padding-left: 16px; padding-right: 16px; }
+    body.zh-play-page .zh-play-tabs { padding-left: 16px; padding-right: 16px; }
+    body.zh-play-page .zh-play-tabliste { justify-content: space-between; gap: 8px; }
+    body.zh-play-page .zh-play-tabliste button { padding: 0 4px; }
+    body.zh-play-page .zh-play-server { flex-basis: 100%; }
+    body.zh-play-page .landing-server-worlds::before { content: none; }
+    body.zh-play-page .zh-play-tabinhalt .zh-wp-places { grid-template-columns: 1fr 1fr; }
+    body.zh-play-page .zh-play-tabinhalt .zh-wp-places > li:nth-last-child(3) { border-bottom: 1px solid rgba(255, 255, 255, .07); padding-bottom: 8px; }
+}
+/* Merch und Kaffeekasse: gleich breit wie die Spalten darüber, Texte oben, Links unten auf einer Linie */
+body.zh-play-page .zh-play-support > .zh-eyebrow { margin: 0 0 14px; }
+body.zh-play-page .zh-play-support .zh-shop { justify-content: flex-start; padding: 20px; }
+body.zh-play-page .zh-play-support .zh-shop .zh-link { margin-top: auto; }
+@media (min-width: 641px) { body.zh-play-page .zh-play-support .zh-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 body.zh-play-page .zh-play-world .zh-lage-karte { border-color: rgba(255, 255, 255, .1); border-radius: 10px; }
 body.zh-play-page .zh-play-world .zh-wl-values dt, body.zh-play-page .zh-play-world .zh-wl-status { color: #a6afa7; }
 body.zh-play-page .zh-play-world .zh-wp-states dd { color: #a6afa7; }

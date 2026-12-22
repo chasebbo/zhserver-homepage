@@ -218,25 +218,58 @@
         const panel = document.querySelector("[data-radio-panel]");
         if (!panel) return;
         const messages = radioExample ? EXAMPLES.map(([min, de, enText]) => ({ at: Date.now() - min * 60000, de, en: enText })) : (ui.features.radioTicker || lageExample ? world?.radio || [] : []);
-        panel.classList.toggle("is-on", messages.length > 0);
+        panel.classList.toggle("is-on", Boolean(ui.features.radioTicker || lageExample || radioExample));
         const exampleNote = panel.querySelector("[data-radio-example]");
         exampleNote.hidden = !radioExample;
         exampleNote.textContent = radioExample ? (en() ? "Example messages, no live data yet" : "Beispielmeldungen, noch keine echten Daten") : "";
-        // Alter der Meldung in Minuten, ab einer Stunde in Stunden, ab einem Tag in Tagen (die Funkliste kann Meldungen von gestern enthalten)
-        const ago = at => {
-            const min = Math.max(0, Math.round((Date.now() - at) / 60000)), h = Math.floor(min / 60), d = Math.floor(min / 1440);
-            if (min < 1) return en() ? "just now" : "gerade eben";
-            if (min < 60) return en() ? min + " min ago" : "vor " + min + " Min.";
-            if (h < 24) return en() ? h + " h ago" : "vor " + h + " Std.";
-            return en() ? (d === 1 ? "1 day ago" : d + " days ago") : (d === 1 ? "vor 1 Tag" : "vor " + d + " Tagen");
+        // Ohne Meldungen ein kurzer Satz statt einer leeren Liste
+        const empty = panel.querySelector("[data-radio-empty]");
+        empty.hidden = messages.length > 0;
+        empty.textContent = messages.length ? "" : world ? (en() ? "No messages from the game right now." : "Gerade gibt es keine Meldungen aus dem Spiel.")
+            : (en() ? "Messages from the game are currently unavailable." : "Die Meldungen aus dem Spiel sind derzeit nicht verfügbar.");
+        // Uhrzeit der Meldung; ist sie nicht von heute, steht der Tag davor (die Funkliste kann Meldungen von gestern enthalten)
+        const clock = at => {
+            const date = new Date(at), time = date.toLocaleTimeString(lang.locale, { hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+            return date.toDateString() === new Date().toDateString() ? time : date.toLocaleDateString(lang.locale, { day: "2-digit", month: "2-digit" }) + " " + time;
         };
-        panel.querySelector("[data-radio-list]").replaceChildren(...messages.map(m => {
-            const item = document.createElement("li"), time = document.createElement("span"), text = document.createElement("span");
-            time.className = "zh-funk-time"; time.textContent = ago(m.at);
-            text.className = "zh-funk-text"; text.textContent = en() ? m.en : m.de;
-            item.append(time, text); return item;
-        }));
+        const rows = messages.map(m => [m.at, clock(m.at), en() ? m.en : m.de]);
+        // Nur bei neuen Meldungen neu aufbauen, sonst liest ein Vorleseprogramm die Liste jede Minute vor
+        const list = panel.querySelector("[data-radio-list]"), drawn = JSON.stringify(rows);
+        if (list.dataset.drawn !== drawn) {
+            list.dataset.drawn = drawn;
+            list.replaceChildren(...rows.map(([at, when, said]) => {
+                const item = document.createElement("li"), time = document.createElement("time"), text = document.createElement("span");
+                time.className = "zh-funk-time"; time.dateTime = new Date(at).toISOString(); time.textContent = when;
+                text.className = "zh-funk-text"; text.textContent = said;
+                item.append(time, text); return item;
+            }));
+        }
+        fitRadio();
     }
+    // Zugeklappt mindestens die drei neuesten Meldungen. Stehen am PC zwei Spalten nebeneinander, kommen so viele dazu,
+    // wie ohne Verlängern der Spalten Platz haben. Der Knopf klappt die übrigen auf.
+    const RADIO_SHORT = 3, radioSection = document.querySelector("[data-radio-panel]")?.closest("section");
+    let radioOpen = false;
+    function fitRadio() {
+        if (!radioSection) return;
+        const items = [...radioSection.querySelectorAll("[data-radio-list] > li")], more = radioSection.querySelector("[data-radio-more]");
+        more.setAttribute("aria-expanded", String(radioOpen));
+        more.textContent = radioOpen ? (en() ? "Show fewer activities" : "Weniger anzeigen") : (en() ? "Show all activities" : "Alle Aktivitäten anzeigen");
+        const show = count => { items.forEach((item, index) => { item.hidden = index >= count; }); more.hidden = items.length <= RADIO_SHORT || (!radioOpen && count >= items.length); };
+        if (radioOpen) { show(items.length); return; }
+        show(RADIO_SHORT);
+        if (!matchMedia("(min-width: 901px)").matches) return;
+        const height = radioSection.offsetHeight;
+        for (let count = items.length; count > RADIO_SHORT; count--) {
+            show(count);
+            if (radioSection.offsetHeight <= height) return;
+        }
+        show(RADIO_SHORT);
+    }
+    document.querySelector("[data-radio-more]")?.addEventListener("click", () => { radioOpen = !radioOpen; fitRadio(); });
+    let radioWidth = 0;
+    if (radioSection) new ResizeObserver(() => { if (radioSection.offsetWidth !== radioWidth) { radioWidth = radioSection.offsetWidth; fitRadio(); } }).observe(radioSection);
+    document.fonts?.ready.then(fitRadio);
 
     let current = null, firstLoad = true;
     async function loadWorld() {

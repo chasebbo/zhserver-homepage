@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="assets/css/header.css?v=20261001-original-logo">
     <link rel="stylesheet" href="assets/css/community-stats.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/identity.css?v=20261027-google1">
-    <script src="assets/js/translations.js?v=20261222-roadmap2"></script>
+    <script src="assets/js/translations.js?v=20261222-spielseite1"></script>
     <link rel="stylesheet" href="assets/css/community-pulse.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/homepage-chapters.css?v=20261025-band1">
     <link rel="stylesheet" href="assets/css/home-community.css?v=20261025-band1">
@@ -52,9 +52,9 @@
       href="assets/vendor/fontawesome-6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="assets/css/zh-2026.css?v=20261216-since1">
-    <link rel="stylesheet" href="assets/css/zh-pages.css?v=20261215-start1">
+    <link rel="stylesheet" href="assets/css/zh-pages.css?v=20261222-spielseite1">
     <link rel="stylesheet" href="assets/css/zh-kopf.css?v=20261122-stimmig1">
-    <link rel="stylesheet" href="assets/css/zh-start.css?v=20261222-roadmap2">
+    <link rel="stylesheet" href="assets/css/zh-start.css?v=20261222-statistik1">
     <script>
         // Abschnitte der früheren Startseite liegen jetzt im Archiv: alte Links und Anker weiterleiten.
         (function () {
@@ -125,10 +125,25 @@
             <a class="zh-neu-btn" href="forum/" data-forum-route>Forum</a>
         </div>
         <p class="zh-neu-hinweis">Ab 16 Jahren · Gewalt, Chats · Einstufung durch Anbieter</p>
-        <p class="zh-neu-zahlen" data-nosnippet>
-            <span class="zh-neu-zahl zh-zombie-total" data-zh-feature="worldZombieTotal"><span class="zh-neu-zahl-wert" data-zombie-total data-i18n-ignore aria-live="polite"></span><span>Zombies getötet</span><span class="zh-wl-status" data-zombie-status role="status" data-i18n-ignore hidden></span></span>
-            <span class="zh-neu-zahl zh-kaldraner-total" data-zh-feature="worldKaldranerTotal" hidden><span class="zh-neu-zahl-wert" data-kaldraner-total data-i18n-ignore aria-live="polite"></span><span>Kaldraier getötet</span></span>
-        </p>
+    </div>
+</section>
+
+<section class="zh-neu-abschnitt">
+    <div class="zh-neu-wrap">
+        <div class="zh-statistik" role="region" aria-labelledby="start-stat-title" data-nosnippet>
+            <h2 id="start-stat-title" class="zh-eyebrow">Weltweite Server-Statistiken</h2>
+            <div class="zh-statistik-zaehler">
+                <div class="zh-statistik-zahl zh-zombie-total" data-zh-feature="worldZombieTotal" aria-labelledby="start-zombie-total-title">
+                    <span class="zh-zombie-number" data-zombie-total data-i18n-ignore aria-live="polite"></span>
+                    <p class="zh-wl-status" data-zombie-status role="status" data-i18n-ignore hidden></p>
+                    <span class="zh-statistik-text"><span id="start-zombie-total-title">Zombies getötet</span><small>Gemeinsame Abschüsse weltweit</small></span>
+                </div>
+                <div class="zh-statistik-zahl zh-kaldraner-total" data-zh-feature="worldKaldranerTotal" aria-labelledby="start-kaldraner-total-title" hidden>
+                    <span class="zh-zombie-number" data-kaldraner-total data-i18n-ignore aria-live="polite"></span>
+                    <span class="zh-statistik-text"><span id="start-kaldraner-total-title">Kaldraier erledigt</span><small>Gemeinsame Abschüsse weltweit</small></span>
+                </div>
+            </div>
+        </div>
     </div>
 </section>
 

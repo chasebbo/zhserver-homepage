@@ -30,14 +30,14 @@
         <link rel="stylesheet" href="assets/css/style.css?v=20261207-symbole1">
         <link rel="stylesheet" href="assets/css/i18n.css?v=20260930-de-en">
         <link rel="stylesheet" href="assets/css/header.css?v=20261001-original-logo">
-        <script src="assets/js/translations.js?v=20261222-roadmap2">
+        <script src="assets/js/translations.js?v=20261222-spielseite1">
         </script>
         <script src="assets/js/i18n.js?v=20261122-name1">
         </script>
         <link rel="stylesheet" href="assets/vendor/fontawesome-6.7.2/css/all.min.css">
         <link rel="stylesheet" href="assets/css/game-stage.css?v=20261212-leistung1">
         <link rel="stylesheet" href="assets/css/zh-2026.css?v=20261216-since1">
-        <link rel="stylesheet" href="assets/css/zh-pages.css?v=20261219-bilder1">
+        <link rel="stylesheet" href="assets/css/zh-pages.css?v=20261222-spielseite1">
     <script async src="assets/js/visitor-counter.js?v=20261215-server1"></script>
     </head>
     <body class="game-entry-page zh-2026 zh-play-page" data-game-stage>
@@ -131,7 +131,6 @@
                     <span class="zh-pill zh-pill-green" data-live-server data-state="checking" data-nosnippet><span class="zh-dot" aria-hidden="true"></span><span data-live-server-text data-i18n-ignore></span></span>
                     <span class="zh-pill zh-pill-gold" data-live-release data-i18n-ignore hidden></span>
                     <a class="zh-pill zh-play-news" href="forum/#category/changelog">Was ist neu?</a>
-                    <span class="zh-pill zh-pill-gold zh-pill-alpha">Sofort spielbar · Noch in Entwicklung, Grafik und Inhalt werden stetig verbessert</span>
                 </div>
                 <div class="zh-play-server">
             <div class="landing-server-bar" data-nosnippet>
@@ -150,11 +149,25 @@
             </div>
                 </div>
             </section>
-            <section id="weltlage" class="zh-play-world zh-play-lage" aria-labelledby="play-lage-title">
-                <h2 id="play-lage-title" class="zh-eyebrow zh-lage-head">Lagezentrum</h2>
-                <div class="zh-panel zh-lage-box" data-nosnippet>
-                    <div class="zh-lage-field zh-world-card" data-zh-feature="worldStatus" data-world-card aria-labelledby="play-world-title">
-                        <span id="play-world-title" class="zh-lage-label">Weltlage</span>
+            <section class="zh-statistik" aria-labelledby="play-stat-title" data-nosnippet>
+                <h2 id="play-stat-title" class="zh-eyebrow">Weltweite Server-Statistiken</h2>
+                <div class="zh-statistik-zaehler">
+                    <div class="zh-statistik-zahl zh-zombie-total" data-zh-feature="worldZombieTotal" aria-labelledby="play-zombie-total-title">
+                        <span class="zh-zombie-number" data-zombie-total data-i18n-ignore aria-live="polite"></span>
+                        <p class="zh-wl-status" data-zombie-status role="status" data-i18n-ignore hidden></p>
+                        <span class="zh-statistik-text"><span id="play-zombie-total-title">Zombies getötet</span><small>Gemeinsame Abschüsse weltweit</small></span>
+                    </div>
+                    <div class="zh-statistik-zahl zh-kaldraner-total" data-zh-feature="worldKaldranerTotal" aria-labelledby="play-kaldraner-total-title" hidden>
+                        <span class="zh-zombie-number" data-kaldraner-total data-i18n-ignore aria-live="polite"></span>
+                        <span class="zh-statistik-text"><span id="play-kaldraner-total-title">Kaldraier erledigt</span><small>Gemeinsame Abschüsse weltweit</small></span>
+                    </div>
+                </div>
+            </section>
+            <section id="weltlage" class="zh-play-world zh-play-lage zh-play-spalten" aria-label="Lage und Infos zum Spiel">
+                <div class="zh-play-kasten zh-play-karte">
+                    <h2 id="play-lage-title" class="zh-eyebrow zh-play-kopf">Live-Weltkarte &amp; Aktivitäten</h2>
+                    <div class="zh-world-card" data-zh-feature="worldStatus" data-world-card data-nosnippet aria-labelledby="play-world-title">
+                        <span id="play-world-title" class="zh-visually-hidden">Weltlage</span>
                         <div class="zh-lage-karte" data-world-map aria-hidden="true" hidden><div class="zh-lage-karte-teil" data-map-part="west"></div><div class="zh-lage-karte-teil" data-map-part="ost"></div></div>
                         <dl class="zh-wl-values" hidden>
                             <div data-world-value="militaer"><dt>Militär</dt><dd class="zh-wl-num" data-i18n-ignore></dd></div>
@@ -164,95 +177,116 @@
                         </dl>
                         <p class="zh-wl-status" data-world-status role="status" data-i18n-ignore hidden></p>
                     </div>
-                    <div class="zh-lage-field zh-zombie-total" data-zh-feature="worldZombieTotal" aria-labelledby="play-zombie-total-title">
-                        <span id="play-zombie-total-title" class="zh-lage-label">Zombies erledigt</span>
-                        <span class="zh-zombie-number" data-zombie-total data-i18n-ignore aria-live="polite"></span>
-                        <p class="zh-wl-status" data-zombie-status role="status" data-i18n-ignore hidden></p>
-                    </div>
-                    <div class="zh-lage-field zh-kaldraner-total" data-zh-feature="worldKaldranerTotal" aria-labelledby="play-kaldraner-total-title" hidden>
-                        <span id="play-kaldraner-total-title" class="zh-lage-label">Kaldraier erledigt</span>
-                        <span class="zh-zombie-number" data-kaldraner-total data-i18n-ignore aria-live="polite"></span>
-                    </div>
-                </div>
-                <div class="zh-lage-grid">
-                    <div class="zh-panel zh-pad-s zh-gates" data-zh-feature="gates" aria-labelledby="play-gates-title">
-                        <span id="play-gates-title" class="zh-eyebrow">Tore des Handelsdistrikts</span>
-                        <div class="zh-gate" data-gate="north"><span class="zh-gate-row"><span>Nord</span><span data-gate-state></span></span><span class="zh-gate-bar"><span data-gate-fill></span></span><span class="zh-gate-funk" data-gate-funk data-i18n-ignore hidden></span></div>
-                        <div class="zh-gate" data-gate="west"><span class="zh-gate-row"><span>West</span><span data-gate-state></span></span><span class="zh-gate-bar"><span data-gate-fill></span></span><span class="zh-gate-funk" data-gate-funk data-i18n-ignore hidden></span></div>
-                        <div class="zh-gate" data-gate="east"><span class="zh-gate-row"><span>Ost</span><span data-gate-state></span></span><span class="zh-gate-bar"><span data-gate-fill></span></span><span class="zh-gate-funk" data-gate-funk data-i18n-ignore hidden></span></div>
-                        <div class="zh-gate" data-gate="south"><span class="zh-gate-row"><span>Süd</span><span data-gate-state></span></span><span class="zh-gate-bar"><span data-gate-fill></span></span><span class="zh-gate-funk" data-gate-funk data-i18n-ignore hidden></span></div>
-                        <span class="zh-small zh-funk-note" data-lage-example data-i18n-ignore hidden></span>
-                    </div>
-                    <div class="zh-panel zh-pad-s zh-funk" data-zh-feature="radioTicker" data-radio-panel aria-labelledby="play-funk-title">
-                        <span class="zh-horde-head"><span id="play-funk-title" class="zh-eyebrow">Funk aus dem Spiel</span><span class="zh-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span></span>
-                        <ul class="zh-funk-list" data-radio-list data-i18n-ignore aria-live="polite"></ul>
+                    <div class="zh-funk" data-zh-feature="radioTicker" data-radio-panel data-nosnippet aria-labelledby="play-funk-title">
+                        <h3 id="play-funk-title" class="zh-eyebrow">Funk aus dem Spiel</h3>
+                        <ul id="play-funk-list" class="zh-funk-list" data-radio-list data-i18n-ignore aria-live="polite"></ul>
+                        <p class="zh-funk-leer" data-radio-empty data-i18n-ignore hidden></p>
                         <span class="zh-small zh-funk-note" data-radio-example hidden></span>
+                        <button type="button" class="zh-funk-mehr" data-radio-more aria-expanded="false" aria-controls="play-funk-list" data-i18n-ignore hidden></button>
                     </div>
                 </div>
-                <div class="zh-panel zh-pad-s zh-play-orte">
-                    <div class="zh-wp-grid">
-                        <div class="zh-wp-panel">
-                            <h2 id="play-world-places" class="zh-eyebrow">Orte</h2>
-                            <ol class="zh-wp-places" data-world-places data-i18n-ignore aria-labelledby="play-world-places">
-                                <li data-place="safezone"><span class="zh-wp-name" data-place-name>Safezone</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
-                                <li data-place="hof_ost"><span class="zh-wp-name" data-place-name>Hof Ost</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
-                                <li data-place="steinbruch_ost"><span class="zh-wp-name" data-place-name>Steinbruch Ost</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
-                                <li data-place="altdorf"><span class="zh-wp-name" data-place-name>Altdorf</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
-                                <li data-place="tankstelle_ost"><span class="zh-wp-name" data-place-name>Tankstelle Ost</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
-                                <li data-place="konvoi"><span class="zh-wp-name" data-place-name>Ausgebrannter Konvoi</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
-                                <li data-place="grenzstadt"><span class="zh-wp-name" data-place-name>Grenzstadt</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
-                                <li data-place="kontrollpunkt_ost"><span class="zh-wp-name" data-place-name>Kontrollpunkt Ost</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
-                                <li data-place="militaerbasis_ost"><span class="zh-wp-name" data-place-name>Militärbasis Ost</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
-                                <li data-place="portal_ost"><span class="zh-wp-name" data-place-name>Portal Ost</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
-                                <li data-place="gefaengnis"><span class="zh-wp-name" data-place-name>Gefängnis</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
-                                <li data-place="handelsposten_nw"><span class="zh-wp-name" data-place-name>Handelsposten Nordwest</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
-                            </ol>
+                <div class="zh-play-kasten zh-play-infos">
+                    <h2 id="play-info-title" class="zh-eyebrow zh-play-kopf">Infos</h2>
+                    <div class="zh-play-tabs">
+                        <div class="zh-play-tabliste" role="tablist" aria-label="Infos zum Spiel" data-play-tabs>
+                            <button type="button" id="play-tab-orte" role="tab" aria-selected="true" aria-controls="play-panel-orte">Orte &amp; Zonen</button>
+                            <button type="button" id="play-tab-steuerung" role="tab" aria-selected="false" aria-controls="play-panel-steuerung" tabindex="-1">Steuerung</button>
+                            <button type="button" id="play-tab-hinweise" role="tab" aria-selected="false" aria-controls="play-panel-hinweise" tabindex="-1">Hinweise</button>
                         </div>
-                        <div class="zh-wp-panel">
-                            <h2 class="zh-eyebrow">Was die Farben bedeuten</h2>
-                            <dl class="zh-wp-states">
-                                <div data-state="militaer"><dt><span class="zh-wp-dot" aria-hidden="true"></span>Militär</dt><dd>Das Militär hält diesen Ort, solange er nicht umkämpft oder überrannt ist.</dd></div>
-                                <div data-state="ueberlebende"><dt><span class="zh-wp-dot" aria-hidden="true"></span>Überlebende</dt><dd>Hier sind Spieler oder ihre Basis und kaum Infizierte.</dd></div>
-                                <div data-state="infiziert"><dt><span class="zh-wp-dot" aria-hidden="true"></span>Infiziert</dt><dd>Hier sind viele Infizierte und kein Spieler in der Nähe.</dd></div>
-                                <div data-state="umkaempft"><dt><span class="zh-wp-dot" aria-hidden="true"></span>Umkämpft</dt><dd>Hier wurde in den letzten Minuten gegen Infizierte gekämpft.</dd></div>
-                            </dl>
+                        <div class="zh-play-inhalte">
+                        <div id="play-panel-orte" class="zh-play-tabinhalt" role="tabpanel" aria-labelledby="play-tab-orte" tabindex="0" data-nosnippet>
+                            <div class="zh-gates" data-zh-feature="gates" aria-labelledby="play-gates-title">
+                                <h3 id="play-gates-title" class="zh-eyebrow">Tore des Handelsdistrikts</h3>
+                                <div class="zh-gate" data-gate="north"><span class="zh-gate-row"><span>Nord</span><span data-gate-state></span></span><span class="zh-gate-bar"><span data-gate-fill></span></span><span class="zh-gate-funk" data-gate-funk data-i18n-ignore hidden></span></div>
+                                <div class="zh-gate" data-gate="west"><span class="zh-gate-row"><span>West</span><span data-gate-state></span></span><span class="zh-gate-bar"><span data-gate-fill></span></span><span class="zh-gate-funk" data-gate-funk data-i18n-ignore hidden></span></div>
+                                <div class="zh-gate" data-gate="east"><span class="zh-gate-row"><span>Ost</span><span data-gate-state></span></span><span class="zh-gate-bar"><span data-gate-fill></span></span><span class="zh-gate-funk" data-gate-funk data-i18n-ignore hidden></span></div>
+                                <div class="zh-gate" data-gate="south"><span class="zh-gate-row"><span>Süd</span><span data-gate-state></span></span><span class="zh-gate-bar"><span data-gate-fill></span></span><span class="zh-gate-funk" data-gate-funk data-i18n-ignore hidden></span></div>
+                                <span class="zh-small zh-funk-note" data-lage-example data-i18n-ignore hidden></span>
+                            </div>
+                            <div class="zh-wp-panel">
+                                <h3 id="play-world-places" class="zh-eyebrow">Orte</h3>
+                                <ol class="zh-wp-places" data-world-places data-i18n-ignore aria-labelledby="play-world-places">
+                                    <li data-place="safezone"><span class="zh-wp-name" data-place-name>Safezone</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
+                                    <li data-place="hof_ost"><span class="zh-wp-name" data-place-name>Hof Ost</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
+                                    <li data-place="steinbruch_ost"><span class="zh-wp-name" data-place-name>Steinbruch Ost</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
+                                    <li data-place="altdorf"><span class="zh-wp-name" data-place-name>Altdorf</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
+                                    <li data-place="tankstelle_ost"><span class="zh-wp-name" data-place-name>Tankstelle Ost</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
+                                    <li data-place="konvoi"><span class="zh-wp-name" data-place-name>Ausgebrannter Konvoi</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
+                                    <li data-place="grenzstadt"><span class="zh-wp-name" data-place-name>Grenzstadt</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
+                                    <li data-place="kontrollpunkt_ost"><span class="zh-wp-name" data-place-name>Kontrollpunkt Ost</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
+                                    <li data-place="militaerbasis_ost"><span class="zh-wp-name" data-place-name>Militärbasis Ost</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
+                                    <li data-place="portal_ost"><span class="zh-wp-name" data-place-name>Portal Ost</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
+                                    <li data-place="gefaengnis"><span class="zh-wp-name" data-place-name>Gefängnis</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
+                                    <li data-place="handelsposten_nw"><span class="zh-wp-name" data-place-name>Handelsposten Nordwest</span><span class="zh-wp-state" data-place-state hidden><span class="zh-wp-dot" aria-hidden="true"></span><span data-place-state-text></span></span></li>
+                                </ol>
+                            </div>
+                            <div class="zh-wp-panel">
+                                <h3 class="zh-eyebrow">Was die Farben bedeuten</h3>
+                                <dl class="zh-wp-states">
+                                    <div data-state="militaer"><dt><span class="zh-wp-dot" aria-hidden="true"></span>Militär</dt><dd>Das Militär hält diesen Ort, solange er nicht umkämpft oder überrannt ist.</dd></div>
+                                    <div data-state="ueberlebende"><dt><span class="zh-wp-dot" aria-hidden="true"></span>Überlebende</dt><dd>Hier sind Spieler oder ihre Basis und kaum Infizierte.</dd></div>
+                                    <div data-state="infiziert"><dt><span class="zh-wp-dot" aria-hidden="true"></span>Infiziert</dt><dd>Hier sind viele Infizierte und kein Spieler in der Nähe.</dd></div>
+                                    <div data-state="umkaempft"><dt><span class="zh-wp-dot" aria-hidden="true"></span>Umkämpft</dt><dd>Hier wurde in den letzten Minuten gegen Infizierte gekämpft.</dd></div>
+                                </dl>
+                            </div>
                         </div>
+                        <div id="play-panel-steuerung" class="zh-play-tabinhalt" role="tabpanel" aria-labelledby="play-tab-steuerung" tabindex="0" hidden>
+                            <div class="zh-play-card zh-nur-pc">
+                                <h3 class="zh-eyebrow">Steuerung am PC</h3>
+                                <dl class="zh-keys">
+                                    <div><dt><kbd>W A S D</kbd></dt><dd>Laufen</dd></div>
+                                    <div><dt><kbd>Leertaste</kbd></dt><dd>Springen</dd></div>
+                                    <div><dt><kbd>E</kbd></dt><dd>Durchsuchen</dd></div>
+                                    <div><dt><kbd>I</kbd></dt><dd>Inventar</dd></div>
+                                    <div><dt><kbd>B</kbd></dt><dd>Baumenü</dd></div>
+                                    <div><dt><kbd>M</kbd></dt><dd>Karte</dd></div>
+                                    <div><dt><kbd>G</kbd></dt><dd>Gruppe</dd></div>
+                                    <div><dt><kbd>Shift</kbd></dt><dd>sprinten</dd></div>
+                                    <div><dt><kbd>Alt</kbd></dt><dd>gehen</dd></div>
+                                    <div><dt><kbd>Strg</kbd></dt><dd>schleichen</dd></div>
+                                    <div><dt><kbd>C</kbd></dt><dd>Hocke</dd></div>
+                                    <div><dt><kbd>Mausrad</kbd></dt><dd>gedrückt halten: Ansicht drehen</dd></div>
+                                    <div><dt><kbd>Z</kbd></dt><dd>Norden nach oben</dd></div>
+                                    <div><dt><kbd>F1</kbd></dt><dd>Hilfe und alle Tasten</dd></div>
+                                </dl>
+                            </div>
+                            <div class="zh-play-card zh-nur-handy">
+                                <h3 class="zh-eyebrow">Steuerung am Handy</h3>
+                                <ul class="zh-play-list">
+                                    <li>Rechts am Ring drehst du die Blickrichtung, FEUER in der Mitte greift an.</li>
+                                    <li>Zwei Finger drehen die Ansicht.</li>
+                                    <li>Über MENÜ oben rechts kommst du zu Inventar, Karte und Aufträgen.</li>
+                                    <li>Lange auf einen Spieler tippen öffnet das Spielermenü.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div id="play-panel-hinweise" class="zh-play-tabinhalt" role="tabpanel" aria-labelledby="play-tab-hinweise" tabindex="0" hidden>
+                            <p class="zh-play-alpha">Sofort spielbar · Noch in Entwicklung, Grafik und Inhalt werden stetig verbessert</p>
+                            <div class="zh-play-card">
+                                <h3 class="zh-eyebrow">Steuerung am Handy</h3>
+                                <ul class="zh-play-list">
+                                    <li>Rechts am Ring drehst du die Blickrichtung, FEUER in der Mitte greift an.</li>
+                                    <li>Zwei Finger drehen die Ansicht.</li>
+                                    <li>Über MENÜ oben rechts kommst du zu Inventar, Karte und Aufträgen.</li>
+                                    <li>Lange auf einen Spieler tippen öffnet das Spielermenü.</li>
+                                </ul>
+                            </div>
+                            <div class="zh-play-card">
+                                <h3 class="zh-eyebrow">Als App auf den Startbildschirm</h3>
+                                <ul class="zh-play-list">
+                                    <li>iPhone: In Safari auf Teilen tippen, dann „Zum Home-Bildschirm“.</li>
+                                    <li>Android: In Chrome das Menü öffnen, dann „Zum Startbildschirm hinzufügen“.</li>
+                                </ul>
+                            </div>
+                            <div class="zh-play-card">
+                                <h3 class="zh-eyebrow">Fehler gefunden?</h3>
+                                <p class="zh-copy">Schreib es ins Forum, mit Bild, wenn es geht.</p>
+                                <p><a class="zh-btn zh-btn-dark" href="forum/#category/bugs">Zum Forum</a></p>
+                            </div>
+                        </div>
+                        </div>
+                        <p class="zh-play-app"><span>Auch als App spielbar (PWA)</span> • <a href="#play-tab-hinweise" data-play-tab-open="play-tab-hinweise">Zum Homescreen hinzufügen</a></p>
                     </div>
-                </div>
-            </section>
-            <section class="zh-play-info" aria-label="Hinweise zum Spiel">
-                <div class="zh-panel zh-pad zh-play-card">
-                    <h2 class="zh-eyebrow">Steuerung am PC</h2>
-                    <dl class="zh-keys">
-                        <div><dt><kbd>Shift</kbd></dt><dd>sprinten</dd></div>
-                        <div><dt><kbd>Alt</kbd></dt><dd>gehen</dd></div>
-                        <div><dt><kbd>Strg</kbd></dt><dd>schleichen</dd></div>
-                        <div><dt><kbd>C</kbd></dt><dd>Hocke</dd></div>
-                        <div><dt><kbd>Mausrad</kbd></dt><dd>gedrückt halten: Ansicht drehen</dd></div>
-                        <div><dt><kbd>Z</kbd></dt><dd>Norden nach oben</dd></div>
-                        <div><dt><kbd>F1</kbd></dt><dd>Hilfe und alle Tasten</dd></div>
-                    </dl>
-                </div>
-                <div class="zh-panel zh-pad zh-play-card">
-                    <h2 class="zh-eyebrow">Steuerung am Handy</h2>
-                    <ul class="zh-play-list">
-                        <li>Rechts am Ring drehst du die Blickrichtung, FEUER in der Mitte greift an.</li>
-                        <li>Zwei Finger drehen die Ansicht.</li>
-                        <li>Über MENÜ oben rechts kommst du zu Inventar, Karte und Aufträgen.</li>
-                        <li>Lange auf einen Spieler tippen öffnet das Spielermenü.</li>
-                    </ul>
-                </div>
-                <div class="zh-panel zh-pad zh-play-card">
-                    <h2 class="zh-eyebrow">Als App auf den Startbildschirm</h2>
-                    <ul class="zh-play-list">
-                        <li>iPhone: In Safari auf Teilen tippen, dann „Zum Home-Bildschirm“.</li>
-                        <li>Android: In Chrome das Menü öffnen, dann „Zum Startbildschirm hinzufügen“.</li>
-                    </ul>
-                </div>
-                <div class="zh-panel zh-pad zh-play-card">
-                    <h2 class="zh-eyebrow">Fehler gefunden?</h2>
-                    <p class="zh-copy">Schreib es ins Forum, mit Bild, wenn es geht.</p>
-                    <p><a class="zh-btn zh-btn-dark" href="forum/#category/bugs">Zum Forum</a></p>
                 </div>
             </section>
             <section id="support" class="zh-play-support zh-shop-sec" aria-labelledby="play-shop-title">
@@ -330,6 +364,7 @@
         <script src="assets/js/game-home-hint.js?v=20261102-app2"></script>
         <script src="assets/js/zh-ui.js?v=20261214-lage1"></script>
         <script src="assets/js/zh-ranks.js?v=20261202-kaldraner1"></script>
-        <script src="assets/js/zh-live.js?v=20261214-lage2"></script>
+        <script src="assets/js/zh-live.js?v=20261222-spielseite1"></script>
+        <script src="assets/js/game-tabs.js?v=20261222-spielseite1"></script>
     </body>
 </html>
