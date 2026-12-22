@@ -81,9 +81,10 @@ body.zh-home main.zh-neu .zh-neu-karte h3 { margin: 0 0 6px; font: 700 15.5px/1.
 .zh-neu .zh-neu-bild figcaption strong { color: var(--neu-text); font-weight: 700; }
 .zh-neu .zh-neu-bild figcaption span { color: var(--neu-text); }
 
-/* Roadmap */
-/* Roadmap (19.12.2026): drei Abschnitte nebeneinander, Schon im Spiel, In Arbeit und Geplant */
-.zh-neu .zh-neu-roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+/* Roadmap (22.12.2026): Schon im Spiel über die ganze Breite nach Themen, darunter In Arbeit und Geplant nebeneinander */
+.zh-neu .zh-neu-roadmap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+.zh-neu .zh-neu-phase-breit { grid-column: 1 / -1; }
+.zh-neu .zh-neu-themen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px 20px; }
 .zh-neu .zh-neu-phase { padding: 16px; }
 .zh-neu .zh-neu-status { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .zh-neu .zh-neu-st-ok { background: rgba(56, 183, 120, .16); color: #6ce0a6; }
@@ -105,16 +106,14 @@ body.zh-home main.zh-neu .zh-neu-phase h3 { margin: 0 0 6px; font: 700 14.5px/1.
     .zh-neu .zh-neu-abschnitt { padding: 28px 0; }
     .zh-neu .zh-neu-abschnitt:last-of-type { padding-bottom: 48px; }
     .zh-neu .zh-neu-karten { gap: 12px; }
+    .zh-neu .zh-neu-themen { grid-template-columns: repeat(3, 1fr); }
 }
 /* Erst schmale Handys (hochkant) bekommen eine Spalte; quer und Tablet behalten das Raster wie am PC. */
 @media (max-width: 640px) {
     .zh-neu .zh-neu-karten, .zh-neu .zh-neu-bilder { grid-template-columns: 1fr; }
-    .zh-neu .zh-neu-roadmap { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .zh-neu .zh-neu-roadmap, .zh-neu .zh-neu-themen { grid-template-columns: 1fr; }
+    .zh-neu .zh-neu-roadmap { gap: 10px; }
     .zh-neu .zh-neu-phase { padding: 14px; }
-    /* Schmale Handys: Schon im Spiel über die ganze Breite mit zwei Spalten, darunter In Arbeit und Geplant nebeneinander */
-    .zh-neu .zh-neu-phase:first-child { grid-column: 1 / -1; }
-    .zh-neu .zh-neu-phase:first-child ul { columns: 2; column-gap: 22px; }
-    .zh-neu .zh-neu-phase:first-child li { break-inside: avoid; }
 }
 @media (max-width: 520px) {
     .zh-neu .zh-neu-titel { font-size: clamp(44px, 14vw, 56px); }
