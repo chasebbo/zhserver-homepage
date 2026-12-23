@@ -81,22 +81,24 @@ body.zh-home main.zh-neu .zh-neu-kopf h2 { margin: 0; font: 700 23px/1.25 var(--
 .zh-neu .zh-erwartet button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--neu-muted); font: 600 15px/1.3 var(--zh-text); text-align: left; cursor: pointer; }
 .zh-neu .zh-erwartet button:hover { color: var(--neu-text); }
 .zh-neu .zh-erwartet button:focus-visible { outline: 2px solid var(--neu-accent); outline-offset: 2px; }
-.zh-neu .zh-erwartet-tabs { display: flex; gap: 30px; margin-bottom: 20px; border-bottom: 1px solid var(--neu-border); }
+.zh-neu .zh-erwartet-tabs { display: flex; gap: 30px; margin-bottom: 14px; border-bottom: 1px solid var(--neu-border); }
 .zh-neu .zh-erwartet-tabs button { margin-bottom: -1px; border-bottom: 2px solid transparent; }
 .zh-neu .zh-erwartet-tabs button[aria-selected="true"] { border-bottom-color: var(--neu-accent); color: var(--neu-text); }
 .zh-neu .zh-erwartet-inhalte { display: grid; }
-.zh-neu .zh-erwartet-tab { grid-area: 1 / 1; display: grid; grid-template: 1fr auto / minmax(0, 2fr) minmax(0, 1fr); column-gap: 28px; }
+.zh-neu .zh-erwartet-tab { grid-area: 1 / 1; display: grid; grid-template: auto auto / minmax(0, 2fr) minmax(0, 1fr); align-content: start; column-gap: 28px; }
 .zh-neu .zh-erwartet-eintrag { display: contents; }
 .zh-neu .zh-erwartet [role="tabpanel"][hidden] { visibility: hidden; }
-.zh-neu .zh-erwartet-eintrag img { grid-area: 1 / 1 / 3 / 2; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--neu-surface-2); }
-.zh-neu .zh-erwartet-text { grid-area: 1 / 2; }
+.zh-neu .zh-erwartet-eintrag img { grid-area: 2 / 1; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: var(--neu-surface-2); }
+.zh-neu .zh-erwartet-text { grid-area: 2 / 2; }
 body.zh-home main.zh-neu .zh-erwartet-text h3 { margin: 0 0 8px; font: 700 23px/1.35 var(--zh-text); letter-spacing: 0; text-transform: none; color: var(--neu-text); }
 .zh-neu .zh-erwartet-text p { margin: 0 0 14px; color: #dfe4e0; font-size: 15px; line-height: 1.5; }
 .zh-neu .zh-erwartet-text ul { margin: 0; padding: 0; list-style: none; color: var(--neu-muted); font-size: 13.5px; line-height: 1.4; }
 .zh-neu .zh-erwartet-text li { padding: 9px 0; border-top: 1px solid var(--neu-border); }
-.zh-neu .zh-erwartet-wahl { grid-area: 2 / 2; display: flex; flex-wrap: wrap; column-gap: 16px; }
-.zh-neu .zh-erwartet-wahl button { min-height: 28px; font-size: 13.5px; font-weight: 500; }
-.zh-neu .zh-erwartet-wahl button[aria-selected="true"] { color: var(--neu-accent); }
+/* Einträge als kleine Knöpfe unter den Tabs, im Stil von .zh-neu-btn */
+.zh-neu .zh-erwartet-wahl { grid-area: 1 / 1 / 2 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.zh-neu .zh-erwartet-wahl button { min-height: 34px; padding: 5px 14px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 7px; background: var(--neu-surface-2); color: var(--neu-text); font-size: 13.5px; transition: background .2s, border-color .2s; }
+.zh-neu .zh-erwartet-wahl button:hover { border-color: rgba(255, 255, 255, .36); background: #2d332f; }
+.zh-neu .zh-erwartet-wahl button[aria-selected="true"] { border-color: var(--neu-accent); color: var(--neu-accent); }
 
 /* Roadmap (22.12.2026): Schon im Spiel über die ganze Breite nach Themen, darunter In Arbeit und Geplant nebeneinander */
 .zh-neu .zh-neu-roadmap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
@@ -126,12 +128,10 @@ body.zh-home main.zh-neu .zh-neu-phase h3 { margin: 0 0 6px; font: 700 14.5px/1.
     .zh-neu .zh-erwartet-wahl button { min-height: 44px; }
     .zh-neu .zh-neu-themen { grid-template-columns: repeat(3, 1fr); }
 }
-/* „Was dich erwartet“ untereinander: Bild, Text, Einträge (Handy und Tablet hochkant) */
+/* „Was dich erwartet“ untereinander: Knöpfe, Bild, Text (Handy und Tablet hochkant) */
 @media (max-width: 640px), (max-width: 900px) and (orientation: portrait) {
-    .zh-neu .zh-erwartet-tab { grid-template: auto 1fr auto / minmax(0, 1fr); }
-    .zh-neu .zh-erwartet-eintrag img { grid-area: 1 / 1; }
-    .zh-neu .zh-erwartet-text { grid-area: 2 / 1; padding: 16px 0 8px; }
-    .zh-neu .zh-erwartet-wahl { grid-area: 3 / 1; }
+    .zh-neu .zh-erwartet-tab { grid-template: auto auto auto / minmax(0, 1fr); }
+    .zh-neu .zh-erwartet-text { grid-area: 3 / 1; padding: 16px 0 8px; }
 }
 /* Erst schmale Handys (hochkant) bekommen eine Spalte; quer und Tablet behalten das Raster wie am PC. */
 @media (max-width: 640px) {

@@ -54,7 +54,7 @@
     <link rel="stylesheet" href="assets/css/zh-2026.css?v=20261216-since1">
     <link rel="stylesheet" href="assets/css/zh-pages.css?v=20261222-spielseite1">
     <link rel="stylesheet" href="assets/css/zh-kopf.css?v=20261122-stimmig1">
-    <link rel="stylesheet" href="assets/css/zh-start.css?v=20261223-bilder1">
+    <link rel="stylesheet" href="assets/css/zh-start.css?v=20261223-knoepfe1">
     <script>
         // Abschnitte der früheren Startseite liegen jetzt im Archiv: alte Links und Anker weiterleiten.
         (function () {
@@ -158,6 +158,11 @@
         </div>
         <div class="zh-erwartet-inhalte">
             <div id="erwartet-instanzen-inhalt" class="zh-erwartet-tab" role="tabpanel" aria-labelledby="erwartet-instanzen">
+                <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
+                    <button type="button" id="erwartet-k-keller" role="tab" aria-selected="true" aria-controls="erwartet-e-keller">Keller</button>
+                    <button type="button" id="erwartet-k-kaldrais" role="tab" aria-selected="false" aria-controls="erwartet-e-kaldrais" tabindex="-1">Kaldrais</button>
+                    <button type="button" id="erwartet-k-hallenbad" role="tab" aria-selected="false" aria-controls="erwartet-e-hallenbad" tabindex="-1">Das alte Hallenbad</button>
+                </div>
                 <div id="erwartet-e-keller" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-keller">
                     <img src="assets/images/gameplay/erwartet/keller-kampf-640.webp" srcset="assets/images/gameplay/erwartet/keller-kampf-640.webp 640w, assets/images/gameplay/erwartet/keller-kampf-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Kampf im Keller unter dem Gefängnis" decoding="async">
                     <div class="zh-erwartet-text">
@@ -193,13 +198,14 @@
                         </ul>
                     </div>
                 </div>
-                <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
-                    <button type="button" id="erwartet-k-keller" role="tab" aria-selected="true" aria-controls="erwartet-e-keller">Keller</button>
-                    <button type="button" id="erwartet-k-kaldrais" role="tab" aria-selected="false" aria-controls="erwartet-e-kaldrais" tabindex="-1">Kaldrais</button>
-                    <button type="button" id="erwartet-k-hallenbad" role="tab" aria-selected="false" aria-controls="erwartet-e-hallenbad" tabindex="-1">Das alte Hallenbad</button>
-                </div>
             </div>
             <div id="erwartet-gegner-inhalt" class="zh-erwartet-tab" role="tabpanel" aria-labelledby="erwartet-gegner" hidden>
+                <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
+                    <button type="button" id="erwartet-k-horde" role="tab" aria-selected="true" aria-controls="erwartet-e-horde">Horde</button>
+                    <button type="button" id="erwartet-k-kaldraier" role="tab" aria-selected="false" aria-controls="erwartet-e-kaldraier" tabindex="-1">Kaldraier</button>
+                    <button type="button" id="erwartet-k-waerter" role="tab" aria-selected="false" aria-controls="erwartet-e-waerter" tabindex="-1">Wärter</button>
+                    <button type="button" id="erwartet-k-kachelgreifer" role="tab" aria-selected="false" aria-controls="erwartet-e-kachelgreifer" tabindex="-1">Kachelgreifer</button>
+                </div>
                 <div id="erwartet-e-horde" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-horde">
                     <img data-src="assets/images/gameplay/erwartet/horde-640.webp" data-srcset="assets/images/gameplay/erwartet/horde-640.webp 640w, assets/images/gameplay/erwartet/horde-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Drei Überlebende schießen auf eine Horde Zombies" decoding="async">
                     <div class="zh-erwartet-text">
@@ -247,14 +253,14 @@
                         </ul>
                     </div>
                 </div>
-                <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
-                    <button type="button" id="erwartet-k-horde" role="tab" aria-selected="true" aria-controls="erwartet-e-horde">Horde</button>
-                    <button type="button" id="erwartet-k-kaldraier" role="tab" aria-selected="false" aria-controls="erwartet-e-kaldraier" tabindex="-1">Kaldraier</button>
-                    <button type="button" id="erwartet-k-waerter" role="tab" aria-selected="false" aria-controls="erwartet-e-waerter" tabindex="-1">Wärter</button>
-                    <button type="button" id="erwartet-k-kachelgreifer" role="tab" aria-selected="false" aria-controls="erwartet-e-kachelgreifer" tabindex="-1">Kachelgreifer</button>
-                </div>
             </div>
             <div id="erwartet-ausruestung-inhalt" class="zh-erwartet-tab" role="tabpanel" aria-labelledby="erwartet-ausruestung" hidden>
+                <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
+                    <button type="button" id="erwartet-k-ritter" role="tab" aria-selected="true" aria-controls="erwartet-e-ritter">Ritter</button>
+                    <button type="button" id="erwartet-k-schutzwesten" role="tab" aria-selected="false" aria-controls="erwartet-e-schutzwesten" tabindex="-1">Schutzwesten</button>
+                    <button type="button" id="erwartet-k-schwerter-schilde" role="tab" aria-selected="false" aria-controls="erwartet-e-schwerter-schilde" tabindex="-1">Schwerter und Schilde</button>
+                    <button type="button" id="erwartet-k-gewehre" role="tab" aria-selected="false" aria-controls="erwartet-e-gewehre" tabindex="-1">Gewehre</button>
+                </div>
                 <div id="erwartet-e-ritter" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-ritter">
                     <img data-src="assets/images/gameplay/erwartet/ritter-640.webp" data-srcset="assets/images/gameplay/erwartet/ritter-640.webp 640w, assets/images/gameplay/erwartet/ritter-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Ein Spieler in Ritterrüstung kämpft gegen Zombies" decoding="async">
                     <div class="zh-erwartet-text">
@@ -302,14 +308,16 @@
                         </ul>
                     </div>
                 </div>
-                <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
-                    <button type="button" id="erwartet-k-ritter" role="tab" aria-selected="true" aria-controls="erwartet-e-ritter">Ritter</button>
-                    <button type="button" id="erwartet-k-schutzwesten" role="tab" aria-selected="false" aria-controls="erwartet-e-schutzwesten" tabindex="-1">Schutzwesten</button>
-                    <button type="button" id="erwartet-k-schwerter-schilde" role="tab" aria-selected="false" aria-controls="erwartet-e-schwerter-schilde" tabindex="-1">Schwerter und Schilde</button>
-                    <button type="button" id="erwartet-k-gewehre" role="tab" aria-selected="false" aria-controls="erwartet-e-gewehre" tabindex="-1">Gewehre</button>
-                </div>
             </div>
             <div id="erwartet-welt-inhalt" class="zh-erwartet-tab" role="tabpanel" aria-labelledby="erwartet-welt" hidden>
+                <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
+                    <button type="button" id="erwartet-k-welt" role="tab" aria-selected="true" aria-controls="erwartet-e-welt">Welt mit U-Bahn</button>
+                    <button type="button" id="erwartet-k-basis" role="tab" aria-selected="false" aria-controls="erwartet-e-basis" tabindex="-1">Basis</button>
+                    <button type="button" id="erwartet-k-handel" role="tab" aria-selected="false" aria-controls="erwartet-e-handel" tabindex="-1">Handel</button>
+                    <button type="button" id="erwartet-k-hafen" role="tab" aria-selected="false" aria-controls="erwartet-e-hafen" tabindex="-1">Hafen</button>
+                    <button type="button" id="erwartet-k-hund" role="tab" aria-selected="false" aria-controls="erwartet-e-hund" tabindex="-1">Hund</button>
+                    <button type="button" id="erwartet-k-emotes" role="tab" aria-selected="false" aria-controls="erwartet-e-emotes" tabindex="-1">Emotes</button>
+                </div>
                 <div id="erwartet-e-welt" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-welt">
                     <img data-src="assets/images/gameplay/erwartet/welt-bahnsteig-640.webp" data-srcset="assets/images/gameplay/erwartet/welt-bahnsteig-640.webp 640w, assets/images/gameplay/erwartet/welt-bahnsteig-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Überlebende steigen am Bahnsteig in die U-Bahn" decoding="async">
                     <div class="zh-erwartet-text">
@@ -380,14 +388,6 @@
                             <li>Wer stört, den schaltest du im Spielermenü stumm</li>
                         </ul>
                     </div>
-                </div>
-                <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
-                    <button type="button" id="erwartet-k-welt" role="tab" aria-selected="true" aria-controls="erwartet-e-welt">Welt mit U-Bahn</button>
-                    <button type="button" id="erwartet-k-basis" role="tab" aria-selected="false" aria-controls="erwartet-e-basis" tabindex="-1">Basis</button>
-                    <button type="button" id="erwartet-k-handel" role="tab" aria-selected="false" aria-controls="erwartet-e-handel" tabindex="-1">Handel</button>
-                    <button type="button" id="erwartet-k-hafen" role="tab" aria-selected="false" aria-controls="erwartet-e-hafen" tabindex="-1">Hafen</button>
-                    <button type="button" id="erwartet-k-hund" role="tab" aria-selected="false" aria-controls="erwartet-e-hund" tabindex="-1">Hund</button>
-                    <button type="button" id="erwartet-k-emotes" role="tab" aria-selected="false" aria-controls="erwartet-e-emotes" tabindex="-1">Emotes</button>
                 </div>
             </div>
         </div>
