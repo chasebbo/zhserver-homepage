@@ -61,6 +61,19 @@ body.zh-home main.zh-neu {
 body.zh-home main.zh-neu .zh-neu-kopf h2 { margin: 0; font: 700 23px/1.25 var(--zh-text); letter-spacing: .01em; color: var(--neu-text); text-transform: none; }
 .zh-neu .zh-neu-kopf p { margin: 0; color: var(--neu-muted); font-size: 12.5px; }
 
+/* Statistik-Leiste nur auf der Startseite kleiner und ruhiger (23.12.2026); die Spielseite behält die Werte aus zh-pages.css */
+.zh-2026.zh-home .zh-statistik { padding: 10px 0 12px; }
+.zh-2026.zh-home .zh-statistik .zh-eyebrow { font-size: 11px; color: #b39a63; }
+.zh-2026.zh-home .zh-statistik-zaehler { margin-top: 8px; }
+.zh-2026.zh-home .zh-statistik-zahl { gap: 14px; }
+.zh-2026.zh-home .zh-statistik-zahl .zh-zombie-number { font-size: 26px; color: #cbbd99; }
+.zh-2026.zh-home .zh-statistik-text { gap: 0; font-size: 14px; }
+.zh-2026.zh-home .zh-statistik-text small { font-size: 12px; }
+@media (max-width: 640px) {
+    .zh-2026.zh-home .zh-statistik { padding-bottom: 4px; }
+    .zh-2026.zh-home .zh-statistik-zaehler { margin-top: 4px; }
+    .zh-2026.zh-home .zh-statistik-zahl { padding: 8px 0; }
+}
 /* „Was dich erwartet“ (22.12.2026): vier Tabs, darin ein Eintrag mit Bild und Text. Alle Tabs und Einträge liegen im selben
    Rasterfeld, die unsichtbaren halten die Höhe. So springt die Seite beim Wechseln nicht. */
 .zh-neu .zh-erwartet { padding-bottom: 26px; border-bottom: 1px solid var(--neu-border); }
