@@ -26,6 +26,7 @@
       "safezones": "Handelsdistrikt",
       "fahrzeuge": "Fahrzeuge",
       "gebaeude_staedte": "Gebäude & Städte",
+      "tiere_gegner": "Tiere & Gegner",
       "waffen": "Waffen",
       "werkzeuge": "Werkzeuge",
       "schutz": "Rüstung & Schutz",
@@ -88,6 +89,10 @@
         {
           "id": "gebaeude_staedte",
           "label": "Gebäude & Städte"
+        },
+        {
+          "id": "tiere_gegner",
+          "label": "Tiere & Gegner"
         }
       ],
       "ausruestung": [
@@ -1942,6 +1947,44 @@
       "presentation": {
         "availability": "available",
         "role": "player_build"
+      }
+    },
+    {
+      "id": "build_dog_house_01",
+      "name": "Hundehütte und Futternapf",
+      "category": "bausystem",
+      "subcategory": "versorgung",
+      "visual_id": "build_dog_house_01",
+      "image": "assets/images/wiki/spiel-v134-36/hundehuette.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-dog",
+      "icon_color": "",
+      "description": "Eine Hütte und ein Napf für deinen Hund. Ist Futter im Napf, frisst er selbst daraus, wenn er Hunger hat.",
+      "usage": "Baumenü (B)",
+      "status": "IM SPIEL",
+      "tags": [
+        "Hund",
+        "Bauen",
+        "Holz"
+      ],
+      "stats": [
+        {
+          "label": "Hundehütte",
+          "value": "8 Holz und 4 Nägel"
+        },
+        {
+          "label": "Napf",
+          "value": "1 Metall"
+        }
+      ],
+      "stats_title": "Kosten",
+      "presentation": {
+        "availability": "available",
+        "role": "player_build",
+        "related_entries": [
+          "animal_dog_01"
+        ]
       }
     },
     {
@@ -4780,7 +4823,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-crosshairs",
       "icon_color": "",
-      "description": "Das stärkste Scharfschützengewehr im Spiel. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
+      "description": "Ein sehr starkes Scharfschützengewehr. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
       "usage": "Scharfschützengewehr",
       "status": "IM SPIEL",
       "tags": [
@@ -6818,7 +6861,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-person-swimming",
       "icon_color": "",
-      "description": "Eine Instanz unter dem Freibad Ost. Du kommst hinein, wenn du im Freibad vom hohen Sprungturm springst. Unten warten Rätsel, der Bademeister und der Kachelgreifer. Wer im Freibad stirbt, kann im Erste-Hilfe-Haus am Freibad aufwachen. Erst wenn du den Kachelgreifer besiegt hast, kannst du beim Spezialhändler neben dem Schmied kaufen.",
+      "description": "Eine Instanz unter dem Freibad Ost. Du kommst hinein, wenn du im Freibad vom hohen Sprungturm springst. Unten warten Rätsel, der Bademeister und der Kachelgreifer. Im Startbecken kommst du jederzeit zurück zum Sprungturm. Wer im Freibad stirbt, kann im Erste-Hilfe-Haus am Freibad aufwachen. Erst wenn du den Kachelgreifer besiegt hast, kannst du beim Spezialhändler neben dem Schmied kaufen.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -6831,6 +6874,10 @@
         {
           "label": "Eingang",
           "value": "hoher Sprungturm im Freibad Ost"
+        },
+        {
+          "label": "Zurück",
+          "value": "jederzeit im Startbecken, du kommst wieder am Sprungturm an"
         },
         {
           "label": "Gegner",
@@ -6857,14 +6904,55 @@
       }
     },
     {
+      "id": "world_old_subway_01",
+      "name": "Alte U-Bahn",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_old_subway_01",
+      "image": "",
+      "previous_image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-train-subway",
+      "icon_color": "",
+      "description": "Eine Instanz unter dem Alten Bahnhof. Durch die Stahltür im Bahnhof geht es hinunter. Unten wartet der Streckenwärter.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Alter Bahnhof",
+        "Instanz",
+        "Gegner"
+      ],
+      "stats": [
+        {
+          "label": "Eingang",
+          "value": "Stahltür im Alten Bahnhof"
+        },
+        {
+          "label": "Gegner",
+          "value": "Streckenwärter"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_pool_instance_01",
+          "world_kaldrais_01",
+          "world_prison_cellar_01"
+        ]
+      }
+    },
+    {
       "id": "world_pool_east_01",
       "name": "Freibad Ost",
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_pool_east_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-36/freibad_ost.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-water",
       "icon_color": "",
       "description": "Im Osten liegt das Freibad mit Becken, hohem Sprungturm, Kasse, Umkleide, Kiosk und einem Erste-Hilfe-Haus. Alle Häuser kannst du betreten. Wer im Freibad stirbt, kann im Erste-Hilfe-Haus aufwachen. Vom hohen Sprungturm kommst du in die Instanz „Das alte Hallenbad“. Das Freibad steht mit Namen auf der Karte, und die Funkerin schickt dich jede Woche hierher.",
@@ -6892,9 +6980,9 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_steelworks_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-36/altes_stahlwerk.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-industry",
       "icon_color": "",
       "description": "Hinter der Ostroute stehen Hochofen, Hallen und Förderturm. Die Hallen kannst du betreten, drinnen gibt es Beute. Hier und an der Ostroute sind Säure-Zombies unterwegs, Spucker und Platzer. Ihre Säure bleibt eine Weile als Pfütze liegen. Das Stahlwerk steht mit Namen auf der Karte, und die Funkerin schickt dich jede Woche hierher.",
@@ -6952,9 +7040,9 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_castle_ruin_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-36/burgruine.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-chess-rook",
       "icon_color": "",
       "description": "Auf einem Hügel nördlich der Weststadt steht eine Burgruine. Ein Weg führt hinauf zu Burghof und Bergfried, dort gibt es Beute. Pass auf, sie ist nicht leer. Die Burgruine steht mit Namen auf der Karte, und die Funkerin schickt dich jede Woche hierher.",
@@ -6982,9 +7070,9 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_tank_workshop_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-36/panzerwerkstatt.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-screwdriver-wrench",
       "icon_color": "",
       "description": "Eine Werkstatt mit Grube und Kran. Ein Schweißer arbeitet dort an einem Panzer.",
@@ -7008,9 +7096,9 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_forest_hut_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-36/waldhuette.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-tree",
       "icon_color": "",
       "description": "Vor dem Nordtor steht eine kleine Hütte zwischen den Bäumen.",
@@ -7027,6 +7115,229 @@
         "availability": "available",
         "role": "world_reference",
         "related_entries": []
+      }
+    },
+    {
+      "id": "world_house_cellar_01",
+      "name": "Keller in Häusern",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_house_cellar_01",
+      "image": "assets/images/wiki/spiel-v134-36/hauskeller.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-stairs",
+      "icon_color": "",
+      "description": "Fünf Häuser haben einen Keller mit Vorräten. Draußen an der Hauswand ist eine schräge Luke, davor steigst du mit E hinab. In den Regalen und Kisten liegt vor allem Essen. Unten können Zombies stehen.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Keller",
+        "Beute"
+      ],
+      "stats": [
+        {
+          "label": "Wo",
+          "value": "Hof Brandt, Gasthof Linde, je ein Wohnhaus in Nordheim und Weststadt, ein Hof im Norden"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": []
+      }
+    },
+    {
+      "id": "world_north_sawmill_01",
+      "name": "Sägewerk",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_north_sawmill_01",
+      "image": "assets/images/wiki/spiel-v134-36/saegewerk.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-tree",
+      "icon_color": "",
+      "description": "Im Norden hinter dem Nordtor liegt ein Sägewerk mit drei Hallen, Holzstapeln und einem Wohnhaus.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Norden"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": []
+      }
+    },
+    {
+      "id": "world_mountain_village_01",
+      "name": "Bergdorf",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_mountain_village_01",
+      "image": "assets/images/wiki/spiel-v134-36/bergdorf.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-church",
+      "icon_color": "",
+      "description": "Im Norden hinter dem Nordtor liegt ein Bergdorf mit Kirche, Höfen und einem Dorfplatz mit Brunnen. Von hier führt ein Weg weiter zur Alm.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Norden",
+        "Dorf"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_alm_01"
+        ]
+      }
+    },
+    {
+      "id": "world_alm_01",
+      "name": "Alm",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_alm_01",
+      "image": "assets/images/wiki/spiel-v134-36/alm.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-mountain",
+      "icon_color": "",
+      "description": "Hinter dem Bergdorf steht die Alm: ein Wohnhaus und ein Stall mit Hof und Zaun. Du kommst über den Fahrweg vom Bergdorf hin.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Norden"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_mountain_village_01"
+        ]
+      }
+    },
+    {
+      "id": "world_quarry_north_01",
+      "name": "Steinbruch Nord",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_quarry_north_01",
+      "image": "assets/images/wiki/spiel-v134-36/steinbruch_nord.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-mountain",
+      "icon_color": "",
+      "description": "Im Norden hinter dem Nordtor liegt ein Steinbruch mit hoher Felswand. Daneben stehen auf dem Betriebshof eine Halle, eine Garage und ein Büro.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Norden"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_quarry_east_01"
+        ]
+      }
+    },
+    {
+      "id": "world_mountain_lake_01",
+      "name": "Bergsee",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_mountain_lake_01",
+      "image": "assets/images/wiki/spiel-v134-36/bergsee.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-water",
+      "icon_color": "",
+      "description": "Ein großer See im Norden hinter dem Nordtor.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Norden",
+        "Wasser"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": []
+      }
+    },
+    {
+      "id": "world_black_market_01",
+      "name": "Schwarzmarkt",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_black_market_01",
+      "image": "assets/images/wiki/spiel-v134-36/schwarzmarkt.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-store",
+      "icon_color": "",
+      "description": "Der Händler steht in der Grenzstadt im Hof neben dem Baumarkt. Er verkauft dir erst etwas, wenn die Händler dir vertrauen. Jeden Montag liegt andere Ware auf dem Tisch. Nur hier gibt es Kaldraier-Klinge, Kaldraier-Speer, Granatwerfer, Schweres Scharfschützengewehr und Handgranaten. Für die Kaldraier-Waffen will er Klauen von Kaldraiern.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Grenzstadt",
+        "Händler"
+      ],
+      "stats": [
+        {
+          "label": "Zugang",
+          "value": "ab 250 Ruf bei den Händlern"
+        },
+        {
+          "label": "Jeder Kauf",
+          "value": "kostet 5 Ruf bei der ZH-Sicherheit"
+        },
+        {
+          "label": "Handgranate",
+          "value": "90 Münzen, höchstens 6 je Woche"
+        },
+        {
+          "label": "Werfergranaten",
+          "value": "330 Münzen für 3 Stück"
+        },
+        {
+          "label": "12,7 Munition",
+          "value": "120 Münzen für 5 Schuss"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "weapon_kaldraier_blade_01",
+          "weapon_kaldraier_spear_01",
+          "weapon_grenade_launcher_01",
+          "rifle_heavy_sniper_01"
+        ]
       }
     },
     {
@@ -7067,9 +7378,9 @@
       "category": "bausystem",
       "subcategory": "abwehr",
       "visual_id": "build_kaldrais_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-36/kaldrais_baumenue.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-trowel-bricks",
       "icon_color": "",
       "description": "In Kaldrais baust du nicht mit Holz oder Metall, sondern mit Kaldraissplittern. Mit B öffnest du das Baumenü und wählst mit der Ziffer oder durch Tippen. Esc schließt es.",
@@ -7087,7 +7398,7 @@
         },
         {
           "label": "Soldat rufen",
-          "value": "20 Splitter, kommt durchs Portal und hält die Sandsäcke"
+          "value": "20 Splitter, kommt durchs Portal und hilft dir"
         },
         {
           "label": "Betonsperre",
@@ -7125,9 +7436,9 @@
       "category": "ausruestung",
       "subcategory": "schutz",
       "visual_id": "armor_acid_suit_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-36/saeure_schutzanzug.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
       "description": "Mit dem Anzug nimmst du weniger Säureschaden. Im Wasser bist du nicht langsamer, und du hältst den Atem länger an. Gut gegen Spucker und Platzer an der Ostroute und im Alten Stahlwerk.",
@@ -7154,9 +7465,9 @@
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "weapon_air_harpoon_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-36/druckluft_harpune.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
       "description": "Leise und stark gegen Bosse. Ein Treffer hält Zombies kurz fest. Die Bolzen kannst du oft wieder aufsammeln.",
@@ -7174,6 +7485,210 @@
         "role": "item",
         "related_entries": [
           "world_pool_instance_01"
+        ]
+      }
+    },
+    {
+      "id": "weapon_kaldraier_blade_01",
+      "name": "Kaldraier-Klinge",
+      "category": "ausruestung",
+      "subcategory": "waffen",
+      "visual_id": "weapon_kaldraier_blade_01",
+      "image": "assets/images/wiki/spiel-v134-36/kaldraier_klinge.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-khanda",
+      "icon_color": "",
+      "description": "Eine Klinge der Kaldraier. Es gibt sie nur beim Schwarzmarkt in der Grenzstadt.",
+      "usage": "Waffe",
+      "status": "IM SPIEL",
+      "tags": [
+        "Nahkampf",
+        "Schwarzmarkt"
+      ],
+      "stats": [
+        {
+          "label": "Schaden gegen Zombies",
+          "value": "120"
+        },
+        {
+          "label": "Schaden gegen Spieler",
+          "value": "52"
+        },
+        {
+          "label": "Pause zwischen Angriffen",
+          "value": "0,85 s, gegen Zombies 0,34 s"
+        },
+        {
+          "label": "Reichweite",
+          "value": "2,4 m"
+        },
+        {
+          "label": "Preis",
+          "value": "3500 Münzen und 8 Kaldraierklauen"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item",
+        "related_entries": [
+          "world_black_market_01"
+        ]
+      }
+    },
+    {
+      "id": "weapon_kaldraier_spear_01",
+      "name": "Kaldraier-Speer",
+      "category": "ausruestung",
+      "subcategory": "waffen",
+      "visual_id": "weapon_kaldraier_spear_01",
+      "image": "assets/images/wiki/spiel-v134-36/kaldraier_speer.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-khanda",
+      "icon_color": "",
+      "description": "Ein langer Speer der Kaldraier. Es gibt ihn nur beim Schwarzmarkt in der Grenzstadt.",
+      "usage": "Waffe",
+      "status": "IM SPIEL",
+      "tags": [
+        "Nahkampf",
+        "Schwarzmarkt"
+      ],
+      "stats": [
+        {
+          "label": "Schaden gegen Zombies",
+          "value": "110"
+        },
+        {
+          "label": "Schaden gegen Spieler",
+          "value": "48"
+        },
+        {
+          "label": "Pause zwischen Angriffen",
+          "value": "1,0 s, gegen Zombies 0,42 s"
+        },
+        {
+          "label": "Reichweite",
+          "value": "3,5 m"
+        },
+        {
+          "label": "Preis",
+          "value": "3000 Münzen und 6 Kaldraierklauen"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item",
+        "related_entries": [
+          "world_black_market_01"
+        ]
+      }
+    },
+    {
+      "id": "weapon_grenade_launcher_01",
+      "name": "Granatwerfer",
+      "category": "ausruestung",
+      "subcategory": "waffen",
+      "visual_id": "weapon_grenade_launcher_01",
+      "image": "assets/images/wiki/spiel-v134-36/granatwerfer.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-bomb",
+      "icon_color": "",
+      "description": "Verschießt Werfergranaten. Sie treffen alles in der Nähe, auch dich. Es gibt ihn nur beim Schwarzmarkt in der Grenzstadt. Im Handelsdistrikt darfst du ihn nicht benutzen.",
+      "usage": "Waffe",
+      "status": "IM SPIEL",
+      "tags": [
+        "Granaten",
+        "Schwarzmarkt"
+      ],
+      "stats": [
+        {
+          "label": "Schaden",
+          "value": "190 in der Mitte, am Rand 48"
+        },
+        {
+          "label": "Umkreis",
+          "value": "4,2 m"
+        },
+        {
+          "label": "Reichweite",
+          "value": "5 bis 45 m"
+        },
+        {
+          "label": "Magazin",
+          "value": "1 Schuss, Nachladen 2,6 s"
+        },
+        {
+          "label": "Munition",
+          "value": "Werfergranate"
+        },
+        {
+          "label": "Preis",
+          "value": "6500 Münzen"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item",
+        "related_entries": [
+          "world_black_market_01"
+        ]
+      }
+    },
+    {
+      "id": "rifle_heavy_sniper_01",
+      "name": "Schweres Scharfschützengewehr",
+      "category": "ausruestung",
+      "subcategory": "waffen",
+      "visual_id": "rifle_heavy_sniper_01",
+      "image": "assets/images/wiki/spiel-v134-36/schweres_scharfschuetzengewehr.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-crosshairs",
+      "icon_color": "",
+      "description": "Schießt weiter und trifft härter als jedes andere Gewehr. Es gibt es nur beim Schwarzmarkt in der Grenzstadt.",
+      "usage": "Scharfschützengewehr",
+      "status": "IM SPIEL",
+      "tags": [
+        "Scharfschützengewehr",
+        "Schwarzmarkt"
+      ],
+      "stats": [
+        {
+          "label": "Schaden",
+          "value": "180"
+        },
+        {
+          "label": "Pause zwischen Angriffen",
+          "value": "1,5 s"
+        },
+        {
+          "label": "Reichweite",
+          "value": "35 m"
+        },
+        {
+          "label": "Magazin",
+          "value": "5 Schuss, Nachladen 3,6 s"
+        },
+        {
+          "label": "Munition",
+          "value": "12,7 Munition"
+        },
+        {
+          "label": "Preis",
+          "value": "9000 Münzen"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item",
+        "related_entries": [
+          "world_black_market_01"
         ]
       }
     },
@@ -7274,6 +7789,177 @@
         "related_entries": [
           "world_adminbase_central_01",
           "world_military_base_east_01"
+        ]
+      }
+    },
+    {
+      "id": "world_helicopter_01",
+      "name": "Hubschrauber",
+      "category": "welt",
+      "subcategory": "fahrzeuge",
+      "visual_id": "world_helicopter_01",
+      "image": "assets/images/wiki/spiel-v134-36/hubschrauber.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-helicopter",
+      "icon_color": "",
+      "description": "Im Handelsdistrikt steht ein Hubschrauber, der Pilot wartet daneben. Ab dem Rang Feldwebel fliegt er dich kostenlos zu fünf Landeplätzen. Von dort holt er dich ab, wenn du ihn am Funkgerät rufst.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Fahrzeuge",
+        "Handelsdistrikt"
+      ],
+      "stats": [
+        {
+          "label": "Mitfliegen",
+          "value": "ab Feldwebel, das sind 500 Ruf beim Militär"
+        },
+        {
+          "label": "Ziele",
+          "value": "Fliegerhorst Westheide, Militärbasis Ost, Nordlager, Hafen und Gefängnis"
+        },
+        {
+          "label": "Hinflug",
+          "value": "kostenlos"
+        },
+        {
+          "label": "Abholen lassen",
+          "value": "150 Münzen, dafür brauchst du keinen Rang"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_adminbase_central_01",
+          "world_airfield_west_01",
+          "world_military_base_east_01",
+          "world_north_camp_01",
+          "world_harbour_01",
+          "world_prison_01"
+        ]
+      }
+    },
+    {
+      "id": "animal_dog_01",
+      "name": "Hund",
+      "category": "welt",
+      "subcategory": "tiere_gegner",
+      "visual_id": "animal_dog_01",
+      "image": "assets/images/wiki/spiel-v134-36/hund_rassen.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-dog",
+      "icon_color": "",
+      "description": "Draußen laufen Streuner herum. Geh langsam auf sie zu, wer rennt, vertreibt sie. Mit Futter und Geduld gehört einer dir. Er folgt dir, warnt vor Zombies und kämpft mit, und du gibst ihm einen Namen.",
+      "usage": "Begleiter",
+      "status": "IM SPIEL",
+      "tags": [
+        "Hund",
+        "Begleiter"
+      ],
+      "stats": [
+        {
+          "label": "Rassen",
+          "value": "Schäferhund, Mischling, Labrador (hell oder schwarz) und Rottweiler"
+        },
+        {
+          "label": "Futter",
+          "value": "Konserven, Fisch oder Fleisch, Gemüse mag er nicht"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "build_dog_house_01"
+        ]
+      }
+    },
+    {
+      "id": "animal_game_01",
+      "name": "Rehe, Hasen und Wildschweine",
+      "category": "welt",
+      "subcategory": "tiere_gegner",
+      "visual_id": "animal_game_01",
+      "image": "assets/images/wiki/spiel-v134-36/wildtiere.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-paw",
+      "icon_color": "",
+      "description": "Rehe, Hasen und Wildschweine laufen durch die Wälder. Rehe und Hasen fliehen, wenn du zu nah kommst oder Lärm machst. Geduckt kommst du näher heran. Wildschweine wehren sich. Erlegte Tiere zerlegst du mit dem Kampfmesser. Das Fleisch brätst du am Feuer, das Fell kaufen die Händler.",
+      "usage": "Jagen",
+      "status": "IM SPIEL",
+      "tags": [
+        "Jagen",
+        "Tiere",
+        "Wald"
+      ],
+      "stats": [
+        {
+          "label": "Reh",
+          "value": "60 Leben, 3 Wildfleisch und 2 Felle"
+        },
+        {
+          "label": "Hase",
+          "value": "20 Leben, 1 Wildfleisch und 1 Fell"
+        },
+        {
+          "label": "Wildschwein",
+          "value": "170 Leben, 5 Wildfleisch und 3 Felle, 18 Schaden je Stoß"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "melee_knife_survival_01"
+        ]
+      }
+    },
+    {
+      "id": "enemy_gluttraeger_01",
+      "name": "Glutträger",
+      "category": "welt",
+      "subcategory": "tiere_gegner",
+      "visual_id": "enemy_gluttraeger_01",
+      "image": "assets/images/wiki/spiel-v134-36/gluttraeger.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-fire",
+      "icon_color": "",
+      "description": "Ein langsames Monster aus Kaldrais, das von vorn viel aushält. Selten taucht es auch draußen auf, weit weg vom Handelsdistrikt. Halte Abstand, wenn es sich aufbäumt: Dann platzt es und trifft alles in der Nähe.",
+      "usage": "Gegner",
+      "status": "IM SPIEL",
+      "tags": [
+        "Gegner",
+        "Kaldrais"
+      ],
+      "stats": [
+        {
+          "label": "Leben",
+          "value": "900"
+        },
+        {
+          "label": "Schlag",
+          "value": "32 Schaden"
+        },
+        {
+          "label": "Platzen",
+          "value": "bis zu 45 Schaden im Umkreis von 3 m"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_kaldrais_01"
         ]
       }
     },
