@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "2026-12-14 Stand Alpha 0.3.1",
-    "purpose": "Spieler-Wiki für Zombiehölle Survival. Werte aus dem Spiel, Stand Alpha 0.3.1.",
+    "version": "2026-12-24 Stand Alpha 0.4.0",
+    "purpose": "Spieler-Wiki für Zombiehölle Survival. Werte aus dem Spiel, Stand Alpha 0.4.0.",
     "image_statuses": [
       "FINAL",
       "ENTWURF",
@@ -8276,43 +8276,84 @@
       "category": "spieler",
       "subcategory": "charakter",
       "visual_id": "ui_fertigkeiten_01",
-      "image": "assets/images/wiki/spiel-v134-30/ui_fertigkeiten_01.webp",
+      "image": "",
       "previous_image": "",
-      "image_status": "FINAL",
-      "icon": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-star",
       "icon_color": "",
-      "description": "Ab Stufe 2 bekommst du je Stufe einen Fertigkeitspunkt. Die Punkte verteilst du mit dem Plus auf zehn Fertigkeiten in vier Gruppen: Kampf, Überleben, Handwerk und Bauen, Bewegung. Jede Fertigkeit nimmt bis zu 5 Punkte, die Wirkung gilt je Punkt. Ausgegraute Fertigkeiten sind noch in Entwicklung. Mit Zurücksetzen holst du deine Punkte zurück.",
+      "description": "Ab Stufe 2 bekommst du je Stufe zwei Punkte. Dazu gibt es Punkte für abgeschlossene Auftragsfolgen und für Wellen in Kaldrais. Mit J öffnest du das Fenster und verteilst sie auf 58 Fertigkeiten in zehn Gruppen. Jede Fertigkeit hat bis zu fünf Ränge, und jeder Rang macht sie stärker. Du kannst auch einen Beruf wählen. Er gibt dir zwei Fertigkeiten sofort und drei, die nur er lernt. Einmal kannst du alle Punkte kostenlos neu verteilen. Dabei darfst du auch den Beruf wechseln.",
       "usage": "Fenster im Spiel",
       "status": "IM SPIEL",
       "tags": [
         "Spieler",
         "Charakter",
-        "Stufe"
+        "Stufe",
+        "Beruf"
       ],
       "stats": [
         {
           "label": "Punkte",
-          "value": "ab Stufe 2 ein Punkt je Stufe, bis zu 5 je Fertigkeit"
+          "value": "ab Stufe 2 zwei Punkte je Stufe"
         },
         {
-          "label": "Kampf",
-          "value": "Schütze (3 % mehr Schaden mit Schusswaffen), Nahkämpfer (4 % mehr Schaden im Nahkampf)"
+          "label": "Extrapunkte",
+          "value": "ein Punkt je abgeschlossener Auftragsfolge und je einer für Welle 10, 20 und 30 in Kaldrais"
         },
         {
-          "label": "Überleben",
-          "value": "Zäh (3 % weniger Schaden durch Zombies), Genügsam (Hunger und Durst steigen 4 % langsamer), Erste Hilfe (ein Verband heilt 3 Leben mehr), Abgehärtet (eine Blutung kostet 10 % weniger Leben)"
+          "label": "Ränge",
+          "value": "bis zu fünf je Fertigkeit, Rang 4 ab Stufe 10, Rang 5 ab Stufe 20"
         },
         {
-          "label": "Handwerk und Bauen",
-          "value": "Steinbrecher (mehr Steine je Felsbrocken), Koch (Kochen geht 10 % schneller)"
+          "label": "Neu verteilen",
+          "value": "einmal kostenlos"
         },
         {
-          "label": "Bewegung",
-          "value": "Leise Sohlen (deine Schritte sind 6 % leiser), Sparsam fahren (Fahrzeuge brauchen 4 % weniger Sprit)"
+          "label": "Berufe",
+          "value": "Soldat, Sanitäter, Mechaniker, Jäger, Handwerker, Händler, Wachmann der ZH-Sicherheit, Bauer, Plünderer und Ingenieur"
         },
         {
-          "label": "In Entwicklung",
-          "value": "Schnell nachladen, Fährtenleser, Schlosser, Ausdauer"
+          "label": "Fertigkeiten im Beruf",
+          "value": "drei eigene mit bis zu drei Rängen"
+        },
+        {
+          "label": "Schusswaffen, je Rang",
+          "value": "Schütze (3 % mehr Schaden mit Schusswaffen), Schnell nachladen (6 % schneller nachladen), Ruhige Hand (Kopftreffer gelingen 5 % leichter, Schrot bleibt dichter), Kopfjäger (5 % mehr Schaden bei Kopftreffern), Munitionssparer (4 % Chance, dass ein Schuss keine Patrone kostet), Weitschuss (4 % mehr Reichweite mit Schusswaffen)"
+        },
+        {
+          "label": "Nahkampf, je Rang",
+          "value": "Nahkämpfer (4 % mehr Schaden im Nahkampf), Wuchtschlag (Nach deinem Schlag dauert es 5 % länger, bis der Zombie wieder zubeißt), Klingenmeister (5 % schneller zuschlagen mit Messer, Machete und Schwert), Schildträger (6 % weniger Schaden durch Zombies mit einem Schild in der Hand), Ausweichen (3 % Chance, einem Biss auszuweichen)"
+        },
+        {
+          "label": "Überleben, je Rang",
+          "value": "Zäh (3 % weniger Schaden durch Zombies), Genügsam (Hunger und Durst steigen 4 % langsamer), Abgehärtet (Eine Blutung kostet 10 % weniger Leben), Nachtauge (Nachts siehst du alles 8 % heller), Fährtenleser (Zombies 5 m weiter auf der Minikarte, der erste Punkt zeigt sie bis 15 m), Kälteschutz (Im flachen Wasser wirst du 8 % weniger langsam), Immun (Nach einem Biss wirst du 10 % langsamer krank)"
+        },
+        {
+          "label": "Medizin, je Rang",
+          "value": "Erste Hilfe (Ein Verband heilt 3 Leben mehr), Sanitäter (Deine Verbände heilen Mitspieler 10 % mehr), Schnelle Hände (Mitspieler verbinden geht 10 % schneller), Kräuterkunde (3 % Chance auf einen Verband, wenn du erntest oder einen Baum fällst), Wiederbeleber (Steigt ein Gefallener bei dir wieder ein, hat er 5 Leben mehr)"
+        },
+        {
+          "label": "Handwerk, je Rang",
+          "value": "Steinbrecher (Mehr Steine je Felsbrocken), Koch (Kochen geht 10 % schneller), Holzfäller (8 % mehr Holz je Baum), Schmied (Deine Rüstung nutzt sich 8 % langsamer ab, wenn Zombies dich treffen), Schneider (Beim Bauen und Nähen brauchst du 8 % weniger Stoff), Sparsamer Bastler (4 % Chance, dass eine Arbeit in der Werkstatt kein Material kostet), Munitionsmacher (Du holst 6 % mehr Patronen aus gefundener Munition)"
+        },
+        {
+          "label": "Bauen, je Rang",
+          "value": "Zimmermann (Beim Bauen brauchst du 5 % weniger Holz), Maurer (Deine Wände und Zäune halten 6 % mehr aus), Festungsbauer (Ausbauen kostet 5 % weniger Material), Fallensteller (Deine Fallen halten 10 % länger), Elektriker (Beim Bauen brauchst du 6 % weniger Elektronik und Draht), Schnell bauen (Du baust 8 % weiter entfernt und reißt Einrichtung schneller ab)"
+        },
+        {
+          "label": "Mechanik, je Rang",
+          "value": "Sparsam fahren (Fahrzeuge brauchen 4 % weniger Sprit), Schrauber (Unterwegs reparieren braucht 8 % weniger Metall), Motorkenner (Dein Motor ist 6 % leiser), Tankwart (Ein Kanister füllt 10 % mehr), Panzerer (Fahrzeuge nehmen 4 % weniger Schaden, wenn du fährst), Kurzschließer (Fahrzeugschloss und neue PIN kosten 10 % weniger)"
+        },
+        {
+          "label": "Bewegung, je Rang",
+          "value": "Leise Sohlen (Deine Schritte sind 6 % leiser), Ausdauer (Hunger, Fieber und schwere Kisten bremsen dich 5 % weniger), Sprinter (2 % schneller rennen), Kletterer (Beim Sprung über Zäune und Hecken kommst du 10 % schneller hoch und weiter), Packesel (Mehr Plätze im Rucksack), Weicher Fall (Zusammenstöße auf Fahrrad, Mofa und Motorrad kosten dich 10 % weniger Leben)"
+        },
+        {
+          "label": "Plündern, je Rang",
+          "value": "Spürnase (3 % mehr Material, Essen, Munition und Münzen aus Kisten), Leise suchen (In Häusern sind deine Schritte 10 % leiser), Schlosser (Den Militärzaun brichst du 10 % schneller auf), Glückspilz (0,5 % Chance, dass eine Waffe oder Weste aus einer Kiste blau ist), Schatzsucher (Du entdeckst besondere Orte schon 10 m früher)"
+        },
+        {
+          "label": "Handel und Gruppe, je Rang",
+          "value": "Feilschen (Einkaufen 2 % billiger, Verkaufen bringt genauso viel mehr), Kenner (5 % Chance, dass der Händler ausverkaufte Ware für dich noch hat), Anführer (Mitspieler deiner Gruppe machen 1 % mehr Schaden, wenn du nah bei ihnen bist), Funker (Du hörst Abwurf und große Horde 10 % früher über Funk), Lehrer (Mitspieler deiner Gruppe bekommen 2 % mehr Erfahrung)"
         }
       ],
       "stats_title": "Angaben",
