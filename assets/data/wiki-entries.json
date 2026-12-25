@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": "2026-12-24 Stand Alpha 0.4.0",
+    "version": "2026-12-25 Stand Alpha 0.4.0",
     "purpose": "Spieler-Wiki für Zombiehölle Survival. Werte aus dem Spiel, Stand Alpha 0.4.0.",
     "image_statuses": [
       "FINAL",
@@ -4022,12 +4022,12 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_police_01",
-      "image": "assets/images/wiki/spiel-20261206/149-world_police_01.webp",
+      "image": "assets/images/wiki/spiel-v134-37/polizeistation.webp",
       "previous_image": "assets/images/wiki/master-kit-v1/police-architecture-quality-reference-v2.png",
       "image_status": "FINAL",
       "icon": "fa-solid fa-city",
       "icon_color": "",
-      "description": "Polizeistationen stehen in den Städten, dazu die Polizei in der Grenzstadt und die ZH-Sicherheit im Handelsdistrikt. Am Empfang, in den Spinden, in der Waffenkammer und im Beweismittelraum findest du Westen, Helme, Pistolen, Munition und Schlagstöcke. Die Wache vor der ZH-Sicherheit gibt dir Aufträge.",
+      "description": "Polizeistationen stehen in den Städten, sie sind längst verlassen. Am Empfang, in den Spinden, in der Waffenkammer und im Beweismittelraum findest du Westen, Helme, Pistolen, Munition und Schlagstöcke. Die ZH-Sicherheit gibt es nur im Handelsdistrikt, die Wache dort gibt dir Aufträge.",
       "usage": "Gebäude in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -4241,9 +4241,9 @@
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "melee_knife_survival_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/kampfmesser.webp",
       "previous_image": "assets/images/wiki/ueberlebensmesser.jpg",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
       "description": "Nahkampfwaffe, die du schon zum Start dabei hast. Mit einem Schild in der anderen Hand nutzbar. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
@@ -4390,8 +4390,8 @@
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "melee_machete_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/machete.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-khanda",
       "icon_color": "#94a3b8",
       "description": "Nahkampfwaffe. Mit einem Schild in der anderen Hand nutzbar. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
@@ -4430,8 +4430,8 @@
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "pistol_revolver_357_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/revolver.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-gun",
       "icon_color": "#d97706",
       "description": "Revolver mit 6 Schuss in der Trommel. Er schießt 9mm Munition. Kaufen kannst du ihn nicht, du findest ihn als Beute, zum Beispiel in der Waffenkammer der Polizei. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
@@ -4480,8 +4480,8 @@
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "smg_suppressed_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/mp5.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "#3b82f6",
       "description": "Maschinenpistole mit Dauerfeuer für 9mm Munition. Mit dem Schalldämpfer im Inventar ist sie leiser. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
@@ -4532,8 +4532,8 @@
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "rifle_dmr_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/svd.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-bullseye",
       "icon_color": "#10b981",
       "description": "Scharfschützengewehr mit großer Reichweite. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
@@ -4576,8 +4576,8 @@
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "melee_baton_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/schlagstock.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-khanda",
       "icon_color": "",
       "description": "Nahkampfwaffe. Mit einem Schild in der anderen Hand nutzbar. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
@@ -4612,8 +4612,8 @@
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "melee_sword_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/schwert.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-khanda",
       "icon_color": "",
       "description": "Nahkampfwaffe. Mit einem Schild in der anderen Hand nutzbar. Ein Schwert verkauft dir der Schmied für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
@@ -4644,13 +4644,56 @@
       }
     },
     {
+      "id": "melee_sword_stone_01",
+      "name": "Schwert aus dem Stein",
+      "category": "ausruestung",
+      "subcategory": "waffen",
+      "visual_id": "melee_sword_stone_01",
+      "image": "assets/images/wiki/spiel-v134-37/schwert_im_stein.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-khanda",
+      "icon_color": "",
+      "description": "Es steckt im Keller unter der Burgruine in einem Stein. Mit einer Spitzhacke und 25 Schlägen hackst du es frei. Jeder Spieler bekommt es einmal. Es schlägt wie das normale Schwert, leuchtet blau und lässt sich nicht verkaufen.",
+      "usage": "Nahkampf",
+      "status": "IM SPIEL",
+      "tags": [
+        "Nahkampf",
+        "Burgruine"
+      ],
+      "stats": [
+        {
+          "label": "Schaden",
+          "value": "40"
+        },
+        {
+          "label": "Pause zwischen Angriffen",
+          "value": "1 s"
+        },
+        {
+          "label": "Reichweite",
+          "value": "2,25 m"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item",
+        "related_entries": [
+          "world_castle_ruin_01",
+          "melee_sword_01",
+          "tool_pickaxe_01"
+        ]
+      }
+    },
+    {
       "id": "pistol_p30_01",
       "name": "P30",
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "pistol_p30_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/p30.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-gun",
       "icon_color": "",
       "description": "Pistole mit 15 Schuss im Magazin. Mit dem Schalldämpfer im Inventar ist sie leiser. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
@@ -4692,8 +4735,8 @@
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "pistol_ppk_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/ppk.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-gun",
       "icon_color": "",
       "description": "Kleine Pistole. Mit dem Schalldämpfer im Inventar ist sie leiser. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
@@ -4731,8 +4774,8 @@
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "rifle_akm_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/akm.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-gun",
       "icon_color": "",
       "description": "Gewehr mit Dauerfeuer. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
@@ -4775,8 +4818,8 @@
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "rifle_g3_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/g3.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-gun",
       "icon_color": "",
       "description": "Gewehr mit Dauerfeuer. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
@@ -4819,8 +4862,8 @@
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "rifle_sniper_legendary_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/legendary_scharfschuetze.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-crosshairs",
       "icon_color": "",
       "description": "Ein sehr starkes Scharfschützengewehr. Die Werte gelten gegen Zombies und gegen Spieler gleich.",
@@ -4947,8 +4990,8 @@
       "category": "ausruestung",
       "subcategory": "werkzeuge",
       "visual_id": "tool_sledgehammer_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/hammer.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "#64748b",
       "description": "Werkzeug und Nahkampfwaffe. Mit dem Hammer brichst du auch Zäune auf. Mit einem Schild in der anderen Hand nutzbar.",
@@ -4988,8 +5031,8 @@
       "category": "ausruestung",
       "subcategory": "werkzeuge",
       "visual_id": "tool_chainsaw_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/motorsaege.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-screwdriver-wrench",
       "icon_color": "",
       "description": "Die Motorsäge läuft mit Benzin aus dem Kanister und ist so laut, dass Zombies sie hören. An Waldrändern liegen Holzpolter, dort sägst du Holz.",
@@ -5034,8 +5077,8 @@
       "category": "ausruestung",
       "subcategory": "werkzeuge",
       "visual_id": "tool_shovel_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/schaufel.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
       "description": "Mit der Schaufel gräbst du Sand und Kies. Die Werkbank stellt sie her.",
@@ -5064,8 +5107,8 @@
       "category": "ausruestung",
       "subcategory": "werkzeuge",
       "visual_id": "tool_fishing_rod_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/angel.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
       "description": "Mit der Angel fängst du Fisch. Jeder Wurf braucht einen Wurm. Andere Spieler sehen deine Schnur.",
@@ -5093,8 +5136,8 @@
       "category": "ausruestung",
       "subcategory": "werkzeuge",
       "visual_id": "item_worms_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/wuermer.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-box",
       "icon_color": "",
       "description": "Köder zum Angeln. Jeder Wurf braucht einen Wurm.",
@@ -5121,8 +5164,8 @@
       "category": "ausruestung",
       "subcategory": "werkzeuge",
       "visual_id": "item_map_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/karte.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-map",
       "icon_color": "",
       "description": "Die große Karte brauchst du als Gegenstand, ohne Karte öffnet M nichts. Sie zeigt nur, wo du schon warst. Einen Wegpunkt setzt du mit Rechtsklick, am Handy mit langem Drücken.",
@@ -5647,8 +5690,8 @@
       "category": "ausruestung",
       "subcategory": "kleidung",
       "visual_id": "jacket_civilian_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/lederjacke.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
       "description": "Jacke ohne Schutzwert. Weitere Jacken: Jagdjacke für 55 Münzen und Tarnjacke für 70 Münzen.",
@@ -5684,8 +5727,8 @@
       "category": "ausruestung",
       "subcategory": "ruecksaecke",
       "visual_id": "backpack_small_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/rucksack.webp",
+      "image_status": "FINAL",
       "icon": "fa-regular fa-image",
       "icon_color": "",
       "description": "Gibt dir mehr Plätze im Inventar.",
@@ -5720,8 +5763,8 @@
       "category": "ausruestung",
       "subcategory": "ruecksaecke",
       "visual_id": "backpack_medium_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/wanderrucksack.webp",
+      "image_status": "FINAL",
       "icon": "fa-regular fa-image",
       "icon_color": "",
       "description": "Gibt dir mehr Plätze im Inventar. Der Jagdrucksack aus der Beute hat +25 Plätze.",
@@ -5756,8 +5799,8 @@
       "category": "ausruestung",
       "subcategory": "ruecksaecke",
       "visual_id": "backpack_hunting_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/jagdrucksack.webp",
+      "image_status": "FINAL",
       "icon": "fa-regular fa-image",
       "icon_color": "",
       "description": "Gibt dir mehr Plätze im Inventar. Du findest ihn nur als Beute.",
@@ -5830,8 +5873,8 @@
       "category": "ausruestung",
       "subcategory": "munition",
       "visual_id": "ammo_9x19_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/munition9.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
       "description": "Munition für die Pistolen, die Schwere Pistole und die MP5. Du kaufst immer ein volles Magazin für die Waffe in deiner Hand. Ein Schuss kostet 2 Münzen.",
@@ -5876,8 +5919,8 @@
       "category": "ausruestung",
       "subcategory": "munition",
       "visual_id": "ammo_762_rifle_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/munition762.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
       "description": "Munition für alle Gewehre: AKM, Sturmgewehr, G3, SVD und Legendäres Scharfschützengewehr. Du kaufst ein volles Magazin mit 50 Schuss.",
@@ -5912,8 +5955,8 @@
       "category": "ausruestung",
       "subcategory": "waffenmods",
       "visual_id": "weapon_mod_suppressor",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/schalldaempfer.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-volume-xmark",
       "icon_color": "#64748b",
       "description": "Du trägst ihn im Inventar, er wird nicht angebaut. Er halbiert den Lärm von Pistolen und MP5: Zombies hören den Schuss 8,8 m statt 17,5 m weit. Du findest ihn auch als Beute im Nordlager.",
@@ -5951,9 +5994,9 @@
       "category": "loot",
       "subcategory": "medizin",
       "visual_id": "item_bandage_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/verband.webp",
       "previous_image": "assets/images/wiki/verband.jpg",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-box",
       "icon_color": "",
       "description": "Gibt dir 25 Leben zurück und stoppt eine Blutung. Am Nähtisch stellst du Verbände selbst her.",
@@ -5992,9 +6035,9 @@
       "category": "loot",
       "subcategory": "medizin",
       "visual_id": "item_medkit_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/kampfspritze.webp",
       "previous_image": "assets/images/wiki/medikit.jpg",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-box",
       "icon_color": "",
       "description": "Gibt dir 50 Leben über die 100 hinaus, bis du stirbst. Eine zweite Spritze wirkt erst danach wieder. Kaufen kannst du sie nicht. Du findest sie in Militärkisten und im Nordlager.",
@@ -6029,8 +6072,8 @@
       "category": "loot",
       "subcategory": "medizin",
       "visual_id": "item_antibiotics_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/medizin.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-pills",
       "icon_color": "#ec4899",
       "description": "Hilft gegen Übelkeit. Beim ersten Mal gibt sie dir dazu 20 Leben über die 100 hinaus, bis du stirbst.",
@@ -6065,9 +6108,9 @@
       "category": "loot",
       "subcategory": "materialien",
       "visual_id": "mat_metal_plate_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/metall.webp",
       "previous_image": "assets/images/wiki/metallplatte.jpg",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-box",
       "icon_color": "",
       "description": "Baumaterial. Schrott schmilzt der Schmelzofen zu Metall. An der Werkbank machst du aus Metall Nägel, Draht und Schlösser.",
@@ -6099,9 +6142,9 @@
       "category": "loot",
       "subcategory": "materialien",
       "visual_id": "mat_electronics_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/elektronik.webp",
       "previous_image": "assets/images/wiki/elektronik_bauteil.jpg",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-box",
       "icon_color": "",
       "description": "Baumaterial für Lampe, Krankenbett, Garagentor und Tresor.",
@@ -6132,8 +6175,8 @@
       "category": "loot",
       "subcategory": "materialien",
       "visual_id": "resource_wood_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/holz.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-tree",
       "icon_color": "#84cc16",
       "description": "Baumaterial. Bäume fällst du mit der Axt, Holzpolter an Waldrändern sägst du mit der Motorsäge.",
@@ -6172,8 +6215,8 @@
       "category": "loot",
       "subcategory": "materialien",
       "visual_id": "resource_scrap_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/schrott.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-circle-half-stroke",
       "icon_color": "#64748b",
       "description": "Altmetall aus Wracks und Fabriken. Im Schmelzofen wird es zu Metall.",
@@ -6199,8 +6242,8 @@
       "category": "loot",
       "subcategory": "materialien",
       "visual_id": "resource_cloth_leather_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/stoff.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shirt",
       "icon_color": "#c084fc",
       "description": "Baumaterial, zum Beispiel für Bett, Krankenbett, Möbel und Sandkorbwände.",
@@ -6231,8 +6274,8 @@
       "category": "loot",
       "subcategory": "materialien",
       "visual_id": "resource_electronics_cable_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/draht.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-microchip",
       "icon_color": "#22d3ee",
       "description": "Baumaterial. An der Werkbank wird 1 Metall zu 2 Draht.",
@@ -6257,8 +6300,8 @@
       "category": "loot",
       "subcategory": "materialien",
       "visual_id": "resource_fuel_chem_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/benzinkanister.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-flask",
       "icon_color": "#4ade80",
       "description": "Benzin für die Motorsäge. Fahrzeuge tanken an den Zapfsäulen. Mit dem Kanister tankst du ein Fahrzeug um 25 %.",
@@ -6436,8 +6479,8 @@
       "category": "ausruestung",
       "subcategory": "kleidung",
       "visual_id": "pants_snow_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/schneehose.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
       "description": "Hose ohne Schutzwert.",
@@ -6473,8 +6516,8 @@
       "category": "ausruestung",
       "subcategory": "kleidung",
       "visual_id": "jacket_hunting_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/jagdjacke.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
       "description": "Jacke ohne Schutzwert.",
@@ -6510,8 +6553,8 @@
       "category": "ausruestung",
       "subcategory": "kleidung",
       "visual_id": "jacket_camo_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/tarnjacke.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
       "description": "Jacke ohne Schutzwert. Mit ihr bist du 15 % leiser.",
@@ -6551,8 +6594,8 @@
       "category": "ausruestung",
       "subcategory": "kleidung",
       "visual_id": "shirt_clan_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/clan_t_shirt.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shirt",
       "icon_color": "",
       "description": "T-Shirt für deinen Clan, ohne Schutzwert.",
@@ -6588,8 +6631,8 @@
       "category": "ausruestung",
       "subcategory": "kleidung",
       "visual_id": "jacket_clan_01",
-      "image": "",
-      "image_status": "PLACEHOLDER",
+      "image": "assets/images/wiki/spiel-v134-37/symbole/clan_jacke.webp",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-shirt",
       "icon_color": "",
       "description": "Jacke für deinen Clan, ohne Schutzwert.",
@@ -6836,6 +6879,10 @@
         {
           "label": "Erfolg",
           "value": "Keller bezwungen, schaltet die Ritterausrüstung beim Schmied frei"
+        },
+        {
+          "label": "Belohnung",
+          "value": "je Spieler 1, 2 oder 3 Gold, je nach Stufe"
         }
       ],
       "stats_title": "Angaben",
@@ -6856,9 +6903,9 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_pool_instance_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-37/instanz_hallenbad.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-person-swimming",
       "icon_color": "",
       "description": "Eine Instanz unter dem Freibad Ost. Du kommst hinein, wenn du im Freibad vom hohen Sprungturm springst. Unten warten Rätsel, der Bademeister und der Kachelgreifer. Im Startbecken kommst du jederzeit zurück zum Sprungturm. Wer im Freibad stirbt, kann im Erste-Hilfe-Haus am Freibad aufwachen. Erst wenn du den Kachelgreifer besiegt hast, kannst du beim Spezialhändler neben dem Schmied kaufen.",
@@ -6889,7 +6936,7 @@
         },
         {
           "label": "Belohnung",
-          "value": "nach dem Kachelgreifer kannst du beim Spezialhändler kaufen"
+          "value": "je Spieler 1, 2 oder 3 Gold, je nach Stufe. Nach dem Kachelgreifer kannst du beim Spezialhändler kaufen"
         }
       ],
       "stats_title": "Angaben",
@@ -6909,12 +6956,12 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_old_subway_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-37/alte_ubahn.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-train-subway",
       "icon_color": "",
-      "description": "Eine Instanz unter dem Alten Bahnhof. Durch die Stahltür im Bahnhof geht es hinunter. Unten wartet der Streckenwärter.",
+      "description": "Eine Instanz unter dem Alten Bahnhof. Durch die Stahltür geht es hinunter. Wie du weiterkommst, steht im Dienstbuch und auf den Zetteln, die unten verteilt liegen. Am Ende wartet der Streckenwärter. Bei rotem Licht ist er geschützt: Lock ihn auf das Gleis und schalte den Strom ein. Bei Grün kannst du ihn treffen.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -6930,7 +6977,15 @@
         },
         {
           "label": "Gegner",
+          "value": "14, 20 oder 27, je nach Stufe"
+        },
+        {
+          "label": "Endgegner",
           "value": "Streckenwärter"
+        },
+        {
+          "label": "Belohnung",
+          "value": "je Spieler 1, 2 oder 3 Gold, je nach Stufe"
         }
       ],
       "stats_title": "Angaben",
@@ -6950,7 +7005,7 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_pool_east_01",
-      "image": "assets/images/wiki/spiel-v134-36/freibad_ost.webp",
+      "image": "assets/images/wiki/spiel-v134-37/freibad_ost.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-water",
@@ -7011,12 +7066,12 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_harbour_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-37/hafen.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-anchor",
       "icon_color": "",
-      "description": "Im Süden liegt der Hafen mit Kränen, Containern und Hallen. Die Hallen kannst du betreten. Die Funkerin schickt dich jede Woche hierher.",
+      "description": "Im Süden liegt der Hafen mit Kränen, Containern und Hallen. Die Hallen kannst du betreten. Die Funkerin schickt dich jede Woche hierher. In den Hallen und am Kai liegt Beute. Zwei Boote liegen an den Stegen, damit kannst du zu zweit fahren.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7030,7 +7085,8 @@
         "availability": "available",
         "role": "world_reference",
         "related_entries": [
-          "npc_radio_operator_01"
+          "npc_radio_operator_01",
+          "vehicle_boat_01"
         ]
       }
     },
@@ -7045,7 +7101,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-chess-rook",
       "icon_color": "",
-      "description": "Auf einem Hügel nördlich der Weststadt steht eine Burgruine. Ein Weg führt hinauf zu Burghof und Bergfried, dort gibt es Beute. Pass auf, sie ist nicht leer. Die Burgruine steht mit Namen auf der Karte, und die Funkerin schickt dich jede Woche hierher.",
+      "description": "Auf einem Hügel nördlich der Weststadt steht eine Burgruine. Ein Weg führt hinauf zu Burghof und Bergfried, dort gibt es Beute. Pass auf, sie ist nicht leer. Die Burgruine steht mit Namen auf der Karte, und die Funkerin schickt dich jede Woche hierher. Im Keller steckt ein Schwert in einem Stein.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7060,7 +7116,8 @@
         "availability": "available",
         "role": "world_reference",
         "related_entries": [
-          "npc_radio_operator_01"
+          "npc_radio_operator_01",
+          "melee_sword_stone_01"
         ]
       }
     },
@@ -7155,12 +7212,12 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_north_sawmill_01",
-      "image": "assets/images/wiki/spiel-v134-36/saegewerk.webp",
+      "image": "assets/images/wiki/spiel-v134-37/saegewerk.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-tree",
       "icon_color": "",
-      "description": "Im Norden hinter dem Nordtor liegt ein Sägewerk mit drei Hallen, Holzstapeln und einem Wohnhaus.",
+      "description": "Im Norden hinter dem Nordtor liegt ein Sägewerk mit drei Hallen, Holzstapeln und einem Wohnhaus. Dort steht ein alter Traktor, den du fahren kannst.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7172,7 +7229,9 @@
       "presentation": {
         "availability": "available",
         "role": "world_reference",
-        "related_entries": []
+        "related_entries": [
+          "vehicle_tractor_01"
+        ]
       }
     },
     {
@@ -7181,12 +7240,12 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_mountain_village_01",
-      "image": "assets/images/wiki/spiel-v134-36/bergdorf.webp",
+      "image": "assets/images/wiki/spiel-v134-37/bergdorf.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-church",
       "icon_color": "",
-      "description": "Im Norden hinter dem Nordtor liegt ein Bergdorf mit Kirche, Höfen und einem Dorfplatz mit Brunnen. Von hier führt ein Weg weiter zur Alm.",
+      "description": "Im Norden hinter dem Nordtor liegt ein Bergdorf mit Kirche, Höfen und einem kleinen Kreisverkehr um die Linde. Von hier führt ein Weg weiter zur Alm.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7210,12 +7269,12 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_alm_01",
-      "image": "assets/images/wiki/spiel-v134-36/alm.webp",
+      "image": "assets/images/wiki/spiel-v134-37/alm.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-mountain",
       "icon_color": "",
-      "description": "Hinter dem Bergdorf steht die Alm: ein Wohnhaus und ein Stall mit Hof und Zaun. Du kommst über den Fahrweg vom Bergdorf hin.",
+      "description": "Hinter dem Bergdorf steht die Alm: eine Hütte aus Holz mit Steinsockel und Schindeldach, ein Stall und eine Weide mit Zaun. Du kommst über den Fahrweg vom Bergdorf hin.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7266,12 +7325,12 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_mountain_lake_01",
-      "image": "assets/images/wiki/spiel-v134-36/bergsee.webp",
+      "image": "assets/images/wiki/spiel-v134-37/bergsee.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-water",
       "icon_color": "",
-      "description": "Ein großer See im Norden hinter dem Nordtor.",
+      "description": "Ein großer See im Norden hinter dem Nordtor. Am Ufer steht ein verlassenes Lager.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7346,12 +7405,12 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_kaldrais_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-37/kaldrais_portal.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-circle-radiation",
       "icon_color": "",
-      "description": "Kaldrais ist eine Instanz hinter einem Portal. Dort hältst du Welle um Welle durch, die Bestenliste am Portal zeigt, wer am weitesten gekommen ist. Vorne stehen MGs, Soldaten halten die Sandsäcke, und der Aufstieg ist leicht zu finden. Mit Kaldraissplittern baust du Sperren, Minen und MG-Stellungen. Waffen und Westen, die du in Kaldrais aufhebst, bleiben dort, wenn du gehst. Munition und Verbände nimmst du mit.",
+      "description": "Kaldrais ist eine Instanz hinter einem Portal. Dort hältst du Welle um Welle durch, die Bestenliste am Portal zeigt, wer am weitesten gekommen ist. Vorne stehen MGs, Soldaten halten die Sandsäcke, und der Aufstieg ist leicht zu finden. Jeder Spieler darf vier Soldaten rufen. Mit Kaldraissplittern baust du Sperren, Minen und MG-Stellungen. Waffen und Westen, die du in Kaldrais aufhebst, bleiben dort, wenn du gehst. Munition und Verbände nimmst du mit.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7398,7 +7457,7 @@
         },
         {
           "label": "Soldat rufen",
-          "value": "20 Splitter, kommt durchs Portal und hilft dir"
+          "value": "20 Splitter, kommt durchs Portal und hilft dir, höchstens vier je Spieler"
         },
         {
           "label": "Betonsperre",
@@ -7703,7 +7762,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-warehouse",
       "icon_color": "",
-      "description": "Die Kfz-Werkstatt mit dem Schild WERKSTATT steht im Nordosten des Handelsdistrikts am Werkstatthof. Stell dein Fahrzeug in die Halle, steig aus und lass es reparieren. Hier baust du auch ein Schloss mit PIN ein. Der Werkstattmeister hat Aufträge für dich. Eine Bodenluke führt durch einen Geheimgang zu einer Luke im Gebüsch nördlich der Halle. Fahrzeuge kaufst du am Stand Fahrzeugteile auf dem Handelsplatz.",
+      "description": "Die Kfz-Werkstatt mit dem Schild WERKSTATT steht im Nordosten des Handelsdistrikts am Werkstatthof. Stell dein Fahrzeug in die Halle, steig aus und lass es reparieren. Hier baust du auch ein Schloss mit Fahrzeugcode ein. Hast du den Code vergessen, gibt dir der Werkstattmeister einen neuen, egal wo das Fahrzeug steht. Der Werkstattmeister hat Aufträge für dich. Eine Bodenluke führt durch einen Geheimgang zu einer Luke im Gebüsch nördlich der Halle. Fahrzeuge kaufst du am Stand Fahrzeugteile auf dem Handelsplatz.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7723,7 +7782,7 @@
         },
         {
           "label": "Schloss",
-          "value": "einbauen oder neue PIN je 100 Münzen"
+          "value": "einbauen oder neuer Fahrzeugcode je 100 Münzen"
         },
         {
           "label": "Aufträge",
@@ -7818,7 +7877,7 @@
         },
         {
           "label": "Ziele",
-          "value": "Fliegerhorst Westheide, Militärbasis Ost, Nordlager, Hafen und Gefängnis"
+          "value": "Flughafen Westheide, Militärbasis Ost, Nordlager, Hafen und Gefängnis"
         },
         {
           "label": "Hinflug",
@@ -7840,6 +7899,66 @@
           "world_north_camp_01",
           "world_harbour_01",
           "world_prison_01"
+        ]
+      }
+    },
+    {
+      "id": "vehicle_tractor_01",
+      "name": "Traktoren",
+      "category": "welt",
+      "subcategory": "fahrzeuge",
+      "visual_id": "vehicle_tractor_01",
+      "image": "assets/images/wiki/spiel-v134-37/traktor.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-tractor",
+      "icon_color": "",
+      "description": "Vier alte Traktoren stehen im Sägewerk, am Hof Brandt, im Bergdorf und auf der Alm. Sie gehören allen und fahren höchstens 25 km/h. Einer kann mitfahren. Beide sitzen im Freien. Nach einer halben Stunde ohne Fahrer steht der Traktor wieder auf seinem Hof.",
+      "usage": "Fahrzeug",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Fahrzeuge"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_north_sawmill_01",
+          "world_mountain_village_01",
+          "world_alm_01"
+        ]
+      }
+    },
+    {
+      "id": "vehicle_boat_01",
+      "name": "Boote",
+      "category": "welt",
+      "subcategory": "fahrzeuge",
+      "visual_id": "vehicle_boat_01",
+      "image": "assets/images/wiki/spiel-v134-37/boote.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-ship",
+      "icon_color": "",
+      "description": "Sechs alte Motorboote: zwei im Hafen, eines an der Küstenstraße und drei auf Seen. Sie gehören allen und tragen zwei Spieler. Aussteigen geht nur am Steg oder am Ufer. Weit draußen wird das Meer rau, dort dreht das Boot um. Nach einer halben Stunde ohne Fahrer liegt es wieder an seinem Platz.",
+      "usage": "Fahrzeug",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Fahrzeuge",
+        "Wasser"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_harbour_01",
+          "world_mountain_lake_01"
         ]
       }
     },
@@ -8114,16 +8233,16 @@
     },
     {
       "id": "world_airfield_west_01",
-      "name": "Fliegerhorst Westheide",
+      "name": "Flughafen Westheide",
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_airfield_west_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-37/flughafen_westheide.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-plane",
       "icon_color": "",
-      "description": "Der Fliegerhorst liegt ganz im Westen hinter einem langen Zaun. Das Haupttor ist im Süden. Durch ein Loch im Nordzaun kommst du zu Fuß oder mit dem Auto hinein, ein Feldweg führt von dort nach Nordheim. Es gibt eine Startbahn, Hangars, Kasernen, einen Stab und ein Tanklager, an dem du tanken kannst. Die beste Beute der Welt liegt im Flugzeugwrack.",
+      "description": "Ganz im Westen liegt der Flughafen, halb zivil, halb Militär. Im Terminal kommst du in Schalterhalle, Kontrolle, Gepäckausgabe, Läden, Apotheke und zu den Gates. Dahinter liegen Startbahn, Hallen, Kasernen, Stab und Tanklager. Die beste Beute liegt in den beiden Flugzeugwracks. In das auf der Startbahn kannst du hineingehen.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -8134,7 +8253,11 @@
       "stats": [
         {
           "label": "Kisten",
-          "value": "40"
+          "value": "85"
+        },
+        {
+          "label": "Autos zum Durchsuchen",
+          "value": "14"
         },
         {
           "label": "Flugzeugwrack",
@@ -8167,14 +8290,41 @@
       }
     },
     {
+      "id": "world_rebel_base_01",
+      "name": "Rebellenbasis",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_rebel_base_01",
+      "image": "assets/images/wiki/spiel-v134-37/rebellenbasis.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-campground",
+      "icon_color": "",
+      "description": "Auf einer Insel an der Südküste haben die Rebellen ihr Lager. An der Brücke hält dich eine Schranke auf. Die Wache dort gibt dir den ersten Auftrag. Mit 100 Ruf bei den Rebellen darfst du hinein, auch mit dem Auto. Ihr Händler verkauft ab 250 Ruf Sachen, die es sonst nirgends gibt. Greifst du sie an, schießen sie zurück und du verlierst Ruf. Erwischen sie dich beim Klauen, kostet das auch Ruf und du darfst zehn Minuten nicht ins Lager. Frieden schließt du an der Brücke, mit Münzen oder 7.62 Munition. Im Haus in der Mitte ist ihr Anführer Varga.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Rebellen",
+        "Händler"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": []
+      }
+    },
+    {
       "id": "world_quarry_east_01",
       "name": "Steinbruch Ost",
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_quarry_east_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-37/steinbruch_ost.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-mountain",
       "icon_color": "",
       "description": "Der Steinbruch liegt etwa 320 m östlich vom Handelsdistrikt hinter dem Hof Brandt, ein Schotterweg führt hin. Mit einer Spitzhacke baust du dort Kupfererz und Zinkerz ab. Aus 6 Kupfererz und 4 Zinkerz schmilzt du Messing, daraus wird Munitionsnachschub für die Militärbasis Ost. Der Werkschutz schießt Zombies auf dem Gelände ab, das bringt dir aber keine Punkte.",
@@ -8276,9 +8426,9 @@
       "category": "spieler",
       "subcategory": "charakter",
       "visual_id": "ui_fertigkeiten_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-37/fertigkeiten.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-star",
       "icon_color": "",
       "description": "Ab Stufe 2 bekommst du je Stufe zwei Punkte. Dazu gibt es Punkte für abgeschlossene Auftragsfolgen und für Wellen in Kaldrais. Mit J öffnest du das Fenster und verteilst sie auf 58 Fertigkeiten in zehn Gruppen. Jede Fertigkeit hat bis zu fünf Ränge, und jeder Rang macht sie stärker. Du kannst auch einen Beruf wählen. Er gibt dir zwei Fertigkeiten sofort und drei, die nur er lernt. Einmal kannst du alle Punkte kostenlos neu verteilen. Dabei darfst du auch den Beruf wechseln.",
@@ -8341,7 +8491,7 @@
         },
         {
           "label": "Mechanik, je Rang",
-          "value": "Sparsam fahren (Fahrzeuge brauchen 4 % weniger Sprit), Schrauber (Unterwegs reparieren braucht 8 % weniger Metall), Motorkenner (Dein Motor ist 6 % leiser), Tankwart (Ein Kanister füllt 10 % mehr), Panzerer (Fahrzeuge nehmen 4 % weniger Schaden, wenn du fährst), Kurzschließer (Fahrzeugschloss und neue PIN kosten 10 % weniger)"
+          "value": "Sparsam fahren (Fahrzeuge brauchen 4 % weniger Sprit), Schrauber (Unterwegs reparieren braucht 8 % weniger Metall), Motorkenner (Dein Motor ist 6 % leiser), Tankwart (Ein Kanister füllt 10 % mehr), Panzerer (Fahrzeuge nehmen 4 % weniger Schaden, wenn du fährst), Kurzschließer (Fahrzeugschloss und neuer Fahrzeugcode kosten 10 % weniger)"
         },
         {
           "label": "Bewegung, je Rang",

@@ -114,7 +114,8 @@
     return "#item/" + encodeURIComponent(id) + "?" + params;
   }
   function imageBlock(entry, large, unavailable) {
-    const cls = "wiki-media" + (large ? " wiki-media-lg" : "");
+    // Symbole aus dem Inventar (128 x 128) stehen in echter Größe auf dunklem Grund.
+    const cls = "wiki-media" + (large ? " wiki-media-lg" : "") + (/\/symbole\//.test(entry.image || "") ? " wiki-media-symbol" : "");
     if (entry.image && !unavailable) {
       return '<div class="' + cls + '"><img src="' + escapeHtml(entry.image) + '" alt="' + escapeHtml(entry.name) + '" loading="' + (large ? "eager" : "lazy") + '" decoding="async"></div>';
     }
