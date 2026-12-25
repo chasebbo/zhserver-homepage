@@ -127,7 +127,8 @@
         window.ZHForumClan?.attach(author.querySelector('.forum-author-details'), post.author);
         const main = textNode('div', '', 'forum-post-content');
         const meta = textNode('div', '', 'forum-post-meta');
-        const time = textNode('time', window.ZHForumChangelog.is(threadData?.topic)?window.ZHForumChangelog.date(threadData.topic):date(post.created_at));
+        // Ergänzungen unter einem Changelog zeigen ihr eigenes Datum, nur der Eintrag selbst das Changelog-Datum.
+        const time = textNode('time', post.opener&&window.ZHForumChangelog.is(threadData?.topic)?window.ZHForumChangelog.date(threadData.topic):date(post.created_at));
         if(post.created_at)time.dateTime = post.created_at;
         meta.append(textNode('span', lang.t('forum.published')), time);
         if (last) meta.append(textNode('span', lang.t('forum.latestPost'), 'forum-latest-post-note'));
@@ -137,7 +138,7 @@
         const actions = textNode('div', '', 'forum-post-footer');
         if (post.can_edit && identity.state.status === 'member' && (post.can_moderate || (!threadData.topic.closed && !threadData.topic.hidden && !post.hidden))) {
             const button = textNode('button', lang.t(post.opener ? 'forum.editPost' : 'forum.editReply'), 'forum-text-button'); button.type = 'button';
-            button.addEventListener('click', () => window.ZHForumChangelog.is(threadData.topic)?window.ZHForumChangelog.openEdit(threadData):openEdit(post)); actions.append(button);
+            button.addEventListener('click', () => post.opener&&window.ZHForumChangelog.is(threadData.topic)?window.ZHForumChangelog.openEdit(threadData):openEdit(post)); actions.append(button);
         }
         if (post.can_moderate && !post.opener) {
             const button = textNode('button', lang.t('forum.deleteReply'), 'forum-text-button forum-delete-link'); button.type='button';
