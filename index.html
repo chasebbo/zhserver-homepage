@@ -150,55 +150,13 @@
     <div class="zh-neu-wrap zh-erwartet" data-erwartet>
         <div class="zh-neu-kopf"><h2 id="neu-erwartet">Was dich erwartet</h2></div>
         <div class="zh-erwartet-tabs" role="tablist" aria-labelledby="neu-erwartet">
-            <button type="button" id="erwartet-instanzen" role="tab" aria-selected="true" aria-controls="erwartet-instanzen-inhalt">Instanzen</button>
-            <button type="button" id="erwartet-gegner" role="tab" aria-selected="false" aria-controls="erwartet-gegner-inhalt" tabindex="-1">Zombies &amp; Kaldraier</button>
+            <button type="button" id="erwartet-gegner" role="tab" aria-selected="true" aria-controls="erwartet-gegner-inhalt">Zombies &amp; Kaldraier</button>
+            <button type="button" id="erwartet-instanzen" role="tab" aria-selected="false" aria-controls="erwartet-instanzen-inhalt" tabindex="-1">Instanzen</button>
             <button type="button" id="erwartet-ausruestung" role="tab" aria-selected="false" aria-controls="erwartet-ausruestung-inhalt" tabindex="-1">Rüstung &amp; Waffen</button>
             <button type="button" id="erwartet-welt" role="tab" aria-selected="false" aria-controls="erwartet-welt-inhalt" tabindex="-1">Welt &amp; Basis</button>
         </div>
         <div class="zh-erwartet-inhalte">
-            <div id="erwartet-instanzen-inhalt" class="zh-erwartet-tab" role="tabpanel" aria-labelledby="erwartet-instanzen">
-                <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
-                    <button type="button" id="erwartet-k-keller" role="tab" aria-selected="true" aria-controls="erwartet-e-keller">Keller</button>
-                    <button type="button" id="erwartet-k-kaldrais" role="tab" aria-selected="false" aria-controls="erwartet-e-kaldrais" tabindex="-1">Kaldrais</button>
-                    <button type="button" id="erwartet-k-hallenbad" role="tab" aria-selected="false" aria-controls="erwartet-e-hallenbad" tabindex="-1">Das alte Hallenbad</button>
-                </div>
-                <div id="erwartet-e-keller" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-keller">
-                    <img src="assets/images/gameplay/erwartet/keller-kampf-640.webp" srcset="assets/images/gameplay/erwartet/keller-kampf-640.webp 640w, assets/images/gameplay/erwartet/keller-kampf-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Kampf im Keller unter dem Gefängnis" decoding="async">
-                    <div class="zh-erwartet-text">
-                        <h3>Keller</h3>
-                        <p>Unter dem Gefängnis im Norden führt eine blaue Stahltür nach unten. Dort wartet Wärter Likos.</p>
-                        <ul>
-                            <li>Jede Gruppe bekommt ihren eigenen Keller</li>
-                            <li>In jedem Raum ist ein Rätsel</li>
-                            <li>Seltene Beute, wenn du den Wärter besiegst</li>
-                        </ul>
-                    </div>
-                </div>
-                <div id="erwartet-e-kaldrais" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-kaldrais" hidden>
-                    <img data-src="assets/images/gameplay/erwartet/kaldrais-portal-640.webp" data-srcset="assets/images/gameplay/erwartet/kaldrais-portal-640.webp 640w, assets/images/gameplay/erwartet/kaldrais-portal-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Soldaten und Kaldraier auf dem roten Boden von Kaldrais" decoding="async">
-                    <div class="zh-erwartet-text">
-                        <h3>Kaldrais</h3>
-                        <p>Hinter dem Portal kommen die Gegner in Wellen. Soldaten halten mit dir die Sandsäcke. Jeder Spieler darf vier rufen.</p>
-                        <ul>
-                            <li>Mit Kaldraissplittern baust du Sperren, Minen und MGs</li>
-                            <li>Die Bestenliste zeigt, wer am weitesten kam</li>
-                            <li>Munition und Verbände nimmst du mit hinaus</li>
-                        </ul>
-                    </div>
-                </div>
-                <div id="erwartet-e-hallenbad" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-hallenbad" hidden>
-                    <img data-src="assets/images/gameplay/erwartet/hallenbad-lampe-640.webp" data-srcset="assets/images/gameplay/erwartet/hallenbad-lampe-640.webp 640w, assets/images/gameplay/erwartet/hallenbad-lampe-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Drei Überlebende zielen im alten Hallenbad auf den Bademeister" decoding="async">
-                    <div class="zh-erwartet-text">
-                        <h3>Das alte Hallenbad</h3>
-                        <p>Im Freibad Ost springst du vom hohen Sprungturm. Unten warten der Bademeister und der Kachelgreifer.</p>
-                        <ul>
-                            <li>Unten musst du Rätsel lösen</li>
-                            <li>Stirbst du, kannst du im Erste-Hilfe-Haus aufwachen</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div id="erwartet-gegner-inhalt" class="zh-erwartet-tab" role="tabpanel" aria-labelledby="erwartet-gegner" hidden>
+            <div id="erwartet-gegner-inhalt" class="zh-erwartet-tab" role="tabpanel" aria-labelledby="erwartet-gegner">
                 <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
                     <button type="button" id="erwartet-k-horde" role="tab" aria-selected="true" aria-controls="erwartet-e-horde">Horde</button>
                     <button type="button" id="erwartet-k-kaldraier" role="tab" aria-selected="false" aria-controls="erwartet-e-kaldraier" tabindex="-1">Kaldraier</button>
@@ -206,7 +164,7 @@
                     <button type="button" id="erwartet-k-kachelgreifer" role="tab" aria-selected="false" aria-controls="erwartet-e-kachelgreifer" tabindex="-1">Kachelgreifer</button>
                 </div>
                 <div id="erwartet-e-horde" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-horde">
-                    <img data-src="assets/images/gameplay/erwartet/horde-strasse-3-640.webp" data-srcset="assets/images/gameplay/erwartet/horde-strasse-3-640.webp 640w, assets/images/gameplay/erwartet/horde-strasse-3-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Drei Überlebende schießen auf eine Horde Zombies" decoding="async">
+                    <img src="assets/images/gameplay/erwartet/horde-strasse-3-640.webp" srcset="assets/images/gameplay/erwartet/horde-strasse-3-640.webp 640w, assets/images/gameplay/erwartet/horde-strasse-3-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Drei Überlebende schießen auf eine Horde Zombies" decoding="async">
                     <div class="zh-erwartet-text">
                         <h3>Horde</h3>
                         <p>Weit draußen sind mehr Zombies unterwegs. Dafür findest du dort auch bessere Sachen.</p>
@@ -249,6 +207,48 @@
                         <ul>
                             <li>Besiegst du ihn, kannst du beim Spezialhändler kaufen</li>
                             <li>Der Spezialhändler steht neben dem Schmied</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div id="erwartet-instanzen-inhalt" class="zh-erwartet-tab" role="tabpanel" aria-labelledby="erwartet-instanzen" hidden>
+                <div class="zh-erwartet-wahl" role="tablist" aria-label="Einträge">
+                    <button type="button" id="erwartet-k-keller" role="tab" aria-selected="true" aria-controls="erwartet-e-keller">Keller</button>
+                    <button type="button" id="erwartet-k-kaldrais" role="tab" aria-selected="false" aria-controls="erwartet-e-kaldrais" tabindex="-1">Kaldrais</button>
+                    <button type="button" id="erwartet-k-hallenbad" role="tab" aria-selected="false" aria-controls="erwartet-e-hallenbad" tabindex="-1">Das alte Hallenbad</button>
+                </div>
+                <div id="erwartet-e-keller" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-keller">
+                    <img data-src="assets/images/gameplay/erwartet/keller-kampf-640.webp" data-srcset="assets/images/gameplay/erwartet/keller-kampf-640.webp 640w, assets/images/gameplay/erwartet/keller-kampf-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Kampf im Keller unter dem Gefängnis" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Keller</h3>
+                        <p>Unter dem Gefängnis im Norden führt eine blaue Stahltür nach unten. Dort wartet Wärter Likos.</p>
+                        <ul>
+                            <li>Jede Gruppe bekommt ihren eigenen Keller</li>
+                            <li>In jedem Raum ist ein Rätsel</li>
+                            <li>Seltene Beute, wenn du den Wärter besiegst</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-kaldrais" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-kaldrais" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/kaldrais-portal-640.webp" data-srcset="assets/images/gameplay/erwartet/kaldrais-portal-640.webp 640w, assets/images/gameplay/erwartet/kaldrais-portal-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Soldaten und Kaldraier auf dem roten Boden von Kaldrais" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Kaldrais</h3>
+                        <p>Hinter dem Portal kommen die Gegner in Wellen. Soldaten halten mit dir die Sandsäcke. Jeder Spieler darf vier rufen.</p>
+                        <ul>
+                            <li>Mit Kaldraissplittern baust du Sperren, Minen und MGs</li>
+                            <li>Die Bestenliste zeigt, wer am weitesten kam</li>
+                            <li>Munition und Verbände nimmst du mit hinaus</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-hallenbad" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-hallenbad" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/hallenbad-lampe-640.webp" data-srcset="assets/images/gameplay/erwartet/hallenbad-lampe-640.webp 640w, assets/images/gameplay/erwartet/hallenbad-lampe-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Drei Überlebende zielen im alten Hallenbad auf den Bademeister" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Das alte Hallenbad</h3>
+                        <p>Im Freibad Ost springst du vom hohen Sprungturm. Unten warten der Bademeister und der Kachelgreifer.</p>
+                        <ul>
+                            <li>Unten musst du Rätsel lösen</li>
+                            <li>Stirbst du, kannst du im Erste-Hilfe-Haus aufwachen</li>
                         </ul>
                     </div>
                 </div>
