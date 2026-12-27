@@ -131,6 +131,13 @@ body.zh-home main.zh-neu .zh-neu-phase h3 { margin: 0 0 6px; font: 700 14.5px/1.
     @media (min-width: 641px) { .zh-neu .zh-neu-hero::before { background-image: url("../images/gameplay/zh-start-aussenposten-1920.webp"); background-position: min(0px, calc(100vw - 917px)) 50%; } }
     .zh-neu .zh-neu-hero::after { background: radial-gradient(ellipse 75% 50% at 50% 50%, rgba(15, 17, 16, .55), rgba(15, 17, 16, 0) 100%), linear-gradient(180deg, rgba(15, 17, 16, .35) 0%, rgba(15, 17, 16, .2) 50%, var(--neu-bg) 100%); }
     .zh-neu .zh-neu-hero-inhalt { padding: 40px 0 32px; }
+    /* Handy: Titel oben im Himmel, darunter das Monster frei, dann Text und Knöpfe. Das Bild beginnt 40 Pixel tiefer, darüber die Farbe des Himmels. */
+    @media (max-width: 640px) {
+        .zh-neu .zh-neu-hero { background: #050d18; }
+        .zh-neu .zh-neu-hero::before { top: 40px; }
+        .zh-neu .zh-neu-hero-inhalt { padding-top: 14px; }
+        .zh-neu .zh-neu-lead { margin-top: 70vw; }
+    }
     .zh-neu .zh-neu-abschnitt { padding: 28px 0; }
     .zh-neu .zh-neu-abschnitt:last-of-type { padding-bottom: 48px; }
     .zh-neu .zh-erwartet-tab { column-gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
