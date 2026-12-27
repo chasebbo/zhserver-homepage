@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="assets/css/header.css?v=20261001-original-logo">
     <link rel="stylesheet" href="assets/css/community-stats.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/identity.css?v=20261027-google1">
-    <script src="assets/js/translations.js?v=20261225-v134-37"></script>
+    <script src="assets/js/translations.js?v=20261227-v134-39"></script>
     <link rel="stylesheet" href="assets/css/community-pulse.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/homepage-chapters.css?v=20261025-band1">
     <link rel="stylesheet" href="assets/css/home-community.css?v=20261025-band1">
@@ -53,7 +53,7 @@
     <link rel="stylesheet" href="assets/css/zh-2026.css?v=20261216-since1">
     <link rel="stylesheet" href="assets/css/zh-pages.css?v=20261222-spielseite1">
     <link rel="stylesheet" href="assets/css/zh-kopf.css?v=20261122-stimmig1">
-    <link rel="stylesheet" href="assets/css/zh-start.css?v=20261225-punkt1">
+    <link rel="stylesheet" href="assets/css/zh-start.css?v=20261227-roadmap1">
     <script>
         // Abschnitte der früheren Startseite liegen jetzt im Archiv: alte Links und Anker weiterleiten.
         (function () {
@@ -207,6 +207,7 @@
                         <ul>
                             <li>Besiegst du ihn, kannst du beim Spezialhändler kaufen</li>
                             <li>Der Spezialhändler steht neben dem Schmied</li>
+                            <li>Schlägt er mit allen Armen zu, stell dich in eine Lücke</li>
                         </ul>
                     </div>
                 </div>
@@ -216,6 +217,7 @@
                     <button type="button" id="erwartet-k-keller" role="tab" aria-selected="true" aria-controls="erwartet-e-keller">Keller</button>
                     <button type="button" id="erwartet-k-kaldrais" role="tab" aria-selected="false" aria-controls="erwartet-e-kaldrais" tabindex="-1">Kaldrais</button>
                     <button type="button" id="erwartet-k-hallenbad" role="tab" aria-selected="false" aria-controls="erwartet-e-hallenbad" tabindex="-1">Das alte Hallenbad</button>
+                    <button type="button" id="erwartet-k-ubahn" role="tab" aria-selected="false" aria-controls="erwartet-e-ubahn" tabindex="-1">Alte U-Bahn</button>
                 </div>
                 <div id="erwartet-e-keller" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-keller">
                     <img data-src="assets/images/gameplay/erwartet/keller-kampf-640.webp" data-srcset="assets/images/gameplay/erwartet/keller-kampf-640.webp 640w, assets/images/gameplay/erwartet/keller-kampf-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Kampf im Keller unter dem Gefängnis" decoding="async">
@@ -224,8 +226,8 @@
                         <p>Unter dem Gefängnis im Norden führt eine blaue Stahltür nach unten. Dort wartet Wärter Likos.</p>
                         <ul>
                             <li>Jede Gruppe bekommt ihren eigenen Keller</li>
-                            <li>In jedem Raum ist ein Rätsel</li>
-                            <li>Seltene Beute, wenn du den Wärter besiegst</li>
+                            <li>In jedem Raum ist ein Rätsel, oben steht, was du tun musst</li>
+                            <li>Seltene Beute und Erfahrung, wenn ihr den Wärter besiegt</li>
                         </ul>
                     </div>
                 </div>
@@ -235,9 +237,9 @@
                         <h3>Kaldrais</h3>
                         <p>Hinter dem Portal kommen die Gegner in Wellen. Soldaten halten mit dir die Sandsäcke. Jeder Spieler darf vier rufen.</p>
                         <ul>
-                            <li>Mit Kaldraissplittern baust du Sperren, Minen und MGs</li>
+                            <li>Mit Kaldraissplittern baust du Sperren und Minen und machst die MGs stärker</li>
                             <li>Die Bestenliste zeigt, wer am weitesten kam</li>
-                            <li>Munition und Verbände nimmst du mit hinaus</li>
+                            <li>Verbände und etwas Munition nimmst du mit hinaus</li>
                         </ul>
                     </div>
                 </div>
@@ -245,10 +247,23 @@
                     <img data-src="assets/images/gameplay/erwartet/hallenbad-lampe-640.webp" data-srcset="assets/images/gameplay/erwartet/hallenbad-lampe-640.webp 640w, assets/images/gameplay/erwartet/hallenbad-lampe-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Drei Überlebende zielen im alten Hallenbad auf den Bademeister" decoding="async">
                     <div class="zh-erwartet-text">
                         <h3>Das alte Hallenbad</h3>
-                        <p>Im Freibad Ost springst du vom hohen Sprungturm. Unten warten der Bademeister und der Kachelgreifer.</p>
+                        <p>Im Freibad Ost springst du vom hohen Sprungturm. Der Bademeister unten sieht nichts, aber er hört dich.</p>
                         <ul>
-                            <li>Unten musst du Rätsel lösen</li>
-                            <li>Stirbst du, kannst du im Erste-Hilfe-Haus aufwachen</li>
+                            <li>Schleich dich durch das Labyrinth aus Umkleiden</li>
+                            <li>Unterwegs findest du Verbände und Munition</li>
+                            <li>Am Ende wartet der Kachelgreifer</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-ubahn" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-ubahn" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/ubahn-streckenwaerter-640.webp" data-srcset="assets/images/gameplay/erwartet/ubahn-streckenwaerter-640.webp 640w, assets/images/gameplay/erwartet/ubahn-streckenwaerter-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Ein Überlebender schießt am Gleis auf den Streckenwärter" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Alte U-Bahn</h3>
+                        <p>Unter dem Alten Bahnhof führt eine Stahltür nach unten. Dort wartet der Streckenwärter.</p>
+                        <ul>
+                            <li>Dienstbuch und Zettel sagen dir, wie du die Weichen stellst</li>
+                            <li>Bei rotem Licht ist er geschützt, bei Grün kannst du ihn treffen</li>
+                            <li>Der Strom am Gleis hilft dir im Kampf</li>
                         </ul>
                     </div>
                 </div>
@@ -261,7 +276,7 @@
                     <button type="button" id="erwartet-k-gewehre" role="tab" aria-selected="false" aria-controls="erwartet-e-gewehre" tabindex="-1">Gewehre</button>
                 </div>
                 <div id="erwartet-e-ritter" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-ritter">
-                    <img data-src="assets/images/gameplay/erwartet/ritter-burg-640.webp" data-srcset="assets/images/gameplay/erwartet/ritter-burg-640.webp 640w, assets/images/gameplay/erwartet/ritter-burg-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Ein Spieler in Ritterrüstung kämpft gegen Zombies" decoding="async">
+                    <img data-src="assets/images/gameplay/erwartet/ritter-burg-2-640.webp" data-srcset="assets/images/gameplay/erwartet/ritter-burg-2-640.webp 640w, assets/images/gameplay/erwartet/ritter-burg-2-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Ein Spieler in Ritterrüstung kämpft gegen Zombies" decoding="async">
                     <div class="zh-erwartet-text">
                         <h3>Ritter</h3>
                         <p>Der Schmied verkauft dir Helm, Harnisch, Schwert und Schild. Vorher musst du Wärter Likos besiegen.</p>
@@ -296,7 +311,7 @@
                     </div>
                 </div>
                 <div id="erwartet-e-gewehre" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-gewehre" hidden>
-                    <img data-src="assets/images/gameplay/erwartet/gewehre-fabrik-640.webp" data-srcset="assets/images/gameplay/erwartet/gewehre-fabrik-640.webp 640w, assets/images/gameplay/erwartet/gewehre-fabrik-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Zwei Überlebende schießen mit Gewehren auf Zombies" decoding="async">
+                    <img data-src="assets/images/gameplay/erwartet/gewehre-fabrik-2-640.webp" data-srcset="assets/images/gameplay/erwartet/gewehre-fabrik-2-640.webp 640w, assets/images/gameplay/erwartet/gewehre-fabrik-2-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Zwei Überlebende schießen mit Gewehren auf Zombies" decoding="async">
                     <div class="zh-erwartet-text">
                         <h3>Gewehre</h3>
                         <p>Es gibt Gewehre mit Dauerfeuer und Scharfschützengewehre für weite Schüsse.</p>
@@ -380,7 +395,7 @@
                     <img data-src="assets/images/gameplay/erwartet/emotes-640.webp" data-srcset="assets/images/gameplay/erwartet/emotes-640.webp 640w, assets/images/gameplay/erwartet/emotes-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Eine Überlebende winkt am Lagerfeuer, daneben das Rad mit den Gesten" decoding="async">
                     <div class="zh-erwartet-text">
                         <h3>Emotes</h3>
-                        <p>Halte Y und wähle eine von 16 Gesten. Am Handy tippst du auf RUFEN.</p>
+                        <p>Halte Y und wähle eine von 16 Gesten. Am Handy tippst du auf GESTEN.</p>
                         <ul>
                             <li>Zum Beispiel winken, danken oder um Hilfe rufen</li>
                             <li>Was du sagst, steht kurz über deinem Kopf</li>
@@ -411,6 +426,8 @@
                             <li>Altes Stahlwerk</li>
                             <li>Hafen im Süden</li>
                             <li>Mehr Land im Norden</li>
+                            <li>Schneegebiet mit Berghütte und Kälte</li>
+                            <li>Drei Goldstollen</li>
                             <li>Keller in Häusern</li>
                             <li>Römerreste, Viadukt, Kapellen und Mühlen</li>
                             <li>Hubschrauber</li>
@@ -426,6 +443,7 @@
                         <ul>
                             <li>Händler im Handelsdistrikt</li>
                             <li>Spezialhändler neben dem Schmied</li>
+                            <li>Tierarzt für deinen Hund</li>
                             <li>Hauptgeschichte und Aufträge für jeden Tag</li>
                             <li>Aufträge der Funkerin</li>
                             <li>Fertigkeiten und Ruf</li>
@@ -443,6 +461,7 @@
                             <li>Waffenbank</li>
                             <li>Fahrzeuge umbauen</li>
                             <li>Neue Möbel und Wandfarben</li>
+                            <li>Kleidung aus Fell nähen</li>
                             <li>Angeln, Holz hacken, Erz abbauen</li>
                         </ul>
                     </div>
@@ -467,24 +486,81 @@
                     </div>
                 </div>
             </div>
-            <div class="zh-neu-phase">
+            <div class="zh-neu-phase zh-neu-phase-breit">
                 <span class="zh-neu-status zh-neu-st-wip">In Arbeit</span>
                 <ul>
-                    <li>Kaldrais ausbauen: mehr MGs vor dem Portal, stärkere Soldaten</li>
                     <li>Weniger Ruckeln und Verbindungsabbrüche</li>
                     <li>Besser laufen am Handy</li>
                     <li>Neue Aufträge</li>
                     <li>Grafik- und Gameplay-Update</li>
+                    <li>Größere Basen mit mehr Teilen</li>
                 </ul>
             </div>
-            <div class="zh-neu-phase">
+            <div class="zh-neu-phase zh-neu-phase-breit">
                 <span class="zh-neu-status zh-neu-st-plan">Geplant</span>
-                <ul>
-                    <li>Mehr Instanzen</li>
-                    <li>Instanz im Alten Stahlwerk</li>
-                    <li>Mehr Inhalt</li>
-                    <li>Andere Welten</li>
-                </ul>
+                <div class="zh-neu-themen zh-neu-themen-plan">
+                    <div>
+                        <h3>Welt</h3>
+                        <ul>
+                            <li>Neuer Anfang mit Zugfahrt</li>
+                            <li>Einsatzzentrale vom Militär im Handelsdistrikt</li>
+                            <li>Großes Forschungszentrum im Osten</li>
+                            <li>Dunkle Nächte mit Taschenlampe</li>
+                            <li>Roter Rauch über dem Abwurf</li>
+                            <li>Echte Schüsse aus der Ferne hören</li>
+                            <li>Kirchen innen schöner</li>
+                            <li>Pferde reiten</li>
+                            <li>Mehr Inhalt</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Basis</h3>
+                        <ul>
+                            <li>Überlebende retten, die in deine Basis einziehen</li>
+                            <li>Fertige Zimmer für die Basis</li>
+                            <li>Geschütze zum Aufstellen</li>
+                            <li>Zelt als kleines Lager</li>
+                            <li>Garten ausbauen</li>
+                            <li>Trophäen für die Basis</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Kampf</h3>
+                        <ul>
+                            <li>Glutrücken, ein großes Monster aus Kaldrais</li>
+                            <li>Flughafen Westheide mit PvP und mehr Deckung</li>
+                            <li>PvP besser zu erkennen</li>
+                            <li>Beulen an Fahrzeugen</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Instanzen</h3>
+                        <ul>
+                            <li>Mehr Instanzen</li>
+                            <li>Instanz im Alten Stahlwerk</li>
+                            <li>Durch den Canyon in den Bunker</li>
+                            <li>Kaldrais erforschen</li>
+                            <li>Andere Welten</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Zusammen spielen</h3>
+                        <ul>
+                            <li>Gemeinsam die Karte zurückholen</li>
+                            <li>Funkgerät für Begegnungen draußen</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Geschichte und Anzeige</h3>
+                        <ul>
+                            <li>Die Geschichte geht weiter</li>
+                            <li>Mehr Funde zur Geschichte</li>
+                            <li>Leute im Handelsdistrikt erinnern sich an dich</li>
+                            <li>Neue Anzeige im Spiel</li>
+                            <li>Fotomodus</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

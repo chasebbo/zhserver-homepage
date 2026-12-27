@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "2026-12-25 Stand Alpha 0.4.0",
-    "purpose": "Spieler-Wiki für Zombiehölle Survival. Werte aus dem Spiel, Stand Alpha 0.4.0.",
+    "version": "2026-12-27 Stand Alpha 0.4.1",
+    "purpose": "Spieler-Wiki für Zombiehölle Survival. Werte aus dem Spiel, Stand Alpha 0.4.1.",
     "image_statuses": [
       "FINAL",
       "ENTWURF",
@@ -343,7 +343,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Lager mit 20 Plätzen. Ein Lager mit Inhalt lässt sich nicht abreißen, räume es vorher aus.",
+      "description": "Lager mit 20 Plätzen. Ein Lager mit Inhalt lässt sich nicht abreißen, räume es vorher aus. Du kannst ihr einen Namen geben, er steht über der Kiste und oben im Fenster. Das geht auch bei den anderen Lagern, beim Tresor nur für den Besitzer.",
       "usage": "Baumenü (B), Reiter HOLZ",
       "status": "IM SPIEL",
       "tags": [
@@ -1960,7 +1960,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-dog",
       "icon_color": "",
-      "description": "Eine Hütte und ein Napf für deinen Hund. Ist Futter im Napf, frisst er selbst daraus, wenn er Hunger hat.",
+      "description": "Eine Hütte und ein Napf für deinen Hund. Ist Futter im Napf, frisst er selbst daraus, wenn seine Treue sinkt.",
       "usage": "Baumenü (B)",
       "status": "IM SPIEL",
       "tags": [
@@ -2130,6 +2130,10 @@
         {
           "label": "Basisflagge",
           "value": "1"
+        },
+        {
+          "label": "Größe",
+          "value": "höchstens 980 Teile je Basis"
         }
       ],
       "stats_title": "Kosten im Baumenü",
@@ -2414,7 +2418,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-scissors",
       "icon_color": "",
-      "description": "Am Nähtisch machst du aus 2 Stoff 1 Verband und aus 4 Stoff und 1 Draht 3 Leere Sandsäcke.",
+      "description": "Am Nähtisch machst du aus 2 Stoff 1 Verband und aus 4 Stoff und 1 Draht 3 Leere Sandsäcke. Aus Fell und Stoff nähst du Fellmütze, Fellmantel, Fellhose und Fellstiefel.",
       "usage": "Baumenü (B), Reiter VERSORGUNG",
       "status": "IM SPIEL",
       "tags": [
@@ -2440,7 +2444,11 @@
         "availability": "available",
         "role": "player_build",
         "related_entries": [
-          "item_bandage_01"
+          "item_bandage_01",
+          "helmet_fur_01",
+          "jacket_fur_01",
+          "pants_fur_01",
+          "boots_fur_01"
         ]
       }
     },
@@ -2454,7 +2462,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-fire",
       "icon_color": "",
-      "description": "Macht aus 2 Fisch und 1 Holz 2 Räucherfisch. Räucherfisch macht satter.",
+      "description": "Macht aus 2 Fisch und 1 Holz 2 Räucherfisch. Räucherfisch macht satter. Aus 1 Wildfleisch, 2 Gemüse und 1 Holz wird 1 Heilsalbe.",
       "usage": "Baumenü (B), Reiter VERSORGUNG",
       "status": "IM SPIEL",
       "tags": [
@@ -2474,7 +2482,10 @@
       "stats_title": "Kosten im Baumenü",
       "presentation": {
         "availability": "available",
-        "role": "player_build"
+        "role": "player_build",
+        "related_entries": [
+          "item_salve_01"
+        ]
       }
     },
     {
@@ -3802,12 +3813,12 @@
       "category": "welt",
       "subcategory": "safezones",
       "visual_id": "world_adminbase_central_01",
-      "image": "assets/images/wiki/spiel-v134-28/world_adminbase_central_01.webp",
+      "image": "assets/images/wiki/spiel-v134-39/handelsdistrikt.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-city",
       "icon_color": "",
-      "description": "Der Handelsdistrikt liegt in der Mitte der Karte. Von jedem Tor führt eine Straße zum Kreisel mit der ZH-Fahne. Der Startbereich hat einen großen Platz am Lagerfeuer mit Auftragsbrett, Funkerin, Boxring und Schießstand. Am Handelsplatz stehen alle Händler, der Parkplatz liegt an der Südstraße. Turmwachen schießen auf Zombies im Handelsdistrikt und bis 30 Felder davor. Den PvP-Schalter stellst du hier oder im Handelsposten Nordwest um.",
+      "description": "Der Handelsdistrikt liegt in der Mitte der Karte. Von jedem Tor führt eine Straße zum Kreisel mit der ZH-Fahne. Der Startbereich hat einen großen Platz am Lagerfeuer mit Auftragsbrett, Funkerin, Boxring und Tierarzt. Der Schießstand ist im Hof hinter der Versorgung. Am Handelsplatz stehen alle Händler, der Parkplatz liegt an der Südstraße. Turmwachen schießen auf Zombies im Handelsdistrikt und bis 30 Felder davor. Den PvP-Schalter stellst du hier oder im Handelsposten Nordwest um.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -3838,7 +3849,8 @@
           "world_smithy_01",
           "npc_radio_operator_01",
           "world_vehicle_hall_01",
-          "world_subway_01"
+          "world_subway_01",
+          "world_vet_01"
         ]
       }
     },
@@ -3976,7 +3988,7 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_gas_station_01",
-      "image": "assets/images/wiki/spiel-20261206/148-world_gas_station_01.webp",
+      "image": "assets/images/wiki/spiel-v134-39/tankstelle.webp",
       "previous_image": "assets/images/wiki/master-kit-v1/gas-station-exterior-v1.png",
       "image_status": "FINAL",
       "icon": "fa-solid fa-city",
@@ -4022,7 +4034,7 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_police_01",
-      "image": "assets/images/wiki/spiel-v134-37/polizeistation.webp",
+      "image": "assets/images/wiki/spiel-v134-39/polizeistation.webp",
       "previous_image": "assets/images/wiki/master-kit-v1/police-architecture-quality-reference-v2.png",
       "image_status": "FINAL",
       "icon": "fa-solid fa-city",
@@ -4059,7 +4071,7 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_hospital_01",
-      "image": "assets/images/wiki/spiel-20261206/150-world_hospital_01.webp",
+      "image": "assets/images/wiki/spiel-v134-39/krankenhaus.webp",
       "previous_image": "assets/images/wiki/master-kit-v1/hospital-exterior-art-reference-v3.png",
       "image_status": "FINAL",
       "icon": "fa-solid fa-city",
@@ -4213,7 +4225,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-city",
       "icon_color": "",
-      "description": "Bürogebäude stehen in Nordheim, Weststadt, Stadt Ost und Stadt Süd, dazu der Stab im Fliegerhorst. Am Empfang, in den Büros und bei den Akten findest du Bargeld, Elektronik, Draht, Batterien und Kupfer. Karten findest du in Büros und im Eingang von Hochhäusern.",
+      "description": "Bürogebäude stehen in Nordheim, Weststadt, Stadt Ost und Stadt Süd, dazu der Stab am Flughafen Westheide. Am Empfang, in den Büros und bei den Akten findest du Bargeld, Elektronik, Draht, Batterien und Kupfer. Karten findest du in Büros und im Eingang von Hochhäusern.",
       "usage": "Gebäude in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -4373,6 +4385,10 @@
         {
           "label": "Magazin",
           "value": "50 Schuss"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "340 Münzen am Stand „Waffen“ oder beim Militär-Spezialhändler, ohne Ruf"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4562,6 +4578,10 @@
         {
           "label": "Magazin",
           "value": "50 Schuss"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "600 Münzen beim Militär-Spezialhändler, ohne Ruf"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4645,16 +4665,16 @@
     },
     {
       "id": "melee_sword_stone_01",
-      "name": "Schwert aus dem Stein",
+      "name": "Excalibur",
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "melee_sword_stone_01",
-      "image": "assets/images/wiki/spiel-v134-37/schwert_im_stein.webp",
+      "image": "assets/images/wiki/spiel-v134-39/excalibur.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-khanda",
       "icon_color": "",
-      "description": "Es steckt im Keller unter der Burgruine in einem Stein. Mit einer Spitzhacke und 25 Schlägen hackst du es frei. Jeder Spieler bekommt es einmal. Es schlägt wie das normale Schwert, leuchtet blau und lässt sich nicht verkaufen.",
+      "description": "Excalibur steckt im Keller unter der Burgruine in einem Stein. Mit einer Spitzhacke und 25 Schlägen hackst du es frei. Das geht nur einmal am Tag: Wer zuerst fertig ist, bekommt es, danach ist der Stein für alle leer. Um 6 Uhr morgens steckt es wieder drin. Jeder Spieler kann es nur einmal holen. Es schlägt wie das normale Schwert, leuchtet blau und lässt sich nicht verkaufen.",
       "usage": "Nahkampf",
       "status": "IM SPIEL",
       "tags": [
@@ -4804,6 +4824,10 @@
         {
           "label": "Magazin",
           "value": "50 Schuss"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "280 Münzen am Stand „Waffen“ oder beim Militär-Spezialhändler, ohne Ruf"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4848,6 +4872,10 @@
         {
           "label": "Magazin",
           "value": "50 Schuss"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "400 Münzen beim Militär-Spezialhändler, ohne Ruf"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -4858,7 +4886,7 @@
     },
     {
       "id": "rifle_sniper_legendary_01",
-      "name": "Legendäres Scharfschützengewehr",
+      "name": "Scharfschützengewehr",
       "category": "ausruestung",
       "subcategory": "waffen",
       "visual_id": "rifle_sniper_legendary_01",
@@ -4870,8 +4898,7 @@
       "usage": "Scharfschützengewehr",
       "status": "IM SPIEL",
       "tags": [
-        "Scharfschützengewehr",
-        "Legendär"
+        "Scharfschützengewehr"
       ],
       "stats": [
         {
@@ -4889,6 +4916,10 @@
         {
           "label": "Magazin",
           "value": "50 Schuss"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "900 Münzen beim Militär-Spezialhändler"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5404,6 +5435,14 @@
         {
           "label": "Platz",
           "value": "Weste"
+        },
+        {
+          "label": "Schutz",
+          "value": "fängt 13 % von jedem Treffer ab"
+        },
+        {
+          "label": "Alle fünf Teile",
+          "value": "zusammen 45 %"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5458,7 +5497,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-helmet-safety",
       "icon_color": "",
-      "description": "Gegen Treffer von Spielern nimmt ein Helm 15 % des Schadens ab. Teil der Ritterrüstung. Der Schmied verkauft ihn dir für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast.",
+      "description": "Teil der Ritterrüstung. Der Schmied verkauft ihn dir für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast.",
       "usage": "Helm",
       "status": "IM SPIEL",
       "tags": [
@@ -5469,11 +5508,15 @@
       "stats": [
         {
           "label": "Schutz",
-          "value": "15 % gegen Spieler"
+          "value": "fängt 12 % von jedem Treffer ab"
         },
         {
           "label": "Platz",
           "value": "Helm"
+        },
+        {
+          "label": "Alle fünf Teile",
+          "value": "zusammen 45 %"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -5923,7 +5966,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Munition für alle Gewehre: AKM, Sturmgewehr, G3, SVD und Legendäres Scharfschützengewehr. Du kaufst ein volles Magazin mit 50 Schuss.",
+      "description": "Munition für alle Gewehre: AKM, Sturmgewehr, G3, SVD und Scharfschützengewehr. Du kaufst ein volles Magazin mit 50 Schuss.",
       "usage": "Munition",
       "status": "IM SPIEL",
       "tags": [
@@ -6067,6 +6110,51 @@
       }
     },
     {
+      "id": "item_salve_01",
+      "name": "Heilsalbe",
+      "category": "loot",
+      "subcategory": "medizin",
+      "visual_id": "item_salve_01",
+      "image": "assets/images/wiki/spiel-v134-39/symbole/heilsalbe.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-box",
+      "icon_color": "",
+      "description": "Bleib 3 Sekunden stehen und reib dich ein. Danach kommen alle 3 Sekunden 5 Leben zurück, bis du wieder 100 hast. Nach einem Treffer macht sie 5 Sekunden Pause. Eine Blutung stoppt sie nicht, dafür brauchst du einen Verband.",
+      "usage": "Medizin",
+      "status": "IM SPIEL",
+      "tags": [
+        "Medizin"
+      ],
+      "stats": [
+        {
+          "label": "Leben",
+          "value": "bis zu 100 je Dose"
+        },
+        {
+          "label": "Preis",
+          "value": "60 Münzen am Stand „Medizin“, Ankauf 24 Münzen"
+        },
+        {
+          "label": "Selbst machen",
+          "value": "1 Wildfleisch, 2 Gemüse und 1 Holz im Räucherofen, 60 Sekunden"
+        },
+        {
+          "label": "Fundort",
+          "value": "selten in Badezimmern, Krankenhäusern und im Nordlager"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item",
+        "related_entries": [
+          "build_smoker_01",
+          "item_bandage_01"
+        ]
+      }
+    },
+    {
       "id": "item_antibiotics_01",
       "name": "Medizin",
       "category": "loot",
@@ -6196,7 +6284,7 @@
         },
         {
           "label": "Verkaufen",
-          "value": "2 Münzen"
+          "value": "2 Münzen bis 500 Stück am Tag, danach 1 Münze"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -6372,7 +6460,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Teil der Ritterrüstung, ohne Schutzwert. Der Schmied verkauft sie dir für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast.",
+      "description": "Teil der Ritterrüstung. Der Schmied verkauft sie dir für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast.",
       "usage": "Hose",
       "status": "IM SPIEL",
       "tags": [
@@ -6382,7 +6470,7 @@
       "stats": [
         {
           "label": "Schutz",
-          "value": "kein Schutzwert"
+          "value": "fängt 10 % von jedem Treffer ab"
         },
         {
           "label": "Platz",
@@ -6391,6 +6479,10 @@
         {
           "label": "Preis",
           "value": "2000 Münzen beim Schmied"
+        },
+        {
+          "label": "Alle fünf Teile",
+          "value": "zusammen 45 %"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -6409,7 +6501,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Teil der Ritterrüstung, ohne Schutzwert. Der Schmied verkauft sie dir für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast.",
+      "description": "Teil der Ritterrüstung. Der Schmied verkauft sie dir für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast.",
       "usage": "Schuhe",
       "status": "IM SPIEL",
       "tags": [
@@ -6419,7 +6511,7 @@
       "stats": [
         {
           "label": "Schutz",
-          "value": "kein Schutzwert"
+          "value": "fängt 5 % von jedem Treffer ab"
         },
         {
           "label": "Platz",
@@ -6428,6 +6520,10 @@
         {
           "label": "Preis",
           "value": "2000 Münzen beim Schmied"
+        },
+        {
+          "label": "Alle fünf Teile",
+          "value": "zusammen 45 %"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -6446,7 +6542,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-hand",
       "icon_color": "",
-      "description": "Teil der Ritterrüstung, ohne Schutzwert. Der Schmied verkauft sie dir für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast.",
+      "description": "Teil der Ritterrüstung. Der Schmied verkauft sie dir für 2000 Münzen, sobald du Wärter Likos im Keller besiegt hast.",
       "usage": "Hände",
       "status": "IM SPIEL",
       "tags": [
@@ -6456,7 +6552,7 @@
       "stats": [
         {
           "label": "Schutz",
-          "value": "kein Schutzwert"
+          "value": "fängt 5 % von jedem Treffer ab"
         },
         {
           "label": "Platz",
@@ -6465,6 +6561,10 @@
         {
           "label": "Preis",
           "value": "2000 Münzen beim Schmied"
+        },
+        {
+          "label": "Alle fünf Teile",
+          "value": "zusammen 45 %"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -6483,7 +6583,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-shield-halved",
       "icon_color": "",
-      "description": "Hose ohne Schutzwert.",
+      "description": "Weiße Hose für den Schnee.",
       "usage": "Hose",
       "status": "IM SPIEL",
       "tags": [
@@ -6502,12 +6602,232 @@
         {
           "label": "Preis",
           "value": "45 Münzen"
+        },
+        {
+          "label": "Kälte",
+          "value": "du frierst 10 % langsamer"
         }
       ],
       "stats_title": "Werte im Spiel",
       "presentation": {
         "availability": "available",
         "role": "item"
+      }
+    },
+    {
+      "id": "helmet_fur_01",
+      "name": "Fellmütze",
+      "category": "ausruestung",
+      "subcategory": "kleidung",
+      "visual_id": "helmet_fur_01",
+      "image": "assets/images/wiki/spiel-v134-39/symbole/fellmuetze.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-mitten",
+      "icon_color": "",
+      "description": "Eine warme Mütze mit Ohrenklappen. Du nähst sie am Nähtisch in deiner Basis. Zombies sehen dich damit etwas später. Fell bekommst du von Rehen, Hasen und Wildschweinen. Für alle vier Teile brauchst du 21 Fell und 5 Stoff. Zusammen halten sie 80 % der Kälte ab.",
+      "usage": "Helm",
+      "status": "IM SPIEL",
+      "tags": [
+        "Kleidung",
+        "Helm",
+        "Fell"
+      ],
+      "stats": [
+        {
+          "label": "Kälte",
+          "value": "du frierst 10 % langsamer"
+        },
+        {
+          "label": "Zombies",
+          "value": "sehen dich 5 % später"
+        },
+        {
+          "label": "Nähen",
+          "value": "3 Fell und 1 Stoff, 20 Sekunden"
+        },
+        {
+          "label": "Platz",
+          "value": "Helm"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "36 Münzen"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item",
+        "related_entries": [
+          "jacket_fur_01",
+          "pants_fur_01",
+          "boots_fur_01",
+          "build_sewing_table_01",
+          "world_snow_area_01"
+        ]
+      }
+    },
+    {
+      "id": "jacket_fur_01",
+      "name": "Fellmantel",
+      "category": "ausruestung",
+      "subcategory": "kleidung",
+      "visual_id": "jacket_fur_01",
+      "image": "assets/images/wiki/spiel-v134-39/symbole/fellmantel.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-mitten",
+      "icon_color": "",
+      "description": "Ein dicker Mantel aus mehreren Fellen. Du nähst ihn am Nähtisch in deiner Basis. Bei Regen und nachts sinkt dein Wohlbefinden damit nicht. Fell bekommst du von Rehen, Hasen und Wildschweinen. Für alle vier Teile brauchst du 21 Fell und 5 Stoff. Zusammen halten sie 80 % der Kälte ab.",
+      "usage": "Oberteil",
+      "status": "IM SPIEL",
+      "tags": [
+        "Kleidung",
+        "Jacke",
+        "Fell"
+      ],
+      "stats": [
+        {
+          "label": "Kälte",
+          "value": "du frierst 35 % langsamer"
+        },
+        {
+          "label": "Zombies",
+          "value": "hören dich 10 % schlechter"
+        },
+        {
+          "label": "Nähen",
+          "value": "8 Fell und 2 Stoff, 40 Sekunden"
+        },
+        {
+          "label": "Platz",
+          "value": "Oberteil"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "92 Münzen"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item",
+        "related_entries": [
+          "helmet_fur_01",
+          "pants_fur_01",
+          "boots_fur_01",
+          "build_sewing_table_01",
+          "world_snow_area_01"
+        ]
+      }
+    },
+    {
+      "id": "pants_fur_01",
+      "name": "Fellhose",
+      "category": "ausruestung",
+      "subcategory": "kleidung",
+      "visual_id": "pants_fur_01",
+      "image": "assets/images/wiki/spiel-v134-39/symbole/fellhose.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-mitten",
+      "icon_color": "",
+      "description": "Eine Hose aus Fell mit Leder an den Knien. Du nähst sie am Nähtisch in deiner Basis. Fell bekommst du von Rehen, Hasen und Wildschweinen. Für alle vier Teile brauchst du 21 Fell und 5 Stoff. Zusammen halten sie 80 % der Kälte ab.",
+      "usage": "Hose",
+      "status": "IM SPIEL",
+      "tags": [
+        "Kleidung",
+        "Hose",
+        "Fell"
+      ],
+      "stats": [
+        {
+          "label": "Kälte",
+          "value": "du frierst 20 % langsamer"
+        },
+        {
+          "label": "Hunger",
+          "value": "sinkt 5 % langsamer"
+        },
+        {
+          "label": "Nähen",
+          "value": "6 Fell und 1 Stoff, 30 Sekunden"
+        },
+        {
+          "label": "Platz",
+          "value": "Hose"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "66 Münzen"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item",
+        "related_entries": [
+          "helmet_fur_01",
+          "jacket_fur_01",
+          "boots_fur_01",
+          "build_sewing_table_01",
+          "world_snow_area_01"
+        ]
+      }
+    },
+    {
+      "id": "boots_fur_01",
+      "name": "Fellstiefel",
+      "category": "ausruestung",
+      "subcategory": "kleidung",
+      "visual_id": "boots_fur_01",
+      "image": "assets/images/wiki/spiel-v134-39/symbole/fellstiefel.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-mitten",
+      "icon_color": "",
+      "description": "Stiefel aus Fell, mit Lederriemen geschnürt. Du nähst sie am Nähtisch in deiner Basis. Fell bekommst du von Rehen, Hasen und Wildschweinen. Für alle vier Teile brauchst du 21 Fell und 5 Stoff. Zusammen halten sie 80 % der Kälte ab.",
+      "usage": "Schuhe",
+      "status": "IM SPIEL",
+      "tags": [
+        "Kleidung",
+        "Schuhe",
+        "Fell"
+      ],
+      "stats": [
+        {
+          "label": "Kälte",
+          "value": "du frierst 15 % langsamer"
+        },
+        {
+          "label": "Schritte",
+          "value": "10 % leiser"
+        },
+        {
+          "label": "Nähen",
+          "value": "4 Fell und 1 Stoff, 25 Sekunden"
+        },
+        {
+          "label": "Platz",
+          "value": "Schuhe"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "46 Münzen"
+        }
+      ],
+      "stats_title": "Werte im Spiel",
+      "presentation": {
+        "availability": "available",
+        "role": "item",
+        "related_entries": [
+          "helmet_fur_01",
+          "jacket_fur_01",
+          "pants_fur_01",
+          "build_sewing_table_01",
+          "world_snow_area_01"
+        ]
       }
     },
     {
@@ -6705,7 +7025,7 @@
         },
         {
           "label": "Ankauf",
-          "value": "keiner"
+          "value": "Kaldraier-Klinge 1400 Münzen, Kaldraier-Speer 1200 Münzen"
         }
       ],
       "stats_title": "Angaben",
@@ -6718,6 +7038,50 @@
           "armor_knight_01",
           "helmet_knight_01",
           "melee_sword_01"
+        ]
+      }
+    },
+    {
+      "id": "world_vet_01",
+      "name": "Tierarzt",
+      "category": "welt",
+      "subcategory": "safezones",
+      "visual_id": "world_vet_01",
+      "image": "assets/images/wiki/spiel-v134-39/tierarzt.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-paw",
+      "icon_color": "",
+      "description": "Der Tierarzt hat seine Praxis im Handelsdistrikt nahe beim Lagerfeuer. Am Behandlungstisch macht die Tierärztin deinen Hund wieder gesund, auch wenn er humpelt oder am Boden liegt. Futter und Verbände bekommst du dort auch. Nebenan sind vier Zwinger und ein Auslauf.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Handelsdistrikt",
+        "Händler",
+        "Hund"
+      ],
+      "stats": [
+        {
+          "label": "Behandlung",
+          "value": "40 Münzen, danach hat dein Hund volles Leben"
+        },
+        {
+          "label": "Dein Hund",
+          "value": "muss höchstens 12 m entfernt sein"
+        },
+        {
+          "label": "Kaufen",
+          "value": "Konserven 12 Münzen, Verband 20 Münzen"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "animal_dog_01",
+          "world_adminbase_central_01"
         ]
       }
     },
@@ -6874,7 +7238,7 @@
         },
         {
           "label": "Beute",
-          "value": "2 Kisten mit zwei Teilen aus AKM, Sturmgewehr, G3, SVD und Taktischem Rucksack, dazu 2 Kampfspritzen und 60 Schuss 7.62"
+          "value": "2 Kisten mit zwei Teilen aus AKM, Sturmgewehr, G3, SVD und Taktischem Rucksack, dazu 2 Kampfspritzen und 60 Schuss 7.62. Unterwegs liegen Verbände und Munition, für jeden Spieler eigene."
         },
         {
           "label": "Erfolg",
@@ -6882,7 +7246,11 @@
         },
         {
           "label": "Belohnung",
-          "value": "je Spieler 1, 2 oder 3 Gold, je nach Stufe"
+          "value": "je Spieler 1, 2 oder 3 Gold und 100, 200 oder 350 Erfahrung, je nach Stufe"
+        },
+        {
+          "label": "Hilfe",
+          "value": "Oben steht in einem Satz, was du als Nächstes tun musst"
         }
       ],
       "stats_title": "Angaben",
@@ -6903,12 +7271,12 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_pool_instance_01",
-      "image": "assets/images/wiki/spiel-v134-37/instanz_hallenbad.webp",
+      "image": "assets/images/wiki/spiel-v134-39/hallenbad_labyrinth.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-person-swimming",
       "icon_color": "",
-      "description": "Eine Instanz unter dem Freibad Ost. Du kommst hinein, wenn du im Freibad vom hohen Sprungturm springst. Unten warten Rätsel, der Bademeister und der Kachelgreifer. Im Startbecken kommst du jederzeit zurück zum Sprungturm. Wer im Freibad stirbt, kann im Erste-Hilfe-Haus am Freibad aufwachen. Erst wenn du den Kachelgreifer besiegt hast, kannst du beim Spezialhändler neben dem Schmied kaufen.",
+      "description": "Eine Instanz unter dem Freibad Ost. Du kommst hinein, wenn du im Freibad vom hohen Sprungturm springst. Unten landest du in einem dunklen Raum, dort passiert dir nichts. Danach kommen die erste Halle, ein Labyrinth aus Kabinen, Schränken und Duschen, die Umkleiden, der Technikkeller und das Wellenbad mit Säure. Der Bademeister sieht nichts, aber er hört dich. Hört er etwas, rennt er dorthin. Halte Strg oder drück C, dann schleichst du, am Handy tippst du auf MEHR und dann auf DUCKEN. In Kabinen und Schränken kannst du dich verstecken. Am Ende wartet der Kachelgreifer. Hast du ihn besiegt, kannst du beim Spezialhändler neben dem Schmied kaufen.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -6923,12 +7291,28 @@
           "value": "hoher Sprungturm im Freibad Ost"
         },
         {
-          "label": "Zurück",
-          "value": "jederzeit im Startbecken, du kommst wieder am Sprungturm an"
+          "label": "Hinaus",
+          "value": "jederzeit durch die Tür mit dem Schild AUSGANG in der ersten Halle, nach dem Sieg über die Rutsche beim Kachelgreifer"
         },
         {
-          "label": "Gegner",
-          "value": "Bademeister und Kachelgreifer"
+          "label": "Ohr oben im Bild",
+          "value": "STILL, LEISE, ZU LAUT oder ER HÖRT DICH"
+        },
+        {
+          "label": "Lärm",
+          "value": "Gehen hört er auf 9 m, eine Pfütze auf 14 m, einen Schuss auf 40 m, auf Mittel und Schwer noch weiter. Schleichen hört er nur auf 2 m"
+        },
+        {
+          "label": "Bademeister",
+          "value": "fällt nach 1500, 2250 oder 3300 Schaden um und steht nach 60, 45 oder 30 Sekunden wieder auf, je nach Stufe"
+        },
+        {
+          "label": "Zombies",
+          "value": "11, 15 oder 19, je nach Stufe"
+        },
+        {
+          "label": "Beute unterwegs",
+          "value": "Verbände, Munition und eine Kampfspritze, für jeden Spieler eigene"
         },
         {
           "label": "Aufwachen",
@@ -6936,7 +7320,7 @@
         },
         {
           "label": "Belohnung",
-          "value": "je Spieler 1, 2 oder 3 Gold, je nach Stufe. Nach dem Kachelgreifer kannst du beim Spezialhändler kaufen"
+          "value": "je Spieler 1, 2 oder 3 Gold und 100, 200 oder 350 Erfahrung, je nach Stufe. Nach dem Kachelgreifer kannst du beim Spezialhändler kaufen"
         }
       ],
       "stats_title": "Angaben",
@@ -6946,7 +7330,8 @@
         "related_entries": [
           "world_prison_cellar_01",
           "world_smithy_01",
-          "npc_radio_operator_01"
+          "npc_radio_operator_01",
+          "enemy_kachelgreifer_01"
         ]
       }
     },
@@ -6985,7 +7370,11 @@
         },
         {
           "label": "Belohnung",
-          "value": "je Spieler 1, 2 oder 3 Gold, je nach Stufe"
+          "value": "je Spieler 1, 2 oder 3 Gold und 100, 200 oder 350 Erfahrung, je nach Stufe"
+        },
+        {
+          "label": "Beute",
+          "value": "Unterwegs liegen Verbände und Munition, für jeden Spieler eigene"
         }
       ],
       "stats_title": "Angaben",
@@ -7005,7 +7394,7 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_pool_east_01",
-      "image": "assets/images/wiki/spiel-v134-37/freibad_ost.webp",
+      "image": "assets/images/wiki/spiel-v134-39/freibad_ost.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-water",
@@ -7040,7 +7429,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-industry",
       "icon_color": "",
-      "description": "Hinter der Ostroute stehen Hochofen, Hallen und Förderturm. Die Hallen kannst du betreten, drinnen gibt es Beute. Hier und an der Ostroute sind Säure-Zombies unterwegs, Spucker und Platzer. Ihre Säure bleibt eine Weile als Pfütze liegen. Das Stahlwerk steht mit Namen auf der Karte, und die Funkerin schickt dich jede Woche hierher.",
+      "description": "Hinter der Ostroute stehen Hochofen, Hallen und Förderturm. Die Hallen kannst du betreten, drinnen gibt es Beute. Hier und an der Ostroute sind Säure-Zombies unterwegs, Spucker und Platzer. Ihre Säure bleibt eine Weile als Pfütze liegen. Das Stahlwerk steht mit Namen auf der Karte, und die Funkerin schickt dich jede Woche hierher. Am Waldrand westlich vom Zaun liegt der Eingang zu einem Goldstollen.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7056,7 +7445,8 @@
         "role": "world_reference",
         "related_entries": [
           "armor_acid_suit_01",
-          "npc_radio_operator_01"
+          "npc_radio_operator_01",
+          "world_gold_tunnel_01"
         ]
       }
     },
@@ -7096,12 +7486,12 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_castle_ruin_01",
-      "image": "assets/images/wiki/spiel-v134-36/burgruine.webp",
+      "image": "assets/images/wiki/spiel-v134-39/burgruine.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-chess-rook",
       "icon_color": "",
-      "description": "Auf einem Hügel nördlich der Weststadt steht eine Burgruine. Ein Weg führt hinauf zu Burghof und Bergfried, dort gibt es Beute. Pass auf, sie ist nicht leer. Die Burgruine steht mit Namen auf der Karte, und die Funkerin schickt dich jede Woche hierher. Im Keller steckt ein Schwert in einem Stein.",
+      "description": "Auf einem Hügel nördlich der Weststadt steht eine Burgruine. Ein Weg führt hinauf zu Burghof und Bergfried, dort gibt es Beute. Pass auf, sie ist nicht leer. Die Burgruine steht mit Namen auf der Karte, und die Funkerin schickt dich jede Woche hierher. Im Hof führt dich ein Schild zum Keller. Dort steckt Excalibur in einem Stein, einmal am Tag für den, der es zuerst freihackt.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7212,7 +7602,7 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_north_sawmill_01",
-      "image": "assets/images/wiki/spiel-v134-37/saegewerk.webp",
+      "image": "assets/images/wiki/spiel-v134-39/saegewerk.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-tree",
@@ -7240,7 +7630,7 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_mountain_village_01",
-      "image": "assets/images/wiki/spiel-v134-37/bergdorf.webp",
+      "image": "assets/images/wiki/spiel-v134-39/bergdorf.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-church",
@@ -7269,12 +7659,12 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_alm_01",
-      "image": "assets/images/wiki/spiel-v134-37/alm.webp",
+      "image": "assets/images/wiki/spiel-v134-39/alm.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-mountain",
       "icon_color": "",
-      "description": "Hinter dem Bergdorf steht die Alm: eine Hütte aus Holz mit Steinsockel und Schindeldach, ein Stall und eine Weide mit Zaun. Du kommst über den Fahrweg vom Bergdorf hin.",
+      "description": "Hinter dem Bergdorf steht die Alm: eine Hütte aus Holz mit Steinsockel und Schindeldach, ein Stall und eine Weide mit Zaun. Du kommst über den Fahrweg vom Bergdorf hin. Von hier führt ein Pfad hinauf ins Schneegebiet zur Berghütte.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7287,7 +7677,157 @@
         "availability": "available",
         "role": "world_reference",
         "related_entries": [
-          "world_mountain_village_01"
+          "world_mountain_village_01",
+          "world_snow_area_01",
+          "world_mountain_hut_01"
+        ]
+      }
+    },
+    {
+      "id": "world_snow_area_01",
+      "name": "Schneegebiet",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_snow_area_01",
+      "image": "assets/images/wiki/spiel-v134-39/schneegebiet.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-snowflake",
+      "icon_color": "",
+      "description": "Im Norden hinter der Alm liegt Schnee. Dort wird dir kalt, je länger du draußen bist. Ein Pfad führt von der Alm zur Berghütte, weitere Pfade gehen zu einem Goldstollen und zu drei Signalfeuern. Zum Anzünden brauchst du je 1 Holz. Brennen alle drei, kommt ein Abwurf zu dem Feuer, das zuletzt angezündet wurde. Seid ihr zusammen dort, bekommt ihr ihn zusammen, und jeder hat seine eigenen Kisten.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Norden",
+        "Schnee",
+        "Beute"
+      ],
+      "stats": [
+        {
+          "label": "Signalfeuer",
+          "value": "1 Holz brennt 10 Minuten, mit Nachlegen bis 30 Minuten"
+        },
+        {
+          "label": "Abwurf",
+          "value": "einmal am Tag je Spieler, er landet etwa 5 Minuten nach dem dritten Feuer"
+        },
+        {
+          "label": "Wer ihn bekommt",
+          "value": "wer ein Feuer angezündet oder Holz nachgelegt hat und noch im Schnee ist, oder wer höchstens 30 m neben einem der Feuer steht"
+        },
+        {
+          "label": "Inhalt",
+          "value": "je Spieler 3 bis 5 Waffen oder Ausrüstungsteile und 40 Schuss Munition"
+        },
+        {
+          "label": "Liegt dort",
+          "value": "etwa 15 Minuten"
+        },
+        {
+          "label": "Gegner",
+          "value": "drei Zombies an jedem Signalfeuer, dazu die Zombies, die der Abwurf anlockt"
+        },
+        {
+          "label": "Neuer Tag",
+          "value": "um 6 Uhr, wie bei den Tagesaufträgen"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_mountain_hut_01",
+          "world_gold_tunnel_01",
+          "world_alm_01",
+          "helmet_fur_01",
+          "jacket_fur_01"
+        ]
+      }
+    },
+    {
+      "id": "world_mountain_hut_01",
+      "name": "Berghütte",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_mountain_hut_01",
+      "image": "assets/images/wiki/spiel-v134-39/berghuette.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-house-chimney",
+      "icon_color": "",
+      "description": "Die Berghütte ist verlassen und steht im Schnee über der Alm. Drinnen wird dir wieder warm. In vier Kisten liegen Verbände, Konserven, Stoff und Munition. Rund um die Hütte laufen Zombies herum. Als Basis besetzen kann sie niemand.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Norden",
+        "Schnee",
+        "Beute"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_snow_area_01",
+          "world_alm_01"
+        ]
+      }
+    },
+    {
+      "id": "world_gold_tunnel_01",
+      "name": "Goldstollen",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_gold_tunnel_01",
+      "image": "assets/images/wiki/spiel-v134-39/goldstollen.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-coins",
+      "icon_color": "",
+      "description": "Es gibt drei Goldstollen: im Steinbruch Nord, am Waldrand beim Alten Stahlwerk und im Schnee über der Alm. Mit E gehst du hinein. Drinnen baust du mit der Spitzhacke Gold ab, daneben steht eine Truhe. Gold und Truhe zählen für jeden Spieler einzeln, egal wer vorher da war. Drei Zombies bewachen den Stollen.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Gold",
+        "Beute",
+        "Gegner"
+      ],
+      "stats": [
+        {
+          "label": "Gold",
+          "value": "5 Barren je Stollen und Tag, je 5 Schläge mit der Spitzhacke"
+        },
+        {
+          "label": "Truhe",
+          "value": "einmal am Tag, mit Kampfspritze, 2 Verbänden, 40 Schuss 7.62 und einer Waffe oder einem Stück Ausrüstung"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "180 Münzen je Barren"
+        },
+        {
+          "label": "Gegner",
+          "value": "Steinbruch Nord zwei Arbeiter und ein Soldat, Altes Stahlwerk zwei Arbeiter und ein Säurespucker, über der Alm zwei Soldaten und ein Arbeiter"
+        },
+        {
+          "label": "Neuer Tag",
+          "value": "um 6 Uhr, wie bei den Tagesaufträgen"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_quarry_north_01",
+          "world_steelworks_01",
+          "world_snow_area_01",
+          "tool_pickaxe_01"
         ]
       }
     },
@@ -7302,7 +7842,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-mountain",
       "icon_color": "",
-      "description": "Im Norden hinter dem Nordtor liegt ein Steinbruch mit hoher Felswand. Daneben stehen auf dem Betriebshof eine Halle, eine Garage und ein Büro.",
+      "description": "Im Norden hinter dem Nordtor liegt ein Steinbruch mit hoher Felswand. Daneben stehen auf dem Betriebshof eine Halle, eine Garage und ein Büro. An der Felswand liegt der Eingang zu einem Goldstollen.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7315,7 +7855,8 @@
         "availability": "available",
         "role": "world_reference",
         "related_entries": [
-          "world_quarry_east_01"
+          "world_quarry_east_01",
+          "world_gold_tunnel_01"
         ]
       }
     },
@@ -7325,7 +7866,7 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_mountain_lake_01",
-      "image": "assets/images/wiki/spiel-v134-37/bergsee.webp",
+      "image": "assets/images/wiki/spiel-v134-39/bergsee.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-water",
@@ -7410,7 +7951,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-circle-radiation",
       "icon_color": "",
-      "description": "Kaldrais ist eine Instanz hinter einem Portal. Dort hältst du Welle um Welle durch, die Bestenliste am Portal zeigt, wer am weitesten gekommen ist. Vorne stehen MGs, Soldaten halten die Sandsäcke, und der Aufstieg ist leicht zu finden. Jeder Spieler darf vier Soldaten rufen. Mit Kaldraissplittern baust du Sperren, Minen und MG-Stellungen. Waffen und Westen, die du in Kaldrais aufhebst, bleiben dort, wenn du gehst. Munition und Verbände nimmst du mit.",
+      "description": "Kaldrais ist eine Instanz hinter einem Portal. Dort hältst du Welle um Welle durch, die Bestenliste am Portal zeigt, wer am weitesten gekommen ist. Vorne stehen MGs, Soldaten halten die Sandsäcke, und der Aufstieg ist leicht zu finden. Jeder Spieler darf vier Soldaten rufen. Mit Kaldraissplittern baust du Sperren, Minen und MG-Stellungen. Waffen und Westen, die du in Kaldrais aufhebst, bleiben dort, wenn du gehst. Verbände nimmst du mit, dazu höchstens 100 Schuss 7.62, 60 Schuss 9 mm und 12 Schrotpatronen mehr, als du mitgebracht hast. Die MGs kannst du mit Splittern ausbauen. Verbände liegen in zwei Kisten, eine davon gleich hinter den MGs. Am MG legst du mit T einen Verband an.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7442,7 +7983,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-trowel-bricks",
       "icon_color": "",
-      "description": "In Kaldrais baust du nicht mit Holz oder Metall, sondern mit Kaldraissplittern. Mit B öffnest du das Baumenü und wählst mit der Ziffer oder durch Tippen. Esc schließt es.",
+      "description": "In Kaldrais baust du nicht mit Holz oder Metall, sondern mit Kaldraissplittern. Mit B öffnest du das Baumenü und wählst mit der Ziffer oder durch Tippen. Esc schließt es. Stehst du an einem MG, öffnet B die Auswahl für den Ausbau. Jedes MG kann einen Ausbau haben, er gilt für alle und bis zum Ende des Durchgangs. Wechseln kostet wieder den vollen Preis.",
       "usage": "Baumenü in Kaldrais (B)",
       "status": "IM SPIEL",
       "tags": [
@@ -7478,6 +8019,18 @@
         {
           "label": "Brandfass",
           "value": "15 Splitter, verbrennt Zombies daneben"
+        },
+        {
+          "label": "MG zweiläufig",
+          "value": "80 Splitter, doppelt so viele Schüsse"
+        },
+        {
+          "label": "MG mit Feuermunition",
+          "value": "70 Splitter, Treffer brennen 4 Sekunden"
+        },
+        {
+          "label": "MG mit Granatwerfer",
+          "value": "120 Splitter, alle 5 Sekunden eine Granate"
         }
       ],
       "stats_title": "Kosten",
@@ -7585,6 +8138,10 @@
         {
           "label": "Preis",
           "value": "3500 Münzen und 8 Kaldraierklauen"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "1400 Münzen beim Schmied"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -7634,6 +8191,10 @@
         {
           "label": "Preis",
           "value": "3000 Münzen und 6 Kaldraierklauen"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "1200 Münzen beim Schmied"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -7687,6 +8248,10 @@
         {
           "label": "Preis",
           "value": "6500 Münzen"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "2600 Münzen beim Militär-Spezialhändler"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -7740,6 +8305,10 @@
         {
           "label": "Preis",
           "value": "9000 Münzen"
+        },
+        {
+          "label": "Verkaufen",
+          "value": "3600 Münzen beim Militär-Spezialhändler"
         }
       ],
       "stats_title": "Werte im Spiel",
@@ -7973,7 +8542,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-dog",
       "icon_color": "",
-      "description": "Draußen laufen Streuner herum. Geh langsam auf sie zu, wer rennt, vertreibt sie. Mit Futter und Geduld gehört einer dir. Er folgt dir, warnt vor Zombies und kämpft mit, und du gibst ihm einen Namen.",
+      "description": "Draußen laufen 14 Streuner herum, über ihnen steht ihr Name. Geh langsam auf sie zu, wer rennt, vertreibt sie. Hast du einen Streuner zweimal gefüttert und gestreichelt, gehört er dir, und du gibst ihm einen Namen. Er folgt dir, warnt vor Zombies und kämpft mit. In den meisten Fahrzeugen siehst du ihn mitfahren, im Pickup sitzt er hinten.",
       "usage": "Begleiter",
       "status": "IM SPIEL",
       "tags": [
@@ -7988,6 +8557,18 @@
         {
           "label": "Futter",
           "value": "Konserven, Fisch oder Fleisch, Gemüse mag er nicht"
+        },
+        {
+          "label": "Treue",
+          "value": "lila Balken unter deinen Werten, steigt durch Füttern und Streicheln. Draußen sinkt sie in 3 Stunden Spielzeit von voll auf leer, im Handelsdistrikt und in deiner Basis fünfmal langsamer. Bist du nicht im Spiel, sinkt sie nicht"
+        },
+        {
+          "label": "Wenig Treue",
+          "value": "unter 25 beißt er nur halb so stark, bei 0 kämpft er nicht mehr"
+        },
+        {
+          "label": "Gesund machen",
+          "value": "Verband oder für 40 Münzen beim Tierarzt"
         }
       ],
       "stats_title": "Angaben",
@@ -7995,7 +8576,8 @@
         "availability": "available",
         "role": "world_reference",
         "related_entries": [
-          "build_dog_house_01"
+          "build_dog_house_01",
+          "world_vet_01"
         ]
       }
     },
@@ -8083,6 +8665,56 @@
       }
     },
     {
+      "id": "enemy_kachelgreifer_01",
+      "name": "Kachelgreifer",
+      "category": "welt",
+      "subcategory": "tiere_gegner",
+      "visual_id": "enemy_kachelgreifer_01",
+      "image": "assets/images/wiki/spiel-v134-39/kachelgreifer.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-water",
+      "icon_color": "",
+      "description": "Der Kachelgreifer wartet am Ende des alten Hallenbads. Zuerst liegt er im Becken und schlägt mit seinen Armen zu. Einen Arm triffst du, wenn er nach dem Schlag auf den Fliesen liegt. Vier abgetrennte Arme treiben ihn aus dem Wasser. An Land kannst du ihn in den Pausen nach seinen Angriffen treffen, am besten, wenn er am Boden liegt. Dreht er sich nach oben, schlägt er gleich mit allen Armen zu: Stell dich in eine Lücke. Danach schützen ihn zwei Arme, die musst du zuerst wegschlagen. Hat er deinen Mitspieler gepackt, schieß auf den Kachelgreifer, dann lässt er los. Packt er dich, drück schnell E.",
+      "usage": "Gegner",
+      "status": "IM SPIEL",
+      "tags": [
+        "Gegner",
+        "Instanz",
+        "Freibad"
+      ],
+      "stats": [
+        {
+          "label": "Ort",
+          "value": "Das alte Hallenbad unter dem Freibad Ost"
+        },
+        {
+          "label": "Leben",
+          "value": "allein 2800, 3800 oder 5200, je nach Stufe. Für jeden weiteren Spieler kommt noch einmal so viel dazu, bis vier Spieler"
+        },
+        {
+          "label": "Schlag mit einem Arm",
+          "value": "22, 30 oder 40 Schaden, je nach Stufe"
+        },
+        {
+          "label": "Schlag mit allen Armen",
+          "value": "30, 40 oder 50 Schaden, je nach Stufe"
+        },
+        {
+          "label": "Belohnung",
+          "value": "je Spieler 1, 2 oder 3 Gold und 100, 200 oder 350 Erfahrung, je nach Stufe. Danach kannst du beim Spezialhändler neben dem Schmied kaufen"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_pool_instance_01"
+        ]
+      }
+    },
+    {
       "id": "world_prison_01",
       "name": "Gefängnis",
       "category": "welt",
@@ -8134,7 +8766,7 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_military_base_east_01",
-      "image": "assets/images/wiki/spiel-v134-27/world_military_base_east_01.webp",
+      "image": "assets/images/wiki/spiel-v134-39/militaerbasis_ost.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-flag",
@@ -8162,7 +8794,7 @@
         },
         {
           "label": "Fahrzeug",
-          "value": "ein 8x8 im Fahrzeughof"
+          "value": "ein Militärlaster im Fahrzeughof"
         },
         {
           "label": "Wachen",
@@ -8191,7 +8823,7 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-campground",
       "icon_color": "",
-      "description": "Das Nordlager der Armee liegt ganz im Norden, nordöstlich von Altenfeld. Ein doppelter Wall aus Sandkörben mit Stacheldraht umgibt Zelte und zwei Wachtürme, das Tor ist im Süden. Drei Hammerschläge auf den Wall geben dir 1 Draht und öffnen eine Lücke, die nach 2 Stunden wieder zu ist. In 8 Kisten liegen Militärwaffen, Munition, Westen und Sanitätszeug. Dazu stehen zwei Eagle und ein 8x8, die du fahren kannst.",
+      "description": "Das Nordlager der Armee liegt ganz im Norden, nordöstlich von Altenfeld. Ein doppelter Wall aus Sandkörben mit Stacheldraht umgibt Zelte und zwei Wachtürme, das Tor ist im Süden. Drei Hammerschläge auf den Wall geben dir 1 Draht und öffnen eine Lücke, die nach 2 Stunden wieder zu ist. In 8 Kisten liegen Militärwaffen, Munition, Westen und Sanitätszeug. Dazu stehen dort zwei Eagle und ein Militärlaster, die du fahren kannst.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -8206,7 +8838,7 @@
         },
         {
           "label": "Waffenschränke",
-          "value": "AKM 22 %, Sturmgewehr 22 %, G3 18 %, MP5 15 %, SVD 10 %, Schalldämpfer 8 %, Legendäres Scharfschützengewehr 5 %"
+          "value": "AKM 22 %, Sturmgewehr 22 %, G3 18 %, MP5 15 %, SVD 10 %, Schalldämpfer 8 %, Scharfschützengewehr 5 %"
         },
         {
           "label": "Metallschränke",
@@ -8242,7 +8874,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-plane",
       "icon_color": "",
-      "description": "Ganz im Westen liegt der Flughafen, halb zivil, halb Militär. Im Terminal kommst du in Schalterhalle, Kontrolle, Gepäckausgabe, Läden, Apotheke und zu den Gates. Dahinter liegen Startbahn, Hallen, Kasernen, Stab und Tanklager. Die beste Beute liegt in den beiden Flugzeugwracks. In das auf der Startbahn kannst du hineingehen.",
+      "description": "Ganz im Westen liegt der Flughafen, halb zivil, halb Militär. Im Terminal kommst du in Schalterhalle, Kontrolle, Gepäckausgabe, Läden, Apotheke und zu den Gates. Dahinter liegen Startbahn, Hallen, Kasernen, Stab und Tanklager. Die beste Beute liegt in den beiden Flugzeugwracks. In das Flugzeug auf der Startbahn kannst du hineingehen, das vor dem Terminal ist zu.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -8261,7 +8893,7 @@
         },
         {
           "label": "Flugzeugwrack",
-          "value": "2 Kisten, meist 7.62 Munition, Kampfspritze rund 19 %, Taktische Rüstung rund 8 %, SVD rund 5 %, Legendäres Scharfschützengewehr rund 3 %"
+          "value": "2 Kisten, meist 7.62 Munition, Kampfspritze rund 19 %, Taktische Rüstung rund 8 %, SVD rund 5 %, Scharfschützengewehr rund 3 %"
         },
         {
           "label": "Kasernen",
@@ -8308,7 +8940,12 @@
         "Rebellen",
         "Händler"
       ],
-      "stats": [],
+      "stats": [
+        {
+          "label": "Ware",
+          "value": "Feldration 25 Münzen, Rauchgranate 120, Rebellenjacke 300, Großes Magazin 1800"
+        }
+      ],
       "stats_title": "Angaben",
       "presentation": {
         "availability": "available",
@@ -8499,7 +9136,7 @@
         },
         {
           "label": "Plündern, je Rang",
-          "value": "Spürnase (3 % mehr Material, Essen, Munition und Münzen aus Kisten), Leise suchen (In Häusern sind deine Schritte 10 % leiser), Schlosser (Den Militärzaun brichst du 10 % schneller auf), Glückspilz (0,5 % Chance, dass eine Waffe oder Weste aus einer Kiste blau ist), Schatzsucher (Du entdeckst besondere Orte schon 10 m früher)"
+          "value": "Spürnase (3 % mehr Material, Essen, Munition und Münzen aus Kisten), Leise suchen (In Häusern sind deine Schritte 10 % leiser), Schlosser (Den Militärzaun brichst du 10 % schneller auf), Glückspilz (0,5 % Chance, dass eine Waffe oder Weste aus einer Kiste selten (blau) ist), Schatzsucher (Du entdeckst besondere Orte schon 10 m früher)"
         },
         {
           "label": "Handel und Gruppe, je Rang",
@@ -8509,7 +9146,57 @@
       "stats_title": "Angaben",
       "presentation": {
         "availability": "available",
-        "role": "game_ui"
+        "role": "game_ui",
+        "related_entries": [
+          "ui_stufen_01"
+        ]
+      }
+    },
+    {
+      "id": "ui_stufen_01",
+      "name": "Stufen von Waffen und Westen",
+      "category": "spieler",
+      "subcategory": "charakter",
+      "visual_id": "ui_stufen_01",
+      "image": "",
+      "previous_image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-layer-group",
+      "icon_color": "",
+      "description": "Waffen und Westen gibt es in drei Stufen. Du erkennst sie an der Farbe des Rahmens, und im Inventar steht die Stufe in Worten.",
+      "usage": "Inventar",
+      "status": "IM SPIEL",
+      "tags": [
+        "Spieler",
+        "Waffen",
+        "Westen"
+      ],
+      "stats": [
+        {
+          "label": "Normal",
+          "value": "weißer Rahmen"
+        },
+        {
+          "label": "Selten",
+          "value": "blauer Rahmen, 15 % besser, aus Instanzen auf Mittel und selten aus Kisten draußen"
+        },
+        {
+          "label": "Legendär",
+          "value": "lila Rahmen, 25 % besser, aus Instanzen auf Schwer und sehr selten aus Kisten weit draußen"
+        },
+        {
+          "label": "Excalibur",
+          "value": "hat keine Stufe"
+        }
+      ],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "game_ui",
+        "related_entries": [
+          "melee_sword_stone_01",
+          "ui_fertigkeiten_01"
+        ]
       }
     }
   ]

@@ -71,19 +71,22 @@ body.zh-2026 { --zh-w-militaer: #7fd38a; --zh-w-ueberlebende: #4fc3a8; --zh-w-in
 .zh-gates .zh-funk-note[hidden] { display: none; }
 /* Tore und Funk am PC nebeneinander, solange die Horden-Anzeige aus ist */
 @media (min-width: 981px) { .zh-lage-grid:has(.zh-gates.is-on):not(:has(.zh-horde.is-on)) .zh-funk { grid-column: span 2; } }
-/* Weltlage als Karte statt des Balkens: Ausschnitt der Spielkarte (West und Ost), je Ort ein Kreis in der Farbe seines Zustands,
+/* Weltlage als Karte statt des Balkens: die ganze Spielkarte, am Handy in zwei Hälften (West und Ost), je Ort ein Kreis in der Farbe seines Zustands,
    Größe nach dem Halbmesser des Ortes im Spiel, mindestens 12 px. Umkämpfte Orte pulsieren leicht. */
-.zh-lage-karte { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px; }
+.zh-lage-karte { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px; background: url("../images/lage/zh-weltkarte-20261227-1200.webp") center / 100% 100% no-repeat; }
 .zh-lage-karte[hidden] { display: none; }
-.zh-lage-karte-teil { position: relative; aspect-ratio: 2880 / 840; background: url("../images/lage/zh-lage-karte-west-1152.webp") center / 100% 100% no-repeat; }
-.zh-lage-karte-teil[data-map-part="ost"] { background-image: url("../images/lage/zh-lage-karte-ost-1152.webp"); }
+.zh-lage-karte-teil { position: relative; aspect-ratio: 3630 / 2690; }
 .zh-lage-karte-teil::before { content: ""; position: absolute; inset: 0; background: rgba(9, 12, 15, .5); }
 .zh-lage-ort { position: absolute; z-index: 1; width: max(12px, calc(var(--d) * 1%)); aspect-ratio: 1; border: 2px solid var(--zh-w); border-radius: 50%; background: color-mix(in srgb, var(--zh-w) 35%, transparent); box-shadow: 0 0 8px color-mix(in srgb, var(--zh-w) 55%, transparent); transform: translate(-50%, -50%); }
 .zh-lage-ort[hidden] { display: none; }
 .zh-lage-ort[data-state="umkaempft"] { animation: zhOrtPuls 1.6s ease-in-out infinite; }
 @keyframes zhOrtPuls { 50% { transform: translate(-50%, -50%) scale(1.3); box-shadow: 0 0 16px 4px color-mix(in srgb, var(--zh-w) 70%, transparent); } }
 @media (prefers-reduced-motion: reduce) { .zh-lage-ort[data-state="umkaempft"], .zh-gate.is-angriff .zh-gate-bar > span { animation: none; } }
-@media (max-width: 640px) { .zh-lage-karte { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-width: 640px) {
+    .zh-lage-karte { grid-template-columns: 1fr; gap: 2px; background: none; }
+    .zh-lage-karte-teil { overflow: hidden; background: url("../images/lage/zh-weltkarte-20261227-west-1200.webp") center / 100% 100% no-repeat; }
+    .zh-lage-karte-teil[data-map-part="ost"] { background-image: url("../images/lage/zh-weltkarte-20261227-ost-1200.webp"); }
+}
 .zh-horde { border-color: rgba(232, 96, 74, .45); animation: zhRedPulse 2.6s ease-in-out infinite; background: radial-gradient(ellipse 80% 140px at 50% 0, rgba(232, 96, 74, .1), transparent 80%), linear-gradient(145deg, rgba(36, 24, 22, .9), rgba(20, 15, 15, .95)); }
 .zh-horde-head { display: flex; justify-content: space-between; align-items: center; }
 .zh-horde .zh-eyebrow { color: #f0a08f; }
@@ -813,7 +816,6 @@ body.zh-play-page .zh-play-spalten [hidden] { display: none; }
 body.zh-play-page .zh-play-kasten { display: flex; flex-direction: column; }
 body.zh-play-page .zh-play-kopf { margin: 0; padding: 14px 20px; border-bottom: 1px solid var(--play-rand); }
 body.zh-play-page .zh-play-karte > div { display: flex; flex-direction: column; gap: 14px; padding: 20px 20px 0; }
-body.zh-play-page .zh-play-karte .zh-lage-karte { grid-template-columns: 1fr; gap: 2px; }
 body.zh-play-page .zh-play-karte .zh-wl-values > div { gap: 4px; }
 body.zh-play-page .zh-play-karte .zh-wl-values dt { font-size: 13px; }
 body.zh-play-page .zh-play-karte .zh-wl-num { font-size: 22px; color: var(--zh-w); }
@@ -862,7 +864,7 @@ body.zh-play-page .zh-play-tabinhalt .zh-gates > :is(h3, .zh-funk-note) { grid-c
 body.zh-play-page .zh-play-tabinhalt .zh-wp-panel { gap: 8px; }
 body.zh-play-page .zh-play-tabinhalt .zh-wp-places { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; }
 body.zh-play-page .zh-play-tabinhalt .zh-wp-places > li { grid-template-columns: 1fr; align-content: start; gap: 1px; min-height: 0; padding: 8px 0; }
-body.zh-play-page .zh-play-tabinhalt .zh-wp-places > li:nth-last-child(-n + 3) { border-bottom: 0; padding-bottom: 0; }
+body.zh-play-page .zh-play-tabinhalt .zh-wp-places > li:last-child { border-bottom: 0; padding-bottom: 0; }
 body.zh-play-page .zh-play-tabinhalt :is(.zh-wp-name, .zh-wp-state, .zh-wp-states dt) { font-size: 13px; }
 body.zh-play-page .zh-play-tabinhalt .zh-wp-states { grid-template-columns: 1fr 1fr; gap: 12px 20px; }
 body.zh-play-page .zh-play-tabinhalt .zh-wp-states > div { grid-template-columns: 1fr; row-gap: 2px; align-content: start; }
@@ -882,7 +884,7 @@ body.zh-play-page .zh-play-app a { color: var(--zh-gold); text-underline-offset:
     body.zh-play-page .zh-play-server { flex-basis: 100%; }
     body.zh-play-page .landing-server-worlds::before { content: none; }
     body.zh-play-page .zh-play-tabinhalt .zh-wp-places { grid-template-columns: 1fr 1fr; }
-    body.zh-play-page .zh-play-tabinhalt .zh-wp-places > li:nth-last-child(3) { border-bottom: 1px solid rgba(255, 255, 255, .07); padding-bottom: 8px; }
+    body.zh-play-page .zh-play-tabinhalt .zh-wp-places > li:nth-last-child(-n + 2) { border-bottom: 0; padding-bottom: 0; }
 }
 /* Merch und Kaffeekasse: gleich breit wie die Spalten darüber, Texte oben, Links unten auf einer Linie */
 body.zh-play-page .zh-play-support > .zh-eyebrow { margin: 0 0 14px; }

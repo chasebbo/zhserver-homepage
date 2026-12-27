@@ -25,24 +25,31 @@
         el.addEventListener("animationend", () => el.classList.remove("is-flash"), { once: true });
     }
 
-    // Die vier Zustände und die 12 Orte in fester Reihenfolge, Namen DE und EN
+    // Die vier Zustände und die 28 Orte in fester Reihenfolge, Namen DE und EN
     const STATES = ["militaer", "ueberlebende", "infiziert", "umkaempft"];
     const STATE_NAMES = { militaer: ["Militär", "Military"], ueberlebende: ["Überlebende", "Survivors"], infiziert: ["Infiziert", "Infected"], umkaempft: ["Umkämpft", "Contested"] };
     const PLACES = {
-        safezone: ["Safezone", "Safe Zone"], hof_ost: ["Hof Ost", "East Farm"], steinbruch_ost: ["Steinbruch Ost", "East Quarry"],
-        altdorf: ["Altdorf", "Altdorf"], tankstelle_ost: ["Tankstelle Ost", "East Gas Station"], konvoi: ["Ausgebrannter Konvoi", "Burnt-Out Convoy"],
-        grenzstadt: ["Grenzstadt", "Grenzstadt"], kontrollpunkt_ost: ["Kontrollpunkt Ost", "East Checkpoint"], militaerbasis_ost: ["Militärbasis Ost", "Military Base East"],
-        portal_ost: ["Portal Ost", "East Portal"], gefaengnis: ["Gefängnis", "Prison"], handelsposten_nw: ["Handelsposten Nordwest", "Northwest Trading Post"]
+        safezone: ["Handelsdistrikt Sektor 4", "Trade District Sector 4"], hof_ost: ["Hof Brandt", "Brandt Farm"], steinbruch_ost: ["Steinbruch Ost", "East Quarry"], altdorf: ["Altdorf", "Altdorf"],
+        tankstelle_ost: ["Tankstelle Ost", "East Gas Station"], konvoi: ["Ausgebrannter Konvoi", "Burnt-Out Convoy"], grenzstadt: ["Grenzstadt", "Grenzstadt"], kontrollpunkt_ost: ["Kontrollpunkt Ost", "East Checkpoint"],
+        militaerbasis_ost: ["Militärbasis Ost", "Military Base East"], portal_ost: ["Portal Ost", "East Portal"], gefaengnis: ["Gefängnis", "Prison"], handelsposten_nw: ["Handelsposten Nordwest", "Northwest Trading Post"],
+        nordheim: ["Nordheim", "Nordheim"], weststadt: ["Weststadt", "Weststadt"], oststadt: ["Oststadt", "Oststadt"], suedstadt: ["Südstadt", "Südstadt"],
+        flughafen_westheide: ["Flughafen Westheide", "Westheide Airport"], westhof: ["Westhof", "West Farm"], burgruine: ["Burgruine", "Castle Ruin"], hafen: ["Hafen", "Harbour"],
+        rebellenbasis: ["Rebellenbasis", "Rebel Base"], freibad_ost: ["Freibad Ost", "East Outdoor Pool"], altes_stahlwerk: ["Altes Stahlwerk", "Old Steelworks"], bergdorf: ["Bergdorf", "Bergdorf"],
+        alm: ["Alm", "Alpine Hut"], saegewerk: ["Sägewerk", "Sawmill"], steinbruch_nord: ["Steinbruch Nord", "North Quarry"], berghuette: ["Berghütte", "Mountain Hut"]
     };
     const en = () => lang.language === "en";
 
     // Lagekarte (14.12.2026): Mittelpunkt und Halbmesser jedes Ortes in Zellen, aus world_status.gd im Spiel (places()).
-    // Die Karte zeigt die Spielkarte von x 0 bis 5760 und y 60 bis 900, geteilt in West (bis x 2880) und Ost.
-    const MAP = { y0: 60, h: 840, half: 2880 };
+    // Die Karte zeigt seit v134-39 die ganze Welt von x -1500 bis 5760 und y -1250 bis 1440, geteilt in West (bis x 2130) und Ost.
+    const MAP = { x0: -1500, y0: -1250, h: 2690, half: 3630 };
     const MAP_PLACES = {
-        handelsposten_nw: [152, 175, 20], safezone: [1430, 700, 95], hof_ost: [1616, 716, 25], steinbruch_ost: [1764, 702.5, 28],
-        altdorf: [2341, 811, 55], gefaengnis: [2528, 201, 35], tankstelle_ost: [2780, 797, 40], konvoi: [3455, 805, 45],
-        grenzstadt: [3800, 807, 80], kontrollpunkt_ost: [4702, 800, 30], militaerbasis_ost: [5636, 760, 40], portal_ost: [5628, 743, 14]
+        safezone: [1430, 700, 95], hof_ost: [1616, 716, 25], steinbruch_ost: [1764, 702.5, 28], altdorf: [2341, 811, 55],
+        tankstelle_ost: [2780, 797, 40], konvoi: [3455, 805, 45], grenzstadt: [3800, 807, 80], kontrollpunkt_ost: [4702, 800, 30],
+        militaerbasis_ost: [5636, 760, 40], portal_ost: [5628, 743, 14], gefaengnis: [2528, 201, 35], handelsposten_nw: [152, 175, 20],
+        nordheim: [362, 77, 75], weststadt: [209, 642, 100], oststadt: [2691, 573, 90], suedstadt: [1451, 1271, 100],
+        flughafen_westheide: [-720, 400, 200], westhof: [-1432, 650, 50], burgruine: [266, 454, 35], hafen: [1271, 1334, 50],
+        rebellenbasis: [1625, 1356, 40], freibad_ost: [5150, 721, 40], altes_stahlwerk: [5375, 897, 55], bergdorf: [573, -571, 90],
+        alm: [689, -804, 28], saegewerk: [1295, -515, 38], steinbruch_nord: [2299, -499, 60], berghuette: [640, -902, 28]
     };
     // Tore des Handelsdistrikts: Kennung im Spiel (safezone_layout.gd GATES) und Name im Funk (GATE_RUSH_NAMES)
     const GATES = { north: ["N", "Nord", "north"], west: ["W", "West", "west"], east: ["E", "Ost", "east"], south: ["S", "Süd", "south"] };
@@ -131,13 +138,13 @@
             map.hidden = !world;
             if (!world) return;
             for (const [id, [x, y, radius]] of Object.entries(MAP_PLACES)) {
-                const part = map.querySelector(`[data-map-part="${x < MAP.half ? "west" : "ost"}"]`);
+                const part = map.querySelector(`[data-map-part="${x - MAP.x0 < MAP.half ? "west" : "ost"}"]`);
                 let dot = part.querySelector(`[data-map-place="${id}"]`);
                 if (!dot) {
                     dot = document.createElement("span");
                     dot.className = "zh-lage-ort";
                     dot.dataset.mapPlace = id;
-                    dot.style.left = (100 * (x % MAP.half) / MAP.half).toFixed(2) + "%";
+                    dot.style.left = (100 * ((x - MAP.x0) % MAP.half) / MAP.half).toFixed(2) + "%";
                     dot.style.top = (100 * (y - MAP.y0) / MAP.h).toFixed(2) + "%";
                     dot.style.setProperty("--d", (200 * radius / MAP.half).toFixed(2));
                     part.append(dot);
@@ -193,8 +200,14 @@
     // Vorschlag 14.12.2026: ?lage=ruhig oder ?lage=angriff zeigt Tore und Funk mit Beispieldaten (Funksprüche wie im Spiel).
     // Bei "angriff" wird Tor Süd angegriffen und die Safezone ist umkämpft. Ohne Antwort des Servers gelten die Startzustände des Spiels.
     const lageExample = ["ruhig", "angriff"].includes(new URLSearchParams(location.search).get("lage")) ? new URLSearchParams(location.search).get("lage") : null;
-    const START = { safezone: "ueberlebende", hof_ost: "infiziert", steinbruch_ost: "infiziert", altdorf: "infiziert", tankstelle_ost: "infiziert", konvoi: "infiziert", grenzstadt: "infiziert",
-        kontrollpunkt_ost: "militaer", militaerbasis_ost: "militaer", portal_ost: "militaer", gefaengnis: "infiziert", handelsposten_nw: "ueberlebende" };
+    const START = {
+        safezone: "ueberlebende", hof_ost: "infiziert", steinbruch_ost: "infiziert", altdorf: "infiziert",
+        tankstelle_ost: "infiziert", konvoi: "infiziert", grenzstadt: "infiziert", kontrollpunkt_ost: "militaer",
+        militaerbasis_ost: "militaer", portal_ost: "militaer", gefaengnis: "infiziert", handelsposten_nw: "ueberlebende",
+        nordheim: "infiziert", weststadt: "infiziert", oststadt: "infiziert", suedstadt: "infiziert",
+        flughafen_westheide: "infiziert", westhof: "infiziert", burgruine: "infiziert", hafen: "ueberlebende",
+        rebellenbasis: "ueberlebende", freibad_ost: "infiziert", altes_stahlwerk: "infiziert", bergdorf: "infiziert",
+        alm: "infiziert", saegewerk: "infiziert", steinbruch_nord: "infiziert", berghuette: "infiziert" };
     function exampleWorld(world) {
         const places = new Map(world ? world.places : Object.entries(START).map(([id, state]) => [id, { name: "", state }]));
         const said = (min, de) => ({ at: Date.now() - min * 60000, de, en: radioEn(de) || de });

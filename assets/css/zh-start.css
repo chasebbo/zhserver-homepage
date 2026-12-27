@@ -105,6 +105,8 @@ body.zh-home main.zh-neu .zh-erwartet-text h3 { margin: 0 0 8px; font: 700 23px/
 .zh-neu .zh-neu-roadmap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
 .zh-neu .zh-neu-phase-breit { grid-column: 1 / -1; }
 .zh-neu .zh-neu-themen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px 20px; }
+.zh-neu .zh-neu-themen-plan { grid-template-columns: repeat(3, 1fr); }
+.zh-neu .zh-neu-phase-breit > ul { columns: 2; column-gap: 20px; }
 .zh-neu .zh-neu-phase { padding: 16px; border: 1px solid var(--neu-border); border-radius: 10px; background: var(--neu-surface); }
 .zh-neu .zh-neu-status { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 .zh-neu .zh-neu-st-ok { background: rgba(56, 183, 120, .16); color: #6ce0a6; }
@@ -142,6 +144,7 @@ body.zh-home main.zh-neu .zh-neu-phase h3 { margin: 0 0 6px; font: 700 14.5px/1.
     .zh-neu .zh-erwartet-tabs button { margin: 0; border-bottom: 1px solid var(--neu-border); }
     .zh-neu .zh-neu-roadmap, .zh-neu .zh-neu-themen { grid-template-columns: 1fr; }
     .zh-neu .zh-neu-roadmap { gap: 10px; }
+    .zh-neu .zh-neu-phase-breit > ul { columns: 1; }
     .zh-neu .zh-neu-phase { padding: 14px; }
 }
 @media (max-width: 520px) {
