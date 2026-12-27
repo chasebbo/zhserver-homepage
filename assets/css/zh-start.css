@@ -29,11 +29,15 @@ body.zh-home main.zh-neu {
 .zh-neu .zh-neu-btn-primary:hover { border-color: transparent; background: var(--neu-accent-hover); }
 .zh-neu .zh-neu-btn:focus-visible { outline: 2px solid var(--neu-accent); outline-offset: 3px; }
 
-/* Großer Bereich oben: das Bild mit dem Flugzeug, darüber der dunkle Verlauf aus dem Entwurf */
+/* Großer Bereich oben: das Bild vom Aussenposten, darüber der dunkle Verlauf aus dem Entwurf */
 .zh-neu .zh-neu-hero { position: relative; display: flex; align-items: center; min-height: 540px; overflow: hidden; background: var(--neu-bg); }
-/* Bild oben (Nachtrag 10): Sebastians Tagbild über die ganze Breite wie im Beispielbild, unten verankert, damit das ganze Flugzeug zu sehen ist.
-   Bis 1920 Pixel Breite leicht aufgezogen (höchstens 1920 / 1690), darüber nicht weiter: dann läuft es links und rechts weich ins Dunkle aus. */
-.zh-neu .zh-neu-hero::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, 1920px); transform: translateX(-50%); background: url("../images/gameplay/zh-start-flugzeug-tag-1690.webp") center bottom / cover no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%); }
+/* Bild oben (27.12.2026): Aussenposten Nord mit Monster, 1920 x 640. Senkrecht so gelegt, dass Fangarme und Füße im Ausschnitt sind.
+   Unter 1370 Pixel Breite rückt das Bild nach links, damit der rechte Fangarm nicht abgeschnitten wird.
+   Über 1920 Pixel wird es nicht weiter aufgezogen: dann läuft es links und rechts weich ins Dunkle aus.
+   Die früheren Flugzeugbilder (zh-start-flugzeug-tag-1690 und -900) liegen weiter in assets/images/gameplay/. */
+.zh-neu .zh-neu-hero::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: min(100%, 1920px); transform: translateX(-50%); background: url("../images/gameplay/zh-start-aussenposten-1920.webp") min(0px, calc(100vw - 1370px)) 40% / cover no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%); }
+/* Auf breiten Bildschirmen etwas nach rechts, damit der Titel den linken Fangarm nicht verdeckt */
+@media (min-width: 1500px) { .zh-neu .zh-neu-hero::before { transform: translateX(-46%); } }
 /* Dunkler Verlauf und Rand wie im Beispielbild: ringsum dunkler, in der Mitte hinter der Schrift etwas dunkler, unten weich in den Hintergrund */
 .zh-neu .zh-neu-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 32% 55% at 50% 48%, rgba(15, 17, 16, .5), rgba(15, 17, 16, 0) 100%), radial-gradient(ellipse 75% 95% at 50% 40%, rgba(15, 17, 16, .25) 40%, rgba(15, 17, 16, .85) 100%), linear-gradient(0deg, var(--neu-bg) 0%, rgba(15, 17, 16, 0) 30%); }
 .zh-neu .zh-neu-hero-inhalt { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 56px 0; text-align: center; }
@@ -121,8 +125,10 @@ body.zh-home main.zh-neu .zh-neu-phase h3 { margin: 0 0 6px; font: 700 14.5px/1.
     /* Hier steht die Kopfzeile im Fluss der Seite, der Platz für sie ist schon da. */
     body.zh-home main.zh-neu { padding-top: 0; }
     .zh-neu .zh-neu-hero { min-height: 0; }
-    /* Handy: Ausschnitt mit dem Flugzeug aus der kleineren Fassung */
-    .zh-neu .zh-neu-hero::before { width: 100%; background-image: url("../images/gameplay/zh-start-flugzeug-tag-900.webp"); background-position: 22% 100%; -webkit-mask-image: none; mask-image: none; }
+    /* Handy: eigenes Hochformat, oben angelegt, damit das Monster mit allen Fangarmen im Ausschnitt ist */
+    .zh-neu .zh-neu-hero::before { width: 100%; background-image: url("../images/gameplay/zh-start-aussenposten-handy-720.webp"); background-position: 50% 0; -webkit-mask-image: none; mask-image: none; }
+    /* Tablet: für das Hochformat ist der Bereich zu flach, darum das breite Bild mit dem Monster rechts */
+    @media (min-width: 641px) { .zh-neu .zh-neu-hero::before { background-image: url("../images/gameplay/zh-start-aussenposten-1920.webp"); background-position: min(0px, calc(100vw - 917px)) 50%; } }
     .zh-neu .zh-neu-hero::after { background: radial-gradient(ellipse 75% 50% at 50% 50%, rgba(15, 17, 16, .55), rgba(15, 17, 16, 0) 100%), linear-gradient(180deg, rgba(15, 17, 16, .35) 0%, rgba(15, 17, 16, .2) 50%, var(--neu-bg) 100%); }
     .zh-neu .zh-neu-hero-inhalt { padding: 40px 0 32px; }
     .zh-neu .zh-neu-abschnitt { padding: 28px 0; }
