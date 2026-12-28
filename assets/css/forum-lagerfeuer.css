@@ -1,0 +1,83 @@
+/* Forum am Lagerfeuer (28.12.2026): warmer Schein vom Bild rechts, warme Trennlinien, kleine runde Profilbilder.
+   Nur Aussehen, der Aufbau aus forum.css und forum-polish.css bleibt. */
+
+/* Unterzeile im Titel */
+.forum-page .forum-subtitle { margin: 12px 0 0; color: #b3a894; font-size: .9rem; line-height: 1.6; }
+.forum-page .forum-subtitle a { color: #e3c07a; text-decoration: none; }
+.forum-page .forum-subtitle a::before { content: "·"; margin: 0 .5em; color: rgba(205, 160, 86, .6); }
+.forum-page .forum-subtitle a:hover { color: #f6e0ae; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Feuerschein: hängt am Kasten mit dem Lagerfeuer und liegt hinter allen Kästen */
+.forum-page .forum-preparation { overflow-x: clip; }
+.forum-page .forum-workspace { position: relative; isolation: isolate; }
+.forum-page .forum-sidebar { position: relative; }
+.forum-page .forum-sidebar::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 110px;
+    left: 50%;
+    width: 1900px;
+    height: 1500px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgba(238, 138, 52, .34), rgba(214, 104, 34, .17) 32%, rgba(170, 78, 28, .07) 62%, transparent);
+}
+html.forum-detail-view .forum-page .forum-sidebar::before { opacity: .5; }
+.forum-page .forum-panel { background: linear-gradient(250deg, rgba(214, 118, 46, .085), transparent 55%), rgba(17, 23, 28, .9); border-color: rgba(205, 150, 86, .17); border-top-color: rgba(222, 164, 92, .4); }
+
+/* Kategorien: flache Zeilen mit dünnen warmen Linien statt einzelner Kästen */
+.forum-page #forum-overview .forum-panel-description { padding-bottom: 18px; }
+.forum-page .forum-list-heading { color: #a3978a; }
+.forum-page .forum-category-list { gap: 0; }
+.forum-page .forum-category-list li + li { border-top: 0; }
+.forum-page .forum-category-row,
+.forum-page .forum-category-list li:nth-child(even) .forum-category-row {
+    min-height: 92px;
+    border: 0;
+    border-top: 1px solid rgba(214, 150, 84, .2);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+.forum-page .forum-category-row:is(:hover, :focus-visible),
+.forum-page .forum-category-list li:nth-child(even) .forum-category-row:is(:hover, :focus-visible) {
+    transform: none;
+    border-top-color: rgba(214, 150, 84, .2);
+    background: linear-gradient(90deg, rgba(226, 132, 52, .05), rgba(226, 132, 52, .12));
+    box-shadow: none;
+}
+.forum-page .forum-category-activity { border-left-color: rgba(214, 150, 84, .2); }
+.forum-page .forum-category-empty .forum-category-count { display: none; }
+.forum-page .forum-category-empty .forum-category-activity { display: block; grid-column: 3; color: #b7a88f; font-size: .76rem; line-height: 1.6; text-wrap: balance; }
+
+/* Profilbilder */
+.forum-page .forum-last-person { display: flex; align-items: center; gap: 9px; min-width: 0; margin-top: 3px; }
+.forum-page .forum-last-person > .zh-public-avatar { width: 28px; height: 28px; border-color: rgba(222, 164, 92, .45); font-size: .6rem; text-decoration: none; }
+.forum-page .forum-last-person > span:last-child { display: grid; min-width: 0; line-height: 1.5; }
+.forum-page .forum-last-person .zh-public-name { font-size: .76rem; overflow: hidden; color: #d8cdb8; text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
+.forum-page .forum-last-person .zh-public-name[data-system-role] { color: var(--role-ink); }
+.forum-page .forum-last-person a.zh-public-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.forum-page .forum-last-person time { color: #a39d92; font-size: .7rem; }
+.forum-page .zh-account-trigger > .zh-public-avatar { width: 26px; height: 26px; margin: -3px 0; border-color: rgba(212, 168, 74, .5); font-size: .6rem; }
+.forum-page .zh-account-trigger:has(> .zh-public-avatar) > svg { display: none; }
+
+/* Am Lagerfeuer: das Bild läuft warm in die Liste aus */
+.forum-page .forum-corner { border-color: rgba(222, 150, 80, .3); background: linear-gradient(180deg, #2a1a0e 0, #1d1510 190px, #13161a 420px); }
+body.zh-2026.forum-page .forum-camp { min-height: 170px; -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent); mask-image: linear-gradient(to bottom, #000 45%, transparent); }
+.forum-page .forum-corner-body { margin-top: -26px; }
+html.forum-detail-view .forum-page .forum-corner-body { margin-top: 0; }
+.forum-page .forum-corner h2 { border-bottom-color: rgba(222, 150, 80, .28); }
+.forum-page .forum-active-topic { border-bottom-color: rgba(214, 150, 84, .18); }
+.forum-page .forum-active-topic:hover, .forum-page .forum-active-topic:focus-within, .forum-page .forum-active-topic.forum-clickable-row:hover { background: rgba(226, 132, 52, .1); }
+.forum-page .forum-active-topic .forum-last-person { margin-top: 6px; }
+
+@media (max-width: 900px) {
+    .forum-page .forum-sidebar::before { width: 1100px; height: 1300px; }
+    .forum-page .forum-corner .forum-camp { max-width: none; min-height: 210px; }
+}
+@media (max-width: 600px) {
+    .forum-page .forum-category-row { min-height: 0; }
+    .forum-page .forum-category-row .forum-category-activity { border-top-color: rgba(214, 150, 84, .14); }
+    .forum-page .forum-category-empty .forum-category-activity { grid-column: 1 / -1; }
+}

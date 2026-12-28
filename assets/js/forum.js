@@ -19,6 +19,23 @@
     const storageKey = "zhserver_forum_drafts_v1";
     const content = window.ZHForumContent;
     let ownPublicId = null, ownPublicProfile = null;
+    // Kopfzeile: eigenes Profilbild (oder Anfangsbuchstaben) statt des Personensymbols.
+    function renderHeaderAvatar() {
+        const trigger = document.querySelector('.zh-account-trigger');
+        if (!trigger) return;
+        const state = window.ZHIdentity.state;
+        const old = trigger.querySelector('.zh-public-avatar'), key = state.status === 'member' ? [state.displayName, ownPublicProfile?.avatar_path].join('|') : '';
+        if (old?.dataset.key === key) return;
+        old?.remove();
+        if (!key) return;
+        const face = window.ZHForum.avatar({ display_name: state.displayName, avatar_path: ownPublicProfile?.avatar_path });
+        face.setAttribute('aria-hidden', 'true'); face.dataset.key = key; trigger.prepend(face);
+    }
+    // account.js wird nachgeladen und legt den Knopf mit dem Namen erst dann an.
+    document.addEventListener('DOMContentLoaded', () => document.querySelector('[data-zh-account-loader]')?.addEventListener('load', renderHeaderAvatar));
+    function refreshOwnProfile() { ownPublicId = null; ownPublicProfile = null; renderIdentity(); }
+    document.addEventListener('zh:publicprofilechange', refreshOwnProfile);
+    window.addEventListener('storage', event => { if (event.key === 'zhserver_public_profile_revision') refreshOwnProfile(); });
     function renderIdentity() {
         const state = window.ZHIdentity.state;
         if (state.userId !== ownPublicId) {
@@ -37,10 +54,11 @@
         const parts = language.t(key, {name:'\u0000'}).split('\u0000');
         if (parts.length === 2) status.replaceChildren(document.createTextNode(parts[0]), window.ZHForum.name(profile), document.createTextNode(parts[1]));
         else status.textContent = language.t(key, {name:state.displayName || ''});
+        renderHeaderAvatar();
         document.getElementById("forum-preview-author").replaceChildren(window.ZHForum.name(profile));
         const previewAvatar = document.getElementById("forum-preview-avatar");
         previewAvatar.hidden = state.status !== "member";
-        previewAvatar.replaceChildren(window.ZHForum.avatar({ display_name: state.displayName }));
+        previewAvatar.replaceChildren(window.ZHForum.avatar({ display_name: state.displayName, avatar_path: ownPublicProfile?.avatar_path }));
         document.getElementById("forum-identity-login").hidden = !!state.userId;
         const canWrite = state.status === "member";
         titleInput.readOnly = !canWrite; bodyInput.readOnly = !canWrite;

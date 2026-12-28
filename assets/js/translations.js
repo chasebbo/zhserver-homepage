@@ -4283,6 +4283,9 @@ Object.assign(window.ZHTranslations.copy, {
   "forum-category-changelog": {de:"Changelog",en:"Changelog"}
 });
 Object.assign(window.ZHTranslations.messages, {
+  "forum.tagline": {de:"Das offizielle Forum der Community",en:"The official community forum"},
+  "forum.areasNote": {de:"Tausch dich mit anderen Überlebenden aus. Teile Feedback, Ideen und Erlebnisse.",en:"Talk to other survivors. Share feedback, ideas and stories."},
+  "forum.startFirst": {de:"Noch keine Beiträge. Starte das erste Gespräch!",en:"No posts yet. Start the first conversation!"},
   "forum.description.changelog": {de:"Entwicklung und größere Änderungen an Zombiehölle.",en:"Development updates and major changes to Zombiehölle."},
   "forum.changelogUpdate": {de:"UPDATE",en:"UPDATE"},
   "game.changelogForumIntro": {de:"Alle Änderungen und Entwicklungsstände findest du im Forum.",en:"You can find all changes and development updates in the forum."},

@@ -35,7 +35,7 @@
         }
         return el;
     }
-    // Eine Liste für Kopfzeile, Top 5 und Letzte Aktivität (19.12.2026): alle öffentlichen Themen samt Changelog, neueste Aktivität zuerst.
+    // Eine Liste für Top 5 und Letzte Aktivität (19.12.2026): alle öffentlichen Themen samt Changelog, neueste Aktivität zuerst.
     const publicTopics = () => snapshot ? snapshot.topics.filter(topic => !topic.hidden).sort(recentFirst) : [];
     const replies = count => lang.t(count === 1 ? 'forum.replyCountOne' : 'forum.replyCount', { count:count.toLocaleString(lang.locale) });
     function isRecent(value) {
@@ -80,6 +80,19 @@
         if (author.tagName === 'A') author.href = '#profile/' + post.author.user_id;
         line.append(author); return line;
     }
+    // Kleines rundes Profilbild, daneben Name und Datum. Ohne Bild zeigt api.avatar die Anfangsbuchstaben.
+    function person(post, when, linked = false) {
+        const line = node('span', '', 'forum-last-person'), copy = node('span');
+        if (post) {
+            const name = api.name(post.author, linked && post.author?.user_id ? 'a' : 'span');
+            if (name.tagName === 'A') name.href = '#profile/' + post.author.user_id;
+            const face = api.avatar(post.author, linked);
+            // Der Name daneben ist derselbe Link: Das Bild bleibt klickbar, wird aber nicht doppelt vorgelesen.
+            face.setAttribute('aria-hidden', 'true'); if (face.tagName === 'A') face.tabIndex = -1;
+            line.append(face); copy.append(name);
+        }
+        copy.append(when); line.append(copy); return line;
+    }
     function topicCell(topic) {
         const cell = node('span', '', 'forum-topic-activity');
         const ticket = generation;
@@ -100,17 +113,19 @@
             const activity = row.querySelector('.forum-category-activity');
             activity.removeAttribute('data-forum-i18n'); activity.setAttribute('data-i18n-ignore', '');
             activity.replaceChildren();
-            if (!stat?.topics) { activity.textContent = lang.t('forum.noActivity'); return; }
+            row.classList.toggle('forum-category-empty', !stat?.topics);
+            if (!stat?.topics) { activity.textContent = lang.t('forum.startFirst'); return; }
             const topic = topics.find(item => item.category === row.dataset.forumCategory && item.last_activity_at === stat.last_activity_at) || stat.latest_topic;
             if (!topic) { activity.append(timestamp(stat.last_activity_at)); return; }
             const title = node('span', topic.title, 'forum-last-topic'); title.title = topic.title;
             if(row.dataset.forumCategory==='changelog'){
-                activity.append(title,authorLine({author:topic.author}),node('time',window.ZHForumChangelog.date(topic)));return;
+                activity.append(title,person({author:topic.author},node('time',window.ZHForumChangelog.date(topic))));return;
             }
-            activity.append(title, authorLine(null), timestamp(topic.last_activity_at));
+            const waiting = person(null, timestamp(topic.last_activity_at));
+            activity.append(title, waiting);
             const ticket = generation;
             latest(topic).then(post => {
-                if (ticket === generation && activity.isConnected && activity.firstElementChild?.textContent === topic.title) activity.querySelector('.forum-last-author').replaceWith(authorLine(post));
+                if (post && ticket === generation && waiting.isConnected) waiting.replaceWith(person(post, timestamp(topic.last_activity_at)));
             });
         });
     }
@@ -131,10 +146,12 @@
             const suggestion = window.ZHForumSuggestion?.badge(topic); if (suggestion) item.append(suggestion);
             // Changelog ohne Ergänzung: nur das Datum, die Datenbank kennt dort keine Uhrzeit
             const onlyDate = topic.category === 'changelog' && activityAt(topic) === Date.parse(topic.last_activity_at);
-            item.append(meta, authorLine(null, true), onlyDate ? node('time', window.ZHForumChangelog.date(topic)) : timestamp(activityIso(topic)));
+            const when = () => onlyDate ? node('time', window.ZHForumChangelog.date(topic)) : timestamp(activityIso(topic));
+            const waiting = person(null, when());
+            item.append(meta, waiting);
             const ticket = generation;
             latest(topic).then(post => {
-                if (ticket === generation && item.isConnected) item.querySelector('.forum-last-author').replaceWith(authorLine(post, true));
+                if (post && ticket === generation && waiting.isConnected) waiting.replaceWith(person(post, when(), true));
             });
             window.ZHForumLinks.bind(item, link); return item;
         }));
@@ -197,5 +214,5 @@
         identity.subscribe(backgroundRefresh);
         backgroundRefresh();
     }
-    window.ZHForumActivity = Object.freeze({ connect, refresh, invalidate, categories, topicCell, replies, isRecent, lastAuthor:latest, authorLine, topics:publicTopics, activityIso });
+    window.ZHForumActivity = Object.freeze({ connect, refresh, invalidate, categories, topicCell, replies, isRecent });
 })();

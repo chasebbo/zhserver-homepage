@@ -39,34 +39,6 @@
     text-shadow: 0 2px 22px rgba(201, 120, 52, .12);
 }
 
-/* Community line: real forum data only (topics, replies, latest activity). */
-.forum-page .forum-pulse {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: center;
-    gap: 4px 8px;
-    margin: 12px 0 0;
-    color: #9aa6ae;
-    font-size: .82rem;
-}
-.forum-page .forum-pulse[hidden] { display: none; }
-.forum-page .forum-pulse::before {
-    content: "";
-    align-self: center;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #e09a48;
-    box-shadow: 0 0 9px rgba(224, 154, 72, .6);
-}
-.forum-page .forum-pulse-label { color: #b9a77a; }
-.forum-page .forum-pulse-topic { color: #ead9b0; font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
-.forum-page .forum-pulse-topic:hover { color: #f6e7c2; text-decoration: underline; text-underline-offset: 3px; }
-.forum-page .forum-pulse-topic:focus-visible { outline: 2px solid rgba(224, 178, 96, .8); outline-offset: 2px; border-radius: 2px; }
-.forum-page .forum-pulse-sep { color: rgba(205, 160, 86, .6); }
-.forum-page .forum-pulse-counts::before { content: "·"; margin: 0 8px 0 0; color: rgba(205, 160, 86, .6); }
-
 .forum-page .forum-intro-guest {
     display: flex;
     flex-direction: row;
@@ -306,8 +278,6 @@ html.forum-detail-view .forum-page .forum-corner-body { padding-top: 18px; }
     .forum-page .forum-intro { margin-bottom: 20px; padding-bottom: 18px; }
     /* Keep the existing guest actions compact below the centred activity line. */
     .forum-page .forum-intro-guest > span { display: none; }
-    .forum-page .forum-pulse-counts { flex-basis: 100%; padding-left: 0; }
-    .forum-page .forum-pulse-counts::before { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
