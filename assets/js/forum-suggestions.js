@@ -52,12 +52,5 @@
         box.append(row);
         return box;
     }
-    // The extra filter exists only in "Ideen & Vorschläge"; elsewhere it falls back to all topics.
-    function filterVisible(category) {
-        const node = document.querySelector('[data-forum-filter="accepted"]');
-        if (node) node.hidden = category !== 'ideas';
-        return category === 'ideas';
-    }
-    const matches = (topic, filter) => filter === 'accepted' ? status(topic) === 'accepted' : filter === 'all' || !!topic[filter];
-    window.ZHForumSuggestion = Object.freeze({ badge, threadNote, controls, filterVisible, matches });
+    window.ZHForumSuggestion = Object.freeze({ badge, threadNote, controls });
 })();

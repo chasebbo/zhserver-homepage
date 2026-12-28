@@ -4,10 +4,10 @@
     if (!document.body.classList.contains('forum-page') || !window.ZHForum) return;
     const api = window.ZHForum, identity = window.ZHIdentity, lang = window.ZHLanguage;
     const $ = id => document.getElementById(id);
-    let drafts, categoryData = null, threadData = null, profileData = null;
-    let categoryKey = '', threadKey = '', profileKey = '', overviewKey = '';
-    let categoryTicket = 0, threadTicket = 0, profileTicket = 0, overviewTicket = 0;
-    let publishing = false, replyBusy = false, editPost = null, replyRequest = null, overviewData = null;
+    let drafts, threadData = null, profileData = null;
+    let threadKey = '', profileKey = '';
+    let threadTicket = 0, profileTicket = 0;
+    let publishing = false, replyBusy = false, editPost = null, replyRequest = null;
     let moderationBusy = false, pendingDelete = null;
     const moderationReady = () => threadData?.moderation_version === 2;
     const userKey = () => identity.state.userId || 'guest';
@@ -76,49 +76,6 @@
         window.ZHForumLinks.bind(row, link);
         return row;
     }
-    function renderCategories(data) {
-        window.ZHForumActivity.categories(data);
-    }
-    async function overview() {
-        const key = userKey();
-        overviewKey = key; const ticket = ++overviewTicket;
-        bind('forum-server-status', 'forum.loading');
-        try {
-            const data = await window.ZHForumActivity.refresh();
-            if (ticket !== overviewTicket || !data) return;
-            overviewData = data; renderCategories(data); $('forum-server-status').hidden = true;
-        } catch (e) { overviewKey = ''; error('forum-server-status', e); }
-    }
-    function renderTopicList(filter) {
-        if (!categoryData) return;
-        const ideas = window.ZHForumSuggestion?.filterVisible(drafts.route().category);
-        if (filter === 'accepted' && !ideas) { document.querySelector('[data-forum-filter="all"]')?.click(); return; }
-        const topics = categoryData.topics.filter(t => window.ZHForumSuggestion ? window.ZHForumSuggestion.matches(t, filter) : filter === 'all' || t[filter]);
-        $('forum-server-topics').replaceChildren(...topics.map(topicItem));
-        $('forum-empty-topics').hidden = topics.length > 0;
-        $('forum-load-topics').hidden = categoryData.topics.length >= categoryData.total;
-        $('forum-category-compose').href = '#compose/' + drafts.route().category;
-        $('forum-category-compose').hidden = drafts.route().category === 'announcements' && !categoryData.can_announce;
-        if (filter !== 'all' && topics.length === 0 && categoryData.topics.length < categoryData.total) bind('forum-category-server-status', 'forum.moreForFilter');
-        else $('forum-category-server-status').hidden = true;
-        window.ZHForumChangelog.category(categoryData);
-    }
-    async function category(id, filter = 'all', more = false) {
-        if (!id) return;
-        if(id==='changelog')window.ZHForumChangelog.category({});
-        const key = id + ':' + userKey();
-        if (categoryKey === key && !more && categoryData) { renderTopicList(filter); return; }
-        if (categoryKey !== key) { categoryData = null; $('forum-server-topics').replaceChildren(); }
-        categoryKey = key; const ticket = ++categoryTicket;
-        bind('forum-category-server-status', 'forum.loading'); $('forum-load-topics').disabled = true;
-        try {
-            const data = await api.rpc('get_zh_forum', { p_category: id, p_offset: more ? categoryData?.topics.length || 0 : 0 });
-            if (ticket !== categoryTicket || drafts.route().category !== id) return;
-            categoryData = { ...data, topics: more ? [...categoryData.topics, ...data.topics] : data.topics };
-            renderCategories(data); renderTopicList(filter);
-        } catch (e) { categoryKey = ''; error('forum-category-server-status', e); $('forum-empty-topics').hidden = true; }
-        finally { $('forum-load-topics').disabled = false; }
-    }
     function renderPost(post, last = false) {
         const article = textNode('article', '', 'forum-post'); article.id = 'post-' + post.id;
         if (last) article.classList.add('forum-post-last');
@@ -181,9 +138,9 @@
         const move = textNode('form', '', 'forum-move-form');
         const label = textNode('label', lang.t('forum.moveCategory')); label.htmlFor = 'forum-move-category';
         const select = document.createElement('select'); select.id = 'forum-move-category'; select.setAttribute('data-i18n-ignore', '');
-        document.querySelectorAll('[data-forum-category]').forEach(row => {
-            if(row.dataset.forumCategory==='changelog')return;
-            const option = textNode('option', drafts.title(row.dataset.forumCategory)); option.value = row.dataset.forumCategory; select.append(option);
+        drafts.categories().forEach(id => {
+            if(id==='changelog')return;
+            const option = textNode('option', drafts.title(id)); option.value = id; select.append(option);
         });
         select.value = topic.category; select.disabled = !moderationReady() || moderationBusy;
         const moveButton = textNode('button', lang.t('forum.moveTopic'), 'forum-button forum-button-secondary'); moveButton.type='submit';
@@ -213,7 +170,7 @@
         moderationBusy = true; moderationControls(true); bind('forum-thread-server-status', 'forum.saving');
         try {
             await api.rpc('set_zh_forum_suggestion_status', { p_topic_id:id, p_status:status, p_note:note }, true, owner);
-            overviewKey=''; categoryKey=''; profileKey='';
+            profileKey='';
             window.ZHForumActivity.invalidate();
             if (drafts.route().id === id) await thread(id,false,true);
         } catch(e) { error('forum-thread-server-status', e); }
@@ -261,7 +218,7 @@
                 const opener = saved.posts.find(p => p.opener);
                 matches = saved.topic.title === payload.title.trim() && opener?.body === payload.body.trim();
             }
-            drafts.published(payload, matches); categoryKey=''; overviewKey=''; threadKey='';
+            drafts.published(payload, matches); threadKey='';
             window.ZHForumActivity.invalidate();
             location.hash = 'thread/' + result.topic_id;
         } catch (e) { error(origin, e); }
@@ -280,7 +237,7 @@
         try {
             await api.rpc('edit_zh_forum_post', { p_post_id:post.id,p_body:$('forum-edit-body').value,p_title:$('forum-edit-title').value,p_expected_at:post.updated_at }, true);
             if (drafts.route().id !== topicId) return;
-            editPost=null; $('forum-edit-form').hidden=true; categoryKey=''; overviewKey='';
+            editPost=null; $('forum-edit-form').hidden=true;
             window.ZHForumActivity.invalidate();
             await thread(topicId,false,true);
         } catch (e) { error('forum-edit-status', e); }
@@ -296,7 +253,7 @@
             await api.rpc('reply_zh_forum_topic',{p_request_id:replyRequest,p_topic_id:topicId,p_body:body},true);
             if (drafts.route().id !== topicId) return;
             $('forum-reply-body').value=''; replyRequest=null; $('forum-reply-status').hidden=true; window.ZHForumBilder?.refresh();
-            categoryKey=''; overviewKey=''; await thread(topicId,false,true);
+            await thread(topicId,false,true);
             window.ZHForumActivity.invalidate();
         } catch(e) { error('forum-reply-status',e); }
         finally { replyBusy=false; $('forum-reply-submit').disabled=false; }
@@ -331,7 +288,7 @@
             const args = { p_topic_id:id, p_action:action, p_value:value, p_post_id:postId };
             if (moderationReady()) args.p_category = category;
             await api.rpc(name, args, true, owner);
-            overviewKey=''; categoryKey=''; profileKey='';
+            profileKey='';
             window.ZHForumActivity.invalidate();
             if (permanent) cancelDelete();
             if (drafts.route().id !== id) return;
@@ -390,8 +347,8 @@
         drafts=controller;
         window.ZHForumChangelog.connect(controller);
         window.ZHForumActivity.connect(controller);
+        window.ZHForumFeed.connect(controller);
         document.querySelectorAll('[data-forum-publish]').forEach(b=>b.addEventListener('click',publish));
-        $('forum-load-topics').addEventListener('click',()=>category(drafts.route().category, document.querySelector('[data-forum-filter][aria-pressed="true"]').dataset.forumFilter, true));
         $('forum-load-posts').addEventListener('click',()=>thread(threadData.topic.id,true));
         $('forum-reply-form').addEventListener('submit',submitReply);
         $('forum-edit-form').addEventListener('submit',submitEdit);
@@ -406,16 +363,13 @@
         identity.subscribe(state => {
             if (pendingDelete && (state.userId !== pendingDelete.userId || state.status !== 'member')) cancelDelete();
         });
-        function refresh() { window.ZHForumActivity.invalidate(); categoryKey=''; threadKey=''; profileKey=''; overviewKey=''; const r=drafts.route(); if(r.view==='thread') thread(r.id); if(r.view==='profile') profile(r.id); if(r.view==='category') category(r.category); if(r.view==='overview') overview(); }
+        function refresh() { window.ZHForumActivity.invalidate(); threadKey=''; profileKey=''; const r=drafts.route(); if(r.view==='thread') thread(r.id); if(r.view==='profile') profile(r.id); }
         document.addEventListener('zh:publicprofilechange',refresh);
         document.addEventListener('zh:forumchange',refresh);
-        const reactionChanged=()=>{
-            categoryKey='';profileKey='';
-            if(drafts.route().view==='category'&&drafts.route().category==='changelog')category('changelog');
-        };
+        const reactionChanged=()=>{ profileKey=''; };
         document.addEventListener('zh:forumreactionchange',reactionChanged);
         window.addEventListener('storage',e=>{if(e.key==='zh_forum_reaction_revision')reactionChanged();});
         window.addEventListener('storage',e=>{if(e.key==='zhserver_public_profile_revision') refresh();});
     }
-    window.ZHForumContent=Object.freeze({connect,overview,category,thread,profile});
+    window.ZHForumContent=Object.freeze({connect,thread,profile});
 })();

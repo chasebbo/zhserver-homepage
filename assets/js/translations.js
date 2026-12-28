@@ -561,7 +561,7 @@ window.ZHTranslations = {
       "en": "General"
     },
     "forum-category-bugs": {
-      "de": "Bugs & Probleme",
+      "de": "Fehler & Probleme",
       "en": "Bugs & issues"
     },
     "forum-category-ideas": {
@@ -4283,6 +4283,16 @@ Object.assign(window.ZHTranslations.copy, {
   "forum-category-changelog": {de:"Changelog",en:"Changelog"}
 });
 Object.assign(window.ZHTranslations.messages, {
+  "forum.feed.subtitle": {de:"Entwicklungstagebuch und Spieler-Feedback",en:"Development diary and player feedback"},
+  "forum.feed.filter": {de:"Beiträge filtern",en:"Filter posts"},
+  "forum.feed.all": {de:"Alle Beiträge",en:"All posts"},
+  "forum.feed.changelogs": {de:"Changelogs",en:"Changelogs"},
+  "forum.feed.bugs": {de:"Fehler & Probleme",en:"Bugs & issues"},
+  "forum.feed.ideas": {de:"Ideen & Vorschläge",en:"Ideas & suggestions"},
+  "forum.feed.general": {de:"Allgemein",en:"General"},
+  "forum.feed.write": {de:"Beitrag schreiben",en:"Write a post"},
+  "forum.feed.changelog": {de:"Changelog",en:"Changelog"},
+  "forum.feed.empty": {de:"Hier gibt es noch keine Beiträge.",en:"There are no posts here yet."},
   "forum.description.changelog": {de:"Entwicklung und größere Änderungen an Zombiehölle.",en:"Development updates and major changes to Zombiehölle."},
   "forum.changelogUpdate": {de:"UPDATE",en:"UPDATE"},
   "game.changelogForumIntro": {de:"Alle Änderungen und Entwicklungsstände findest du im Forum.",en:"You can find all changes and development updates in the forum."},
