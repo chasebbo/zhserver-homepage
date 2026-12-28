@@ -1,17 +1,20 @@
-/* Status for topics in "Ideen & Vorschläge". Display for everyone; setting only via the admin-checked RPC. */
+/* Status for topics in "Ideen & Vorschläge" and, since 28.12.2026, "Bugs & Probleme". Display for everyone; setting only via the admin-checked RPC. */
 (() => {
     'use strict';
     if (window.ZHForumSuggestion) return;
     const lang = window.ZHLanguage;
     // The interface offers accepted/declined; other stored values are still shown readably.
     const known = ['accepted', 'declined', 'reviewing', 'in_progress', 'done'];
-    const status = topic => topic?.category === 'ideas' && known.includes(topic?.suggestion?.status) ? topic.suggestion.status : null;
+    // Bugs: nur diese drei, „done“ heißt dort „Behoben“.
+    const bugSteps = ['reviewing', 'in_progress', 'done'];
+    const status = topic => (topic?.category === 'ideas' ? known : topic?.category === 'bugs' ? bugSteps : []).includes(topic?.suggestion?.status) ? topic.suggestion.status : null;
+    const labelKey = (category, value) => category === 'bugs' && value === 'done' ? 'forum.bugStatus.done' : 'forum.suggestion.' + value;
     function badge(topic) {
         const value = status(topic); if (!value) return null;
         const node = document.createElement('span');
         node.className = 'forum-suggestion-badge'; node.dataset.suggestionStatus = value;
         node.setAttribute('data-i18n-ignore', '');
-        node.textContent = lang.t('forum.suggestion.' + value);
+        node.textContent = lang.t(labelKey(topic.category, value));
         return node;
     }
     function threadNote(topic) {
@@ -28,16 +31,29 @@
     }
     // Admin controls inside "Thema moderieren". The server decides; the buttons only call the checked RPC.
     function controls(topic, data, apply) {
-        if (topic?.category !== 'ideas' || !topic.can_moderate || data?.suggestion_status_version !== 1) return null;
+        // Bei Bugs erst, wenn die Datenbank es kann (bug_status_version).
+        const bug = topic?.category === 'bugs' && topic.bug_status_version === 1;
+        if ((topic?.category !== 'ideas' && !bug) || !topic.can_moderate || data?.suggestion_status_version !== 1) return null;
         const current = status(topic);
         const box = document.createElement('div'); box.className = 'forum-suggestion-controls';
         box.setAttribute('data-i18n-ignore', '');
-        const heading = document.createElement('h4'); heading.textContent = lang.t('forum.suggestionHeading'); box.append(heading);
+        const heading = document.createElement('h4'); heading.textContent = lang.t(bug ? 'forum.bugStatusHeading' : 'forum.suggestionHeading'); box.append(heading);
         const row = document.createElement('div'); row.className = 'forum-suggestion-actions';
         const button = (key, cls, handler) => {
             const node = document.createElement('button'); node.type = 'button'; node.className = 'forum-button ' + cls;
             node.textContent = lang.t(key); node.addEventListener('click', handler); return node;
         };
+        if (bug) {
+            for (const value of bugSteps) {
+                const step = button(labelKey('bugs', value), 'forum-button-secondary forum-bug-step', () => apply(value, null));
+                step.dataset.suggestionStatus = value;
+                step.disabled = current === value; step.setAttribute('aria-pressed', String(current === value));
+                row.append(step);
+            }
+            if (current) row.append(button('forum.suggestionClear', 'forum-button-secondary forum-suggestion-clear', () => apply(null, null)));
+            box.append(row);
+            return box;
+        }
         const accept = button('forum.suggestionAccept', 'forum-button-secondary forum-suggestion-accept', () => apply('accepted', null));
         accept.disabled = current === 'accepted';
         const reasonId = 'forum-suggestion-reason';

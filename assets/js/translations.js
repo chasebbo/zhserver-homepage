@@ -4325,6 +4325,8 @@ Object.assign(window.ZHTranslations.messages, {
   "forum.suggestion.reviewing": {de:"Wird geprüft",en:"Under review"},
   "forum.suggestion.in_progress": {de:"In Arbeit",en:"In progress"},
   "forum.suggestion.done": {de:"Umgesetzt",en:"Implemented"},
+  "forum.bugStatus.done": {de:"Behoben",en:"Fixed"},
+  "forum.bugStatusHeading": {de:"Status der Meldung",en:"Report status"},
   "forum.suggestionReasonShown": {de:"Begründung: {reason}",en:"Reason: {reason}"},
   "forum.suggestionHeading": {de:"Vorschlagsstatus",en:"Suggestion status"},
   "forum.suggestionAccept": {de:"Vorschlag angenommen",en:"Accept suggestion"},
