@@ -1,8 +1,9 @@
 /* Kopf der Spielfigur als Profilbild (28.12.2026).
    Das Spiel schickt aus seinem iframe {type:"zh-spielfigur", version:1, png:"data:image/png;base64,..."}, 96 x 96 Pixel.
    Gespeichert wird über den vorhandenen Weg für Profilbilder (Ablage zh-avatars, save_zh_forum_profile).
-   Woher ein Bild stammt, steht im Dateinamen: Selbst hochgeladene Bilder heißen nach crypto.randomUUID (Version 4),
-   Bilder aus dem Spiel nach dem Inhalt des Bildes mit der Versionsziffer 8. Gleicher Name heißt also gleiches Bild.
+   Es wird immer übernommen. Woher ein Bild stammt, steht im Dateinamen: Bilder aus dem Spiel heißen nach ihrem Inhalt
+   mit der Versionsziffer 8, gleicher Name heißt also gleiches Bild. Früher selbst hochgeladene Bilder (Version 4)
+   werden nirgends mehr gezeigt, bleiben aber in der Ablage liegen.
    Alles läuft nebenher. Was nicht passt oder nicht klappt, wird still verworfen. */
 (() => {
     'use strict';
@@ -76,14 +77,13 @@
         const { data, error } = await client.auth.getSession();
         return !error && data.session?.user?.id === owner && identity.state.userId === owner;
     }
-    const replaceable = path => !path || FROM_GAME.test(path);
 
     async function save(owner, bytes) {
         const blob = new Blob([bytes], { type: 'image/png' });
         if (!await readable(blob)) return;
         const path = await pathFor(owner, bytes);
         let profile = await ownProfile(owner);
-        if (profile.avatar_path === path || !replaceable(profile.avatar_path)) return;
+        if (profile.avatar_path === path) return;
         const store = client.storage.from(BUCKET);
         const upload = await store.upload(path, blob, { contentType: 'image/png', upsert: false, cacheControl: '31536000' });
         // Liegt dasselbe Bild schon in der Ablage, geht es damit weiter.
@@ -91,10 +91,10 @@
         if (upload.error && !existed) throw new Error('upload');
         let previous = null;
         try {
-            // Frisch lesen: Der Text im Profil bleibt, wie er jetzt ist, und ein inzwischen selbst hochgeladenes Bild auch.
+            // Frisch lesen: Der Text im Profil bleibt, wie er jetzt ist.
             profile = await ownProfile(owner); previous = profile.avatar_path;
             if (previous === path) return;
-            if (!replaceable(previous) || !await sameOwner(owner)) throw new Error('changed');
+            if (!await sameOwner(owner)) throw new Error('changed');
             const saved = await client.rpc('save_zh_forum_profile', { p_bio: profile.bio, p_avatar_path: path });
             if (saved.error || saved.data?.avatar_path !== path) throw new Error('save');
         } catch (error) {
@@ -105,6 +105,7 @@
         }
         try { localStorage.setItem('zhserver_public_profile_revision', String(Date.now())); } catch (_) { /* Ein Neuladen zeigt das Bild auch. */ }
         document.dispatchEvent(new CustomEvent('zh:publicprofilechange'));
+        // Aufgeräumt wird nur das vorige Bild aus dem Spiel.
         if (previous && FROM_GAME.test(previous) && await sameOwner(owner)) await store.remove([previous]);
         notBefore = Date.now() + PAUSE;
     }

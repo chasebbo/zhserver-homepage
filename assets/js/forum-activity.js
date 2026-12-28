@@ -80,7 +80,7 @@
         if (author.tagName === 'A') author.href = '#profile/' + post.author.user_id;
         line.append(author); return line;
     }
-    // Kleines rundes Profilbild, daneben Name und Datum. Ohne Bild zeigt api.avatar die Anfangsbuchstaben.
+    // Kleines rundes Profilbild, daneben Name und Datum. Ohne Bild aus dem Spiel zeigt api.avatar den Kaldraier.
     function person(post, when, linked = false) {
         const line = node('span', '', 'forum-last-person'), copy = node('span');
         if (post) {

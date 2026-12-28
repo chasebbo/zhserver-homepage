@@ -20,8 +20,13 @@
         if (!result.data || typeof result.data !== 'object') throw new Error('forum.networkError');
         return result.data;
     }
+    // Profilbild ist der Kopf der Figur aus dem Spiel. Solche Dateien tragen im Namen die Versionsziffer 8 (siehe game-figur.js).
+    // Alles andere, auch früher selbst hochgeladene Bilder, wird nicht gezeigt. Dafür steht der Kopf eines Kaldraiers.
+    // Dieselbe Regel gilt für die Kopfzeile in account.js.
+    const FROM_GAME = /^[0-9a-f-]{36}\/[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.png$/;
+    const FALLBACK = new URL('../images/profil/kaldraier-kopf.webp', document.currentScript.src).href;
     function avatarUrl(path) {
-        if (typeof path !== 'string' || !/^[0-9a-f-]{36}\/[0-9a-f-]{36}\.(webp|png|jpg)$/.test(path)) return null;
+        if (typeof path !== 'string' || !FROM_GAME.test(path)) return FALLBACK;
         return client.storage.from('zh-avatars').getPublicUrl(path).data.publicUrl;
     }
     function avatar(profile, linked = false) {
@@ -29,14 +34,9 @@
         node.className = 'zh-public-avatar';
         node.setAttribute('data-i18n-ignore', '');
         if (node.tagName === 'A') { node.href = '#profile/' + profile.user_id; node.setAttribute('aria-label', profile.display_name); }
-        const url = avatarUrl(profile?.avatar_path);
-        const initials = (profile?.display_name || '?').slice(0, 2);
-        node.textContent = initials;
-        if (url) {
-            const img = document.createElement('img'); img.src = url; img.alt = ''; img.width = 256; img.height = 256;
-            img.loading = 'lazy'; img.addEventListener('error', () => { node.textContent = initials; }, { once: true });
-            node.replaceChildren(img);
-        }
+        const img = document.createElement('img'); img.src = avatarUrl(profile?.avatar_path); img.alt = ''; img.width = 96; img.height = 96;
+        img.loading = 'lazy'; img.addEventListener('error', () => { img.src = FALLBACK; }, { once: true });
+        node.append(img);
         return node;
     }
     function labels(profile) {

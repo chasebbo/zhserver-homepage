@@ -117,6 +117,9 @@
  .forum-page .forum-topic-count::before, .forum-page .forum-topic-views::before { content: attr(data-label) ' '; font-size: .65rem; color: var(--forum-soft); }
 }
 .account-page .profile-community-form { display: grid; gap: 17px; margin-top: 22px; }
+.account-page .profile-figure { display: flex; align-items: center; gap: 16px; }
+.account-page .profile-figure .zh-public-avatar { width: 72px; height: 72px; }
+.account-page .profile-figure p { margin: 0; color: #c3ced7; font-size: .84rem; line-height: 1.6; }
 .account-page .profile-community-form label { display: block; color: #d5dce3; font-size: .8rem; margin-bottom: 8px; }
 .account-page .profile-community-form :is(textarea,input[type=file]) { width: 100%; max-width: 100%; color: #dce3ea; background: #10171f; border: 1px solid rgba(170,186,202,.2); border-radius: 5px; padding: 11px; font: inherit; font-size: .82rem; }
 .account-page .profile-community-form small { display: block; color: #98a8b6; font-size: .71rem; line-height: 1.55; margin-top: 8px; }

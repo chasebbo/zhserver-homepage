@@ -1,10 +1,10 @@
-/* Own avatar/bio use the central UUID; display_name and private account fields stay unchanged. */
+/* Own bio uses the central UUID; display_name and private account fields stay unchanged.
+   The picture is only shown here: it comes from the game (game-figur.js), nobody uploads one. */
 (() => {
     'use strict';
     const form = document.getElementById('profile-community-form');
     if (!form || !window.ZHForum) return;
     const api = window.ZHForum, identity = window.ZHIdentity, lang = window.ZHLanguage;
-    const fileInput = document.getElementById('profile-avatar-file');
     const bio = document.getElementById('profile-bio');
     const preview = document.getElementById('profile-avatar-preview');
     const status = document.getElementById('profile-community-status');
@@ -16,11 +16,11 @@
         if (profile) preview.replaceChildren(api.avatar(profile));
         const labels = api.labels(profile);
         ownLabels.replaceChildren(labels); ownLabels.hidden = labels.hidden;
-        form.querySelectorAll('input,textarea,button').forEach(e => { e.disabled = busy || identity.state.status !== 'member'; });
+        form.querySelectorAll('textarea,button').forEach(e => { e.disabled = busy || identity.state.status !== 'member'; });
     }
     async function load(state) {
         if (state.status !== 'member') {
-            ++read; owner = null; profile = null; bio.value = ''; fileInput.value = ''; preview.replaceChildren();
+            ++read; owner = null; profile = null; bio.value = ''; preview.replaceChildren();
             form.hidden = true; link.hidden = true; status.hidden = true;
             ownLabels.replaceChildren(); ownLabels.hidden = true; return;
         }
@@ -35,55 +35,28 @@
             link.href = '../forum/#profile/' + owner; link.hidden = false;
         } catch (error) { if (ticket === read) message(error.message); }
     }
-    async function normalizedAvatar(file) {
-        if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size < 12 || file.size > 2097152) throw new Error('forum.avatarInputInvalid');
-        const bytes = new Uint8Array(await file.slice(0, 32).arrayBuffer());
-        const png = [137,80,78,71,13,10,26,10].every((n,i) => bytes[i] === n);
-        const jpeg = bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255;
-        const webp = String.fromCharCode(...bytes.slice(0,4)) === 'RIFF' && String.fromCharCode(...bytes.slice(8,12)) === 'WEBP';
-        if (!(png && file.type === 'image/png' || jpeg && file.type === 'image/jpeg' || webp && file.type === 'image/webp')) throw new Error('forum.avatarInputInvalid');
-        if (png) {
-            const header = new DataView(bytes.buffer);
-            if (header.getUint32(16) > 4096 || header.getUint32(20) > 4096) throw new Error('forum.avatarInputInvalid');
-        }
-        let bitmap;
-        try { bitmap = await createImageBitmap(file); } catch (_) { throw new Error('forum.avatarInputInvalid'); }
-        try {
-            if (!bitmap.width || !bitmap.height || bitmap.width > 4096 || bitmap.height > 4096) throw new Error('forum.avatarInputInvalid');
-            const canvas = document.createElement('canvas'); canvas.width = 256; canvas.height = 256;
-            const side = Math.min(bitmap.width, bitmap.height);
-            canvas.getContext('2d').drawImage(bitmap, (bitmap.width-side)/2, (bitmap.height-side)/2, side, side, 0, 0, 256, 256);
-            const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', .86));
-            if (!blob || blob.size > 262144 || !['image/webp','image/png'].includes(blob.type)) throw new Error('forum.avatarInputInvalid');
-            return blob;
-        } finally { bitmap.close(); }
-    }
     form.addEventListener('submit', async event => {
         event.preventDefault(); if (busy || !profile || identity.state.status !== 'member') return;
-        const currentOwner = owner; const previousPath = profile.avatar_path;
+        const currentOwner = owner;
         busy = true; render(); message('forum.saving');
-        let uploadedPath = null;
         try {
             const principal = await identity.forSubmission();
             if (principal.userId !== currentOwner) throw new Error('identity.sessionChanged');
-            const file = fileInput.files[0];
-            if (file) {
-                const blob = await normalizedAvatar(file);
-                if (identity.state.userId !== currentOwner) throw new Error('identity.sessionChanged');
-                uploadedPath = currentOwner + '/' + crypto.randomUUID() + (blob.type === 'image/webp' ? '.webp' : '.png');
-                const upload = await api.client.storage.from('zh-avatars').upload(uploadedPath, blob, { contentType: blob.type, upsert: false, cacheControl: '31536000' });
-                if (upload.error) throw new Error('forum.avatarUploadFailed');
-            }
-            const saved = await api.rpc('save_zh_forum_profile', { p_bio: bio.value, p_avatar_path: uploadedPath || previousPath || null }, true, currentOwner);
-            profile = saved; fileInput.value = ''; render(); message('forum.profileSaved');
+            // Das Bild frisch lesen: Das Spiel kann es inzwischen getauscht haben, hier ändert sich nur der Text.
+            const current = await api.rpc('get_zh_forum_profile', { p_user_id: currentOwner });
+            if (!current.profile) throw new Error('forum.networkError');
+            const saved = await api.rpc('save_zh_forum_profile', { p_bio: bio.value, p_avatar_path: current.profile.avatar_path || null }, true, currentOwner);
+            profile = saved; render(); message('forum.profileSaved');
             document.dispatchEvent(new CustomEvent('zh:publicprofilechange'));
             try { localStorage.setItem('zhserver_public_profile_revision', String(Date.now())); } catch (_) { /* A normal reload also refreshes avatars. */ }
-            if (previousPath && uploadedPath && previousPath !== uploadedPath && identity.state.userId === currentOwner) {
-                // Best-effort cleanup after the new avatar is safely associated with this account.
-                await api.client.storage.from('zh-avatars').remove([previousPath]);
-            }
         } catch (error) { message(error.message.startsWith('identity.') || error.message.startsWith('forum.') ? error.message : 'forum.networkError'); }
         finally { busy = false; render(); }
+    });
+    // Neues Bild aus dem Spiel in einem anderen Tab: nur das Bild erneuern, der Text im Feld bleibt.
+    window.addEventListener('storage', async event => {
+        if (event.key !== 'zhserver_public_profile_revision' || !profile || busy) return;
+        const id = owner;
+        try { const data = await api.rpc('get_zh_forum_profile', { p_user_id: id }); if (id === owner && profile) { profile = data.profile; render(); } } catch (_) { /* Das alte Bild bleibt stehen. */ }
     });
     document.addEventListener('zh:languagechange', render);
     identity.subscribe(load);

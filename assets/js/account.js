@@ -57,7 +57,7 @@
             }
         });
     }
-    const cssUrl = site('assets/css/account.css?v=20261103-umbau10');
+    const cssUrl = site('assets/css/account.css?v=20261228-kopf2');
     if (![...document.querySelectorAll('link[rel="stylesheet"]')].some(node => node.href === cssUrl)) {
         const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = cssUrl;
         document.head.append(css);
@@ -68,7 +68,7 @@
     const icon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>';
     widget.innerHTML = '<a class="zh-account-guest" data-account-guest>' + icon + '<span data-account-i18n="account.signIn"></span></a>' +
         '<a class="zh-account-register" data-account-register><span data-account-i18n="account.register"></span></a>' +
-        '<button type="button" class="zh-account-trigger" aria-expanded="false" aria-controls="zh-account-menu" hidden>' + icon + '<span data-account-name></span><span class="zh-account-chevron" aria-hidden="true">⌄</span></button>' +
+        '<button type="button" class="zh-account-trigger" aria-expanded="false" aria-controls="zh-account-menu" hidden><span class="zh-account-face" aria-hidden="true"></span><span data-account-name></span><span class="zh-account-chevron" aria-hidden="true">⌄</span></button>' +
         '<nav class="zh-account-menu" id="zh-account-menu" hidden><a data-account-profile data-account-i18n="account.myProfile"></a><a data-account-admin data-account-i18n="account.adminArea" hidden></a><a data-account-game data-account-i18n="account.toGame"></a><button type="button" data-account-logout data-account-i18n="account.signOut"></button><p class="zh-account-error" role="status" hidden></p></nav>';
     const trigger = widget.querySelector('button'), menu = widget.querySelector('nav');
     const guest = widget.querySelector('[data-account-guest]');
@@ -247,11 +247,37 @@
             if (!profileStatus) setProfileMessage('account.profileUnavailable');
         }
     }
+    // Eigenes Profilbild neben dem Namen: der Kopf der Figur aus dem Spiel, sonst der Kaldraier.
+    // Dieselbe Regel wie in forum-api.js. Bis die Antwort da ist, bleibt der Kreis leer.
+    const face = widget.querySelector('.zh-account-face');
+    const faceFromGame = /^[0-9a-f-]{36}\/[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.png$/;
+    let faceOwner = null, faceRead = 0;
+    async function renderFace(userId, force = false) {
+        if (userId === faceOwner && !force) return;
+        if (userId !== faceOwner) face.replaceChildren();
+        faceOwner = userId; const ticket = ++faceRead;
+        if (!userId) return;
+        let path = null;
+        try {
+            const identity = await ready;
+            const result = await identity.client.rpc('get_zh_forum_profile', { p_user_id: userId });
+            path = result.data?.profile?.avatar_path;
+        } catch (_) { /* Ohne Antwort steht der Kaldraier da. */ }
+        if (ticket !== faceRead) return;
+        const fallback = site('assets/images/profil/kaldraier-kopf.webp'), img = document.createElement('img');
+        img.alt = ''; img.width = 96; img.height = 96;
+        img.addEventListener('error', () => { img.src = fallback; }, { once: true });
+        img.src = typeof path === 'string' && faceFromGame.test(path) ? config.url + '/storage/v1/object/public/zh-avatars/' + path : fallback;
+        face.replaceChildren(img);
+    }
+    document.addEventListener('zh:publicprofilechange', () => { if (faceOwner) void renderFace(faceOwner, true); });
+    window.addEventListener('storage', event => { if (event.key === 'zhserver_public_profile_revision' && faceOwner) void renderFace(faceOwner, true); });
     function render(state) {
         const signedIn = !!state.userId && ['member', 'nameRequired'].includes(state.status);
         renderAdminLinks(state, signedIn);
         guest.hidden = signedIn; register.hidden = signedIn; quickActions.hidden = signedIn; trigger.hidden = !signedIn;
         if (signedIn) window.ZHWelcome?.close();
+        void renderFace(signedIn ? state.userId : null);
         // A pending Google account finishes terms, rules and name before using its profile.
         const profileLink = widget.querySelector('[data-account-profile]');
         profileLink.href = state.consentPending ? window.ZHIdentity.finishUrl(location.href) : site('profile/');

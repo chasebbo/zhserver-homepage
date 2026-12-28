@@ -4080,25 +4080,13 @@ Object.assign(window.ZHTranslations.messages, {
     "de": "Noch keine öffentlichen Beiträge.",
     "en": "No public posts yet."
   },
-  "forum.avatarChange": {
-    "de": "Profilbild / Avatar ändern",
-    "en": "Change profile picture / avatar"
-  },
-  "forum.avatarHint": {
-    "de": "JPG, PNG oder WebP, bis 2 MB. Wird quadratisch auf 256 × 256 Pixel verkleinert. Dein Avatar ist öffentlich.",
-    "en": "JPG, PNG or WebP, up to 2 MB. Resized to a 256 × 256 square. Your avatar is public."
-  },
-  "forum.avatarInputInvalid": {
-    "de": "Bitte wähle ein gültiges JPG-, PNG- oder WebP-Bild bis 2 MB und höchstens 4096 × 4096 Pixel.",
-    "en": "Choose a valid JPG, PNG or WebP image up to 2 MB and no larger than 4096 × 4096 pixels."
+  "forum.avatarFromGame": {
+    "de": "Dein Profilbild ist der Kopf deiner Figur aus dem Spiel.",
+    "en": "Your profile picture is your character's head from the game."
   },
   "forum.avatarInvalid": {
     "de": "Das Avatarbild konnte deinem Account nicht sicher zugeordnet werden.",
     "en": "The avatar could not be securely associated with your account."
-  },
-  "forum.avatarUploadFailed": {
-    "de": "Das Profilbild konnte nicht hochgeladen werden. Bitte versuche es erneut.",
-    "en": "The profile picture could not be uploaded. Please try again."
   },
   "forum.bioLabel": {
     "de": "Kurzer Profiltext (optional)",
@@ -4261,7 +4249,7 @@ Object.assign(window.ZHTranslations.messages, {
   "welcome.game": {de:"Zombiehölle mit deinem eigenen Spielkonto starten, direkt von der Homepage und ohne zweiten Login",en:"start Zombiehölle with your own game account, straight from the website and without a second login"},
   "welcome.forum": {de:"im Forum Themen eröffnen und antworten",en:"start topics and reply in the forum"},
   "welcome.pulse": {de:"bei Community-Pulse-Abstimmungen mitmachen",en:"take part in Community Pulse votes"},
-  "welcome.profile": {de:"ein eigenes Profil mit Avatar anlegen",en:"set up your own profile with an avatar"},
+  "welcome.profile": {de:"ein eigenes Profil mit dem Kopf deiner Figur haben",en:"have your own profile with your character's head"},
   "welcome.name": {de:"Screenshots unter deinem Namen teilen",en:"share screenshots under your name"},
   "welcome.accountNote": {de:"Dein ZHServer-Account ist auch dein Spielkonto. Charakter und Fortschritt werden später über deinen Account gespeichert.",en:"Your ZHServer account is also your game account. Your character and progress will later be saved to your account."},
   "welcome.playNote": {de:"Zum Spielen brauchst du einen kostenlosen Account. Dein Fortschritt wird gespeichert.",en:"You need a free account to play. Your progress is saved."},

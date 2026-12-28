@@ -59,8 +59,6 @@ html.forum-detail-view .forum-page .forum-sidebar::before { opacity: .5; }
 .forum-page .forum-last-person .zh-public-name[data-system-role] { color: var(--role-ink); }
 .forum-page .forum-last-person a.zh-public-name:hover { text-decoration: underline; text-underline-offset: 3px; }
 .forum-page .forum-last-person time { color: #a39d92; font-size: .7rem; }
-.forum-page .zh-account-trigger > .zh-public-avatar { width: 26px; height: 26px; margin: -3px 0; border-color: rgba(212, 168, 74, .5); font-size: .6rem; }
-.forum-page .zh-account-trigger:has(> .zh-public-avatar) > svg { display: none; }
 
 /* Am Lagerfeuer: das Bild läuft warm in die Liste aus */
 .forum-page .forum-corner { border-color: rgba(222, 150, 80, .3); background: linear-gradient(180deg, #2a1a0e 0, #1d1510 190px, #13161a 420px); }
