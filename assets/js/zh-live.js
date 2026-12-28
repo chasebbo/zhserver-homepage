@@ -25,7 +25,7 @@
         el.addEventListener("animationend", () => el.classList.remove("is-flash"), { once: true });
     }
 
-    // Die vier Zustände und die 28 Orte in fester Reihenfolge, Namen DE und EN
+    // Die vier Zustände und die 29 Orte in fester Reihenfolge, Namen DE und EN
     const STATES = ["militaer", "ueberlebende", "infiziert", "umkaempft"];
     const STATE_NAMES = { militaer: ["Militär", "Military"], ueberlebende: ["Überlebende", "Survivors"], infiziert: ["Infiziert", "Infected"], umkaempft: ["Umkämpft", "Contested"] };
     const PLACES = {
@@ -35,7 +35,7 @@
         nordheim: ["Nordheim", "Nordheim"], weststadt: ["Weststadt", "Weststadt"], oststadt: ["Oststadt", "Oststadt"], suedstadt: ["Südstadt", "Südstadt"],
         flughafen_westheide: ["Flughafen Westheide", "Westheide Airport"], westhof: ["Westhof", "West Farm"], burgruine: ["Burgruine", "Castle Ruin"], hafen: ["Hafen", "Harbour"],
         rebellenbasis: ["Rebellenbasis", "Rebel Base"], freibad_ost: ["Freibad Ost", "East Outdoor Pool"], altes_stahlwerk: ["Altes Stahlwerk", "Old Steelworks"], bergdorf: ["Bergdorf", "Bergdorf"],
-        alm: ["Alm", "Alpine Hut"], saegewerk: ["Sägewerk", "Sawmill"], steinbruch_nord: ["Steinbruch Nord", "North Quarry"], berghuette: ["Berghütte", "Mountain Hut"]
+        alm: ["Alm", "Alpine Hut"], saegewerk: ["Sägewerk", "Sawmill"], steinbruch_nord: ["Steinbruch Nord", "North Quarry"], berghuette: ["Berghütte", "Mountain Hut"], aussenposten_nord: ["Außenposten Nord", "Outpost North"]
     };
     const en = () => lang.language === "en";
 
@@ -49,7 +49,7 @@
         nordheim: [362, 77, 75], weststadt: [209, 642, 100], oststadt: [2691, 573, 90], suedstadt: [1451, 1271, 100],
         flughafen_westheide: [-720, 400, 200], westhof: [-1432, 650, 50], burgruine: [266, 454, 35], hafen: [1271, 1334, 50],
         rebellenbasis: [1625, 1356, 40], freibad_ost: [5150, 721, 40], altes_stahlwerk: [5375, 897, 55], bergdorf: [573, -571, 90],
-        alm: [689, -804, 28], saegewerk: [1295, -515, 38], steinbruch_nord: [2299, -499, 60], berghuette: [640, -902, 28]
+        alm: [689, -804, 28], saegewerk: [1295, -515, 38], steinbruch_nord: [2299, -499, 60], berghuette: [640, -902, 28], aussenposten_nord: [924, -1031, 34]
     };
     // Tore des Handelsdistrikts: Kennung im Spiel (safezone_layout.gd GATES) und Name im Funk (GATE_RUSH_NAMES)
     const GATES = { north: ["N", "Nord", "north"], west: ["W", "West", "west"], east: ["E", "Ost", "east"], south: ["S", "Süd", "south"] };

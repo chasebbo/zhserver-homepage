@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "2026-12-27 Stand Alpha 0.4.1",
-    "purpose": "Spieler-Wiki für Zombiehölle Survival. Werte aus dem Spiel, Stand Alpha 0.4.1.",
+    "version": "2026-12-28 Stand Alpha 0.5.0",
+    "purpose": "Spieler-Wiki für Zombiehölle Survival. Werte aus dem Spiel, Stand Alpha 0.5.0.",
     "image_statuses": [
       "FINAL",
       "ENTWURF",
@@ -3818,7 +3818,7 @@
       "image_status": "FINAL",
       "icon": "fa-solid fa-city",
       "icon_color": "",
-      "description": "Der Handelsdistrikt liegt in der Mitte der Karte. Von jedem Tor führt eine Straße zum Kreisel mit der ZH-Fahne. Der Startbereich hat einen großen Platz am Lagerfeuer mit Auftragsbrett, Funkerin, Boxring und Tierarzt. Der Schießstand ist im Hof hinter der Versorgung. Am Handelsplatz stehen alle Händler, der Parkplatz liegt an der Südstraße. Turmwachen schießen auf Zombies im Handelsdistrikt und bis 30 Felder davor. Den PvP-Schalter stellst du hier oder im Handelsposten Nordwest um.",
+      "description": "Der Handelsdistrikt liegt in der Mitte der Karte. Von jedem Tor führt eine Straße zum Kreisel mit der ZH-Fahne. Der Startbereich hat einen großen Platz am Lagerfeuer mit Auftragsbrett, Funkerin und Boxring. Der Tierarzt ist neben dem Krankenhaus. Der Schießstand ist im Hof hinter der Versorgung. Am Handelsplatz stehen alle Händler, der Parkplatz liegt an der Südstraße. Turmwachen schießen auf Zombies im Handelsdistrikt und bis 30 Felder davor. Den PvP-Schalter stellst du hier oder im Handelsposten Nordwest um.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7047,12 +7047,12 @@
       "category": "welt",
       "subcategory": "safezones",
       "visual_id": "world_vet_01",
-      "image": "assets/images/wiki/spiel-v134-39/tierarzt.webp",
+      "image": "assets/images/wiki/spiel-v134-40/tierarzt.webp",
       "previous_image": "",
       "image_status": "FINAL",
       "icon": "fa-solid fa-paw",
       "icon_color": "",
-      "description": "Der Tierarzt hat seine Praxis im Handelsdistrikt nahe beim Lagerfeuer. Am Behandlungstisch macht die Tierärztin deinen Hund wieder gesund, auch wenn er humpelt oder am Boden liegt. Futter und Verbände bekommst du dort auch. Nebenan sind vier Zwinger und ein Auslauf.",
+      "description": "Der Tierarzt hat seine Praxis im Handelsdistrikt neben dem Krankenhaus. Am Behandlungstisch macht die Tierärztin deinen Hund wieder gesund, auch wenn er humpelt oder am Boden liegt. Futter und Verbände bekommst du dort auch. Nebenan sind vier Zwinger und ein Auslauf.",
       "usage": "Ort in der Welt",
       "status": "IM SPIEL",
       "tags": [
@@ -7130,6 +7130,67 @@
           "world_adminbase_central_01",
           "world_prison_cellar_01",
           "world_smithy_01"
+        ]
+      }
+    },
+    {
+      "id": "world_station_01",
+      "name": "Bahnhof",
+      "category": "welt",
+      "subcategory": "safezones",
+      "visual_id": "world_station_01",
+      "image": "assets/images/wiki/spiel-v134-40/bahnhof.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-train",
+      "icon_color": "",
+      "description": "Hier fährt der Zug zum Außenposten Nord ab. Die Tafel am Bahnsteig zeigt, wann der nächste kommt.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Handelsdistrikt",
+        "Zug"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_north_train_01",
+          "world_outpost_north_01",
+          "world_command_post_01"
+        ]
+      }
+    },
+    {
+      "id": "world_command_post_01",
+      "name": "Einsatzzentrale",
+      "category": "welt",
+      "subcategory": "safezones",
+      "visual_id": "world_command_post_01",
+      "image": "assets/images/wiki/spiel-v134-40/einsatzzentrale.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-map",
+      "icon_color": "",
+      "description": "Hier planen Funkerin und Offizier die Einsätze. Du findest sie am Fuß der Bahnhofstreppe.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Handelsdistrikt",
+        "Militär"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "npc_radio_operator_01",
+          "world_station_01"
         ]
       }
     },
@@ -7778,6 +7839,38 @@
       }
     },
     {
+      "id": "world_outpost_north_01",
+      "name": "Außenposten Nord",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_outpost_north_01",
+      "image": "assets/images/wiki/spiel-v134-40/aussenposten_nord.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-tower-observation",
+      "icon_color": "",
+      "description": "Ein alter Militärposten im Schnee. Am Anfang ist er zerstört. An der Bautafel im Hof baut ihr ihn gemeinsam in sieben Abschnitten wieder auf. Aus dem Riss in der Bergwand kommen Zombies. Hin kommst du mit dem Zug vom Bahnhof im Handelsdistrikt.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Norden",
+        "Schnee",
+        "Militär"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_north_train_01",
+          "world_station_01",
+          "enemy_rift_stalker_01"
+        ]
+      }
+    },
+    {
       "id": "world_gold_tunnel_01",
       "name": "Goldstollen",
       "category": "welt",
@@ -8421,6 +8514,36 @@
       }
     },
     {
+      "id": "world_north_train_01",
+      "name": "Zug nach Norden",
+      "category": "welt",
+      "subcategory": "fahrzeuge",
+      "visual_id": "world_north_train_01",
+      "image": "assets/images/wiki/spiel-v134-40/nordzug.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-train",
+      "icon_color": "",
+      "description": "Eine alte Dampflok mit zwei Wagen. Einsteigen kannst du am Bahnsteig, im Wagen suchst du dir einen Platz. Auf der Strecke bremst er für niemanden.",
+      "usage": "Zug",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Fahrzeuge",
+        "Zug"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_station_01",
+          "world_outpost_north_01"
+        ]
+      }
+    },
+    {
       "id": "world_helicopter_01",
       "name": "Hubschrauber",
       "category": "welt",
@@ -8711,6 +8834,34 @@
         "role": "world_reference",
         "related_entries": [
           "world_pool_instance_01"
+        ]
+      }
+    },
+    {
+      "id": "enemy_rift_stalker_01",
+      "name": "Rissläufer",
+      "category": "welt",
+      "subcategory": "tiere_gegner",
+      "visual_id": "enemy_rift_stalker_01",
+      "image": "assets/images/wiki/spiel-v134-40/risslaeufer.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-skull",
+      "icon_color": "",
+      "description": "Ein großer Gegner aus dem Riss am Außenposten Nord. Er sieht schlecht, spürt aber Schritte und Schüsse. Er gräbt sich ein und kommt unter dir wieder heraus, vorher glüht der Boden. Die Schwachstelle ist das Loch auf dem Rücken.",
+      "usage": "Gegner",
+      "status": "IM SPIEL",
+      "tags": [
+        "Gegner",
+        "Norden"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_outpost_north_01"
         ]
       }
     },
@@ -9055,6 +9206,32 @@
         "related_entries": [
           "world_adminbase_central_01"
         ]
+      }
+    },
+    {
+      "id": "npc_survivors_01",
+      "name": "Überlebende",
+      "category": "spieler",
+      "subcategory": "charakter",
+      "visual_id": "npc_survivors_01",
+      "image": "assets/images/wiki/spiel-v134-40/ueberlebende.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-people-group",
+      "icon_color": "",
+      "description": "Acht Leute sitzen draußen fest. Der erste wartet beim Hof Brandt. Bring sie heil in deine Basis, dann helfen sie dir dort: Sie reparieren, kochen, pflegen Beete, versorgen Verletzte oder halten Wache.",
+      "usage": "Figuren in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Basis",
+        "Überlebende"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference"
       }
     },
     {

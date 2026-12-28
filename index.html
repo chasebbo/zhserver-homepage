@@ -45,7 +45,7 @@
     <link rel="stylesheet" href="assets/css/header.css?v=20261001-original-logo">
     <link rel="stylesheet" href="assets/css/community-stats.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/identity.css?v=20261027-google1">
-    <script src="assets/js/translations.js?v=20261228-konto1"></script>
+    <script src="assets/js/translations.js?v=20261228-v134-40"></script>
     <link rel="stylesheet" href="assets/css/community-pulse.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/homepage-chapters.css?v=20261025-band1">
     <link rel="stylesheet" href="assets/css/home-community.css?v=20261025-band1">
@@ -56,7 +56,7 @@
     <link rel="stylesheet" href="assets/css/zh-2026.css?v=20261216-since1">
     <link rel="stylesheet" href="assets/css/zh-pages.css?v=20261222-spielseite1">
     <link rel="stylesheet" href="assets/css/zh-kopf.css?v=20261122-stimmig1">
-    <link rel="stylesheet" href="assets/css/zh-start.css?v=20261228-konto1">
+    <link rel="stylesheet" href="assets/css/zh-start.css?v=20261228-v134-40">
     <script>
         // Abschnitte der früheren Startseite liegen jetzt im Archiv: alte Links und Anker weiterleiten.
         (function () {
@@ -121,6 +121,7 @@
         <div class="zh-neu-badges">
             <span class="zh-pill zh-neu-badge" data-live-server data-state="checking" data-nosnippet><span class="zh-dot" aria-hidden="true"></span><span data-live-server-text data-i18n-ignore></span></span>
             <a class="zh-neu-badge" href="forum/#category/changelog" data-live-release data-i18n-ignore hidden></a>
+            <span class="zh-neu-badge">Auch am Handy spielbar</span>
         </div>
         <h1 id="neu-titel" class="zh-neu-titel"><span data-zh-msg="brand.main">Zombiehölle</span> <span class="zh-neu-sub" data-zh-msg="brand.sub">Survival</span></h1>
         <p class="zh-neu-lead">Ein Überlebensspiel, das du direkt im Browser spielst. Du triffst andere Spieler in derselben Welt, und deine Basis bleibt stehen, auch wenn du offline bist.</p>
@@ -168,6 +169,7 @@
                     <button type="button" id="erwartet-k-kaldraier" role="tab" aria-selected="false" aria-controls="erwartet-e-kaldraier" tabindex="-1">Kaldraier</button>
                     <button type="button" id="erwartet-k-waerter" role="tab" aria-selected="false" aria-controls="erwartet-e-waerter" tabindex="-1">Wärter</button>
                     <button type="button" id="erwartet-k-kachelgreifer" role="tab" aria-selected="false" aria-controls="erwartet-e-kachelgreifer" tabindex="-1">Kachelgreifer</button>
+                    <button type="button" id="erwartet-k-risslaeufer" role="tab" aria-selected="false" aria-controls="erwartet-e-risslaeufer" tabindex="-1">Rissläufer</button>
                 </div>
                 <div id="erwartet-e-horde" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-horde">
                     <img src="assets/images/gameplay/erwartet/horde-strasse-3-640.webp" srcset="assets/images/gameplay/erwartet/horde-strasse-3-640.webp 640w, assets/images/gameplay/erwartet/horde-strasse-3-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Drei Überlebende schießen auf eine Horde Zombies" decoding="async">
@@ -214,6 +216,18 @@
                             <li>Besiegst du ihn, kannst du beim Spezialhändler kaufen</li>
                             <li>Der Spezialhändler steht neben dem Schmied</li>
                             <li>Schlägt er mit allen Armen zu, stell dich in eine Lücke</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-risslaeufer" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-risslaeufer" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/risslaeufer-angriff-640.webp" data-srcset="assets/images/gameplay/erwartet/risslaeufer-angriff-640.webp 640w, assets/images/gameplay/erwartet/risslaeufer-angriff-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Der Rissläufer greift im Schnee an" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Rissläufer</h3>
+                        <p>Er kommt aus dem Riss am Außenposten Nord und gräbt sich unter der Erde zu dir.</p>
+                        <ul>
+                            <li>Er sieht schlecht, spürt aber Schritte und Schüsse</li>
+                            <li>Glüht der Boden, geh sofort zur Seite</li>
+                            <li>Das Loch auf seinem Rücken ist die Schwachstelle</li>
                         </ul>
                     </div>
                 </div>
@@ -442,6 +456,9 @@
                             <li>Autos, Motorräder, Militärfahrzeuge und Traktoren</li>
                             <li>Boote für zwei Spieler</li>
                             <li>Flughafen Westheide mit Terminal</li>
+                            <li>Neuer Anfang im Außenposten Nord</li>
+                            <li>Bahnhof und Zugstrecke mit alter Dampflok</li>
+                            <li>Außenposten Nord mit allen zusammen wieder aufbauen</li>
                         </ul>
                     </div>
                     <div>
@@ -457,6 +474,7 @@
                             <li>Rebellen mit eigener Basis und Händler</li>
                             <li>Spielermarkt</li>
                             <li>Schwarzmarkt mit eigenen Waffen</li>
+                            <li>Einsatzzentrale vom Militär</li>
                         </ul>
                     </div>
                     <div>
@@ -469,6 +487,8 @@
                             <li>Neue Möbel und Wandfarben</li>
                             <li>Kleidung aus Fell nähen</li>
                             <li>Angeln, Holz hacken, Erz abbauen</li>
+                            <li>Überlebende retten, die in deine Basis einziehen</li>
+                            <li>Ganze Räume im Baumenü</li>
                         </ul>
                     </div>
                     <div>
@@ -478,6 +498,10 @@
                             <li>Kaldrais</li>
                             <li>Das alte Hallenbad</li>
                             <li>Alte U-Bahn</li>
+                        </ul>
+                        <h3>Kampf</h3>
+                        <ul>
+                            <li>Rissläufer, ein großer Gegner aus dem Riss</li>
                         </ul>
                     </div>
                     <div>
@@ -508,12 +532,8 @@
                     <div>
                         <h3>Welt</h3>
                         <ul>
-                            <li>Neuer Anfang mit Zugfahrt</li>
-                            <li>Einsatzzentrale vom Militär im Handelsdistrikt</li>
                             <li>Großes Forschungszentrum im Osten</li>
                             <li>Dunkle Nächte mit Taschenlampe</li>
-                            <li>Roter Rauch über dem Abwurf</li>
-                            <li>Echte Schüsse aus der Ferne hören</li>
                             <li>Kirchen innen schöner</li>
                             <li>Pferde reiten</li>
                             <li>Mehr Inhalt</li>
@@ -522,8 +542,6 @@
                     <div>
                         <h3>Basis</h3>
                         <ul>
-                            <li>Überlebende retten, die in deine Basis einziehen</li>
-                            <li>Fertige Zimmer für die Basis</li>
                             <li>Geschütze zum Aufstellen</li>
                             <li>Zelt als kleines Lager</li>
                             <li>Garten ausbauen</li>
@@ -553,6 +571,7 @@
                         <h3>Zusammen spielen</h3>
                         <ul>
                             <li>Gemeinsam die Karte zurückholen</li>
+                            <li>Orte zurückholen und verteidigen, zuerst Altdorf</li>
                             <li>Funkgerät für Begegnungen draußen</li>
                         </ul>
                     </div>
@@ -561,8 +580,6 @@
                         <ul>
                             <li>Die Geschichte geht weiter</li>
                             <li>Mehr Funde zur Geschichte</li>
-                            <li>Leute im Handelsdistrikt erinnern sich an dich</li>
-                            <li>Neue Anzeige im Spiel</li>
                             <li>Fotomodus</li>
                         </ul>
                     </div>
