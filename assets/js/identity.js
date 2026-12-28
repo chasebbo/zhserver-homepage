@@ -48,8 +48,10 @@
             const next = { status: displayName && !consentPending ? 'member' : 'nameRequired', userId, displayName, createdAt, consentPending };
             if (ticket === revision) setState(next);
             return { ...next, accessToken: session.access_token };
-        } catch (_) {
-            if (ticket === revision) setState({ status: 'unavailable', userId: null, displayName: null, createdAt: null });
+        } catch (error) {
+            // rejected: Der Server hat die Anmeldung abgelehnt. Sonst fehlt nur die Verbindung.
+            const rejected = [401, 403].includes(error?.status) || /^PGRST30/.test(error?.code || '');
+            if (ticket === revision) setState({ status: 'unavailable', userId: null, displayName: null, createdAt: null, rejected });
             return { status: 'unavailable', userId: null, displayName: null };
         }
     }

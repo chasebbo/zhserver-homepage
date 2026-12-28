@@ -3640,6 +3640,7 @@ window.ZHTranslations = {
     "account.register": { "de": "Registrieren", "en": "Register" },
     "account.loginTitle": { "de": "Bei ZHServer anmelden", "en": "Sign in to ZHServer" },
     "account.registerTitle": { "de": "ZHServer-Account erstellen", "en": "Create a ZHServer account" },
+    "account.greeting": { "de": "Willkommen", "en": "Welcome" },
     "account.menuLabel": { "de": "Account-Menü für {name}", "en": "Account menu for {name}" },
     "account.myProfile": { "de": "Mein Profil", "en": "My profile" },
     "account.toGame": { "de": "Zum Spiel", "en": "Game page" },

@@ -38,6 +38,9 @@
 .header.zh-site-header .zh-account-quick-login:hover { color: #e7c45a; border-color: #b39a59; }
 .header.zh-site-header .zh-account-quick-login:focus-visible { outline: 2px solid #d5b448; outline-offset: 3px; }
 @media (max-width: 740px) { .header.zh-site-header .zh-account-quick-actions { grid-row: 3; } }
+/* Einzeilige Kopfleiste: Der Platz ist für Gast, Angemeldete und den leeren Moment gleich breit, damit das Menü nicht rückt. */
+@media (min-width: 1360px) { .header.zh-site-header .header-controls > .zh-account { min-width: 222px; justify-content: flex-end; } }
+.zh-account[data-konto="unknown"] { min-height: 44px; }
 .zh-account [hidden], .account-main [hidden] { display: none !important; }
 .header.zh-site-header .zh-account :is(a, button) { font-family: inherit; text-transform: none; letter-spacing: 0; }
 .header.zh-site-header .zh-account :is(.zh-account-guest, .zh-account-trigger) {

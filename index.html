@@ -32,6 +32,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="apple-mobile-web-app-title" content="Zombiehölle">
 
+    <link rel="preload" href="assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/fonts.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/style.css?v=20261207-symbole1">
     <link rel="stylesheet" href="assets/css/i18n.css?v=20260930-de-en">
@@ -42,18 +45,18 @@
     <link rel="stylesheet" href="assets/css/header.css?v=20261001-original-logo">
     <link rel="stylesheet" href="assets/css/community-stats.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/identity.css?v=20261027-google1">
-    <script src="assets/js/translations.js?v=20261228-kopf2"></script>
+    <script src="assets/js/translations.js?v=20261228-konto1"></script>
     <link rel="stylesheet" href="assets/css/community-pulse.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/homepage-chapters.css?v=20261025-band1">
     <link rel="stylesheet" href="assets/css/home-community.css?v=20261025-band1">
-    <script src="assets/js/i18n.js?v=20261228-kopf2"></script>
+    <script src="assets/js/i18n.js?v=20261228-konto1"></script>
     <link rel="stylesheet"
       href="assets/vendor/fontawesome-6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="assets/css/zh-2026.css?v=20261216-since1">
     <link rel="stylesheet" href="assets/css/zh-pages.css?v=20261222-spielseite1">
     <link rel="stylesheet" href="assets/css/zh-kopf.css?v=20261122-stimmig1">
-    <link rel="stylesheet" href="assets/css/zh-start.css?v=20261227-aussenposten1">
+    <link rel="stylesheet" href="assets/css/zh-start.css?v=20261228-konto1">
     <script>
         // Abschnitte der früheren Startseite liegen jetzt im Archiv: alte Links und Anker weiterleiten.
         (function () {
@@ -67,6 +70,8 @@
         })();
     </script>
 <script async src="assets/js/visitor-counter.js?v=20261218-neu1"></script>
+    <link rel="stylesheet" href="assets/css/account.css?v=20261228-konto1">
+    <script src="assets/js/konto-kopf.js?v=20261228-konto1"></script>
 </head>
 
 <body class="home-page home-chapters zh-2026 zh-home">
@@ -111,6 +116,7 @@
 <main id="hero" class="zh-start zh-neu" aria-labelledby="neu-titel">
 
 <section class="zh-neu-hero" aria-labelledby="neu-titel">
+    <p class="zh-neu-gruss" data-konto-gruss data-i18n-ignore data-nosnippet hidden><span data-konto-wort>Willkommen</span> <strong data-konto-name></strong></p>
     <div class="zh-neu-wrap zh-neu-hero-inhalt">
         <div class="zh-neu-badges">
             <span class="zh-pill zh-neu-badge" data-live-server data-state="checking" data-nosnippet><span class="zh-dot" aria-hidden="true"></span><span data-live-server-text data-i18n-ignore></span></span>
@@ -621,7 +627,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp" crossorigin="anonymous"></script>
 <script src="assets/js/community-voting.js?v=20261207-symbole1"></script>
 <script src="assets/js/main.js?v=20261207-symbole1"></script>
-<script src="assets/js/identity.js?v=20261027-google1"></script>
+<script src="assets/js/identity.js?v=20261228-konto1"></script>
 <script src="assets/js/community-features.js?v=20261013-pulse-active1"></script>
 
 <script src="assets/js/zh-ui.js?v=20261214-lage1"></script>

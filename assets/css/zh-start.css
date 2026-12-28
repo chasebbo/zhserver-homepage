@@ -42,6 +42,13 @@ body.zh-home main.zh-neu {
 .zh-neu .zh-neu-hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 32% 55% at 50% 48%, rgba(15, 17, 16, .5), rgba(15, 17, 16, 0) 100%), radial-gradient(ellipse 75% 95% at 50% 40%, rgba(15, 17, 16, .25) 40%, rgba(15, 17, 16, .85) 100%), linear-gradient(0deg, var(--neu-bg) 0%, rgba(15, 17, 16, 0) 30%); }
 .zh-neu .zh-neu-hero-inhalt { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding: 56px 0; text-align: center; }
 .zh-neu .zh-neu-hero-inhalt { padding: 58px 0 44px; }
+/* „Willkommen Name“ für Angemeldete (28.12.2026): links oben im Bild, bündig mit dem Schriftzug der Kopfzeile. Gefüllt von konto-kopf.js. */
+.zh-neu .zh-neu-gruss { --gruss-links: calc(max(0px, (100% - 1440px) / 2) + 84px); position: absolute; z-index: 3; top: 22px; left: var(--gruss-links); display: flex; align-items: baseline; gap: .35em; max-width: calc(50% - var(--gruss-links) - 235px); margin: 0; color: #f3eee2; font-size: 20px; font-weight: 500; line-height: 1.4; text-shadow: 0 1px 8px rgba(5, 10, 16, .9); }
+.zh-neu .zh-neu-gruss[hidden] { display: none; }
+.zh-neu .zh-neu-gruss strong { min-width: 0; overflow: hidden; color: var(--neu-accent); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+/* Schmaler PC und Tablet: über den Schildern, dort ist die ganze Zeile frei */
+@media (max-width: 1359px) { .zh-neu .zh-neu-gruss { top: 14px; left: 78px; max-width: calc(100% - 156px); font-size: 17px; } }
+@media (max-width: 900px) { .zh-neu .zh-neu-gruss { top: 7px; left: 59px; max-width: calc(100% - 118px); } }
 .zh-neu .zh-neu-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
 .zh-neu .zh-neu-badge { gap: 6px; padding: 2px 10px; border: 1px solid var(--neu-border); border-radius: 999px; background: rgba(23, 26, 24, .85); color: var(--neu-text); font-size: 12px; font-weight: 500; line-height: 1.5; }
 .zh-neu .zh-neu-badge .zh-dot { width: 8px; height: 8px; background: var(--neu-ok); box-shadow: none; }
@@ -137,6 +144,10 @@ body.zh-home main.zh-neu .zh-neu-phase h3 { margin: 0 0 6px; font: 700 14.5px/1.
         .zh-neu .zh-neu-hero::before { top: 40px; }
         .zh-neu .zh-neu-hero-inhalt { padding-top: 14px; }
         .zh-neu .zh-neu-lead { margin-top: 70vw; }
+        /* Willkommen über den Schildern: Titel und Bild rücken gemeinsam 20 Pixel tiefer, so bleibt das Monster frei. */
+        .zh-neu .zh-neu-gruss { top: 9px; left: 16px; max-width: calc(100% - 32px); font-size: 15px; }
+        .zh-neu .zh-neu-hero:has(> .zh-neu-gruss:not([hidden]))::before { top: 60px; }
+        .zh-neu .zh-neu-hero:has(> .zh-neu-gruss:not([hidden])) .zh-neu-hero-inhalt { padding-top: 36px; }
     }
     .zh-neu .zh-neu-abschnitt { padding: 28px 0; }
     .zh-neu .zh-neu-abschnitt:last-of-type { padding-bottom: 48px; }
