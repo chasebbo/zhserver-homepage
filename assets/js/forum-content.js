@@ -63,16 +63,20 @@
         const suggestion = window.ZHForumSuggestion?.badge(topic); if (suggestion) main.append(suggestion);
         const meta = document.createElement('small'); meta.className = 'forum-topic-author';
         const official=window.ZHForumChangelog.is(topic);
-        if(official){row.classList.add('forum-changelog-topic');main.prepend(window.ZHForumChangelog.label(topic));}
+        if(official){
+            row.classList.add('forum-changelog-topic');
+            // Die Version steht im Titel. Nur wenn sie dort fehlt, kommt sie extra dazu.
+            const version=topic.changelog?.version;if(version&&!topic.title.includes(version))main.prepend(window.ZHForumChangelog.label(topic));
+        }
         meta.append(api.avatar(topic.author, true), authorDetails(topic.author), document.createTextNode(' · ' + (official?window.ZHForumChangelog.date(topic):date(topic.created_at)))); main.append(meta);
+        // Vorschau aus dem Text. Das Datum steht nur einmal, neben dem Autor (28.12.2026).
+        main.append(window.ZHForumVorschau.preview(topic));
         const replies = textNode('span', String(topic.replies), 'forum-topic-count');
         replies.dataset.label = lang.t('forum.replies');
         replies.setAttribute('aria-label', window.ZHForumActivity.replies(topic.replies));
         if(official){
-            const likes=textNode('span',Number.isSafeInteger(topic.changelog?.likes)?String(topic.changelog.likes):'—','forum-topic-likes');
-            likes.dataset.label=lang.t('forum.changelogLikes');likes.setAttribute('aria-label',lang.t('forum.changelogLikes'));
-            row.append(main,likes,textNode('span',window.ZHForumChangelog.date(topic),'forum-topic-activity'));
-        }else row.append(main, replies, window.ZHForumActivity.topicCell(topic)); // ohne Aufrufzahl (19.12.2026)
+            row.append(main); // ohne Likes (28.12.2026)
+        }else row.append(main, replies); // ohne Aufrufzahl (19.12.2026)
         window.ZHForumLinks.bind(row, link);
         return row;
     }

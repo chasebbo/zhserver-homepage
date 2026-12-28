@@ -3,8 +3,11 @@
 .forum-page .forum-changelog-version { display:flex; align-items:center; gap:9px; color:#e4d4a6; font-size:.86rem; font-weight:600; margin-bottom:8px; }
 .forum-page .forum-category-title .forum-alpha-label { margin-left:9px; }
 .forum-page .forum-changelog-category .forum-topic-toolbar,
-.forum-page .forum-changelog-category .forum-topic-legend { display:none; }
-.forum-page .forum-topic-likes { color:#c5b27d; font-size:.82rem; text-align:center; font-variant-numeric:tabular-nums; }
+.forum-page .forum-changelog-category .forum-topic-legend,
+.forum-page .forum-changelog-category .forum-topic-heading { display:none; }
+/* Liste (28.12.2026): eine Spalte, Vorschau siehe forum-ohne-aufrufe.css. */
+.forum-page .forum-server-topic.forum-changelog-topic { grid-template-columns:minmax(0,1fr); }
+.forum-page .forum-changelog-topic .forum-topic-main { padding-right:0; }
 .forum-page .forum-changelog-topic .forum-topic-main>a { overflow-wrap:anywhere; }
 .forum-page .forum-changelog-thread .forum-post-body { line-height:1.85; overflow-wrap:anywhere; }
 .forum-page .forum-changelog-thread .forum-post-meta { font-variant-numeric:tabular-nums; }
@@ -19,6 +22,4 @@
 @media(max-width:600px){
  .forum-page .forum-changelog-fields { grid-template-columns:1fr; gap:0; }
  .forum-page .forum-changelog-form { padding:0 16px 20px; }
- .forum-page .forum-topic-likes { text-align:left; }
- .forum-page .forum-topic-likes::before { content:attr(data-label) ': '; color:var(--forum-soft); font-size:.7rem; }
 }

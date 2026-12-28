@@ -15,7 +15,7 @@
         el.setAttribute('data-i18n-ignore', ''); return el;
     };
     let controller, currentScope, generation = 0, snapshot = null, summary = [], pending = null, loadedAt = 0;
-    const latestPosts = new Map(), queue = [];
+    const latestPosts = new Map(), openers = new Map(), queue = [];
     let active = 0;
     function pump() {
         while (active < 3 && queue.length) {
@@ -71,14 +71,12 @@
         }).catch(() => { if (ticket === generation) latestPosts.delete(key); return null; });
         latestPosts.set(key, promise); return promise;
     }
-    function authorLine(post, linked = false) {
-        const line = node('span', '', 'forum-last-author');
-        if (!post) { line.textContent = '—'; line.title = lang.t('forum.activityUnavailable'); return line; }
-        const name = post.author?.display_name || lang.t('forum.formerMember');
-        line.append(document.createTextNode(lang.t('forum.lastBy') + ' '));
-        const author = api.name(post.author, linked && post.author?.user_id ? 'a' : 'span');
-        if (author.tagName === 'A') author.href = '#profile/' + post.author.user_id;
-        line.append(author); return line;
+    // Erster Beitrag eines Themas für die Vorschau im Changelog, je Stand nur einmal geladen.
+    function opener(topic) {
+        const key = [scope(), topic.id, topic.updated_at].join(':');
+        if (!openers.has(key)) openers.set(key, limited(async () => (await api.rpc('get_zh_forum', { p_topic_id:topic.id })).posts.find(post => post.opener) || null)
+            .catch(() => { openers.delete(key); return null; }));
+        return openers.get(key);
     }
     // Kleines rundes Profilbild, daneben Name und Datum. Ohne Bild aus dem Spiel zeigt api.avatar den Kaldraier.
     function person(post, when, linked = false) {
@@ -92,15 +90,6 @@
             line.append(face); copy.append(name);
         }
         copy.append(when); line.append(copy); return line;
-    }
-    function topicCell(topic) {
-        const cell = node('span', '', 'forum-topic-activity');
-        const ticket = generation;
-        cell.append(authorLine(null), timestamp(topic.last_activity_at));
-        latest(topic).then(post => {
-            if (ticket === generation && cell.isConnected) cell.querySelector('.forum-last-author').replaceWith(authorLine(post, true));
-        });
-        return cell;
     }
     function renderCategories() {
         const stats = new Map(summary.map(item => [item.category, item])), topics = publicTopics();
@@ -160,7 +149,7 @@
         renderCategories();
     }
     function clear() {
-        generation++; snapshot = null; summary = []; pending = null; loadedAt = 0; latestPosts.clear();
+        generation++; snapshot = null; summary = []; pending = null; loadedAt = 0; latestPosts.clear(); openers.clear();
         $('forum-top-topics').replaceChildren();
     }
     async function refresh(force = false) {
@@ -214,5 +203,5 @@
         identity.subscribe(backgroundRefresh);
         backgroundRefresh();
     }
-    window.ZHForumActivity = Object.freeze({ connect, refresh, invalidate, categories, topicCell, replies, isRecent });
+    window.ZHForumActivity = Object.freeze({ connect, refresh, invalidate, categories, replies, isRecent, opener });
 })();
