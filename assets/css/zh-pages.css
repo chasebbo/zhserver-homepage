@@ -175,6 +175,11 @@ body.zh-2026 .zh-talk-grid .home-forum-link { align-self: flex-start; margin-top
 .zh-archive-page .history { padding-top: 190px; background: none; }
 .zh-archive-page .history h2, .zh-archive-page .event-header h2 { font-family: var(--zh-head); }
 .zh-archive-page .history-scroll { display: none; }
+/* Alte Seite, Steam und YouTube im ersten Bereich, bis 28.12.2026 unten in der Galerie */
+.zh-archiv-links { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 18px; }
+.zh-archiv-links .zh-btn { border-color: rgba(217, 189, 124, .7); background: rgba(212, 168, 74, .16); color: #f3dc9f; }
+.zh-archiv-links .zh-btn:hover { border-color: #e0b85a; background: rgba(212, 168, 74, .28); color: #fff; }
+@media (max-width: 640px) { .zh-archiv-links .zh-btn { flex: 1 1 130px; justify-content: center; } .zh-archiv-links .zh-btn:first-child { flex-basis: 100%; } }
 .zh-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
 .zh-chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .13); background: rgba(10, 14, 17, .65); color: #ece8dc; font: 600 14px var(--zh-text); text-decoration: none; transition: border-color .2s, background .2s; }
 .zh-chips a:first-child { background: var(--zh-gold-strong); color: #17130a; border-color: transparent; }
@@ -285,7 +290,6 @@ body.zh-2026 .zh-gallery-hero-upload { min-height: 44px; }
 .zh-video-list a { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; color: var(--zh-ink); text-decoration: none; }
 .zh-video-list .zh-h3 { font-size: 18px; }
 .zh-video-list .zh-link { align-self: flex-start; padding-top: 4px; }
-.zh-gallery-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 10px; padding-bottom: 50px; }
 body.zh-2026 .zh-gallery-main, body.zh-2026 .zh-gallery-upload { background: none; }
 body.zh-2026 .zh-gallery-upload-bar { border: 1px solid var(--zh-gold-line); border-radius: var(--zh-radius); background: var(--zh-panel); box-shadow: var(--zh-shadow); }
 body.zh-2026 .zh-gallery-upload-bar h2 { font-family: var(--zh-head); }
