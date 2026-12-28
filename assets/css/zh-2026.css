@@ -209,15 +209,25 @@ html[lang="en"] .zh-pill[data-live-server] [data-live-server-text]:empty::before
 html.zh-game-running .zh-dot::after { animation: none; }
 [data-state="checking"] .zh-dot { background: #6f7a80; box-shadow: none; }
 
-/* Bildkacheln Merch und Unterstützen */
-.zh-shop-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
-.zh-shop { position: relative; overflow: hidden; min-height: 200px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 26px 28px; text-decoration: none; color: var(--zh-ink); }
-.zh-shop > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; transition: transform .5s ease, opacity .3s; }
-.zh-shop::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(11, 15, 19, .96) 0%, rgba(11, 15, 19, .78) 45%, rgba(11, 15, 19, .25) 100%); }
+/* Merch und Kaffeekasse: eine gemeinsame Fassung für Spielseite, Forum und Archiv. Flache Kästen, Bild rechts, Text darüber auf dunklem Verlauf */
+.zh-shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.zh-panel.zh-shop { --zh-gold: #d4a84a; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 3px; min-width: 0; min-height: 131px; padding: 12px 22px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; background: #171a18; box-shadow: none; color: var(--zh-ink); text-decoration: none; }
+.zh-shop > img { position: absolute; top: 0; right: 0; width: min(46%, 270px); height: 100%; object-fit: contain; object-position: right center; opacity: .85; transition: transform .5s ease, opacity .3s; }
+.zh-shop > img[src*="kaffeekasse"] { object-fit: cover; object-position: 75% 45%; }
+.zh-shop::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #171a18 54%, rgba(23, 26, 24, .8) 72%, rgba(23, 26, 24, .5) 100%); }
 .zh-shop > *:not(img) { position: relative; z-index: 2; }
-.zh-shop:hover > img { transform: scale(1.04); opacity: .7; }
-.zh-shop .zh-copy { max-width: 380px; }
-.zh-shop .zh-link { align-self: flex-start; }
+.zh-shop:hover > img { transform: scale(1.04); opacity: 1; }
+.zh-shop .zh-eyebrow { font-size: 11px; line-height: 14px; }
+.zh-shop .zh-h3 { font-size: 16px; line-height: 20px; }
+.zh-shop .zh-copy { color: #d5dcdd; font-size: 12.8px; line-height: 19px; overflow-wrap: anywhere; }
+.zh-shop .zh-copy + .zh-copy { margin-top: -3px; }
+.zh-shop .zh-link { align-self: flex-start; margin-top: auto; padding: 0; font-size: 12.8px; line-height: 19px; }
+.forum-page .zh-shop-grid { margin-block: 24px; }
+@media (max-width: 900px) { .zh-shop > img { opacity: .6; } }
+@media (max-width: 640px) {
+    .zh-shop-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .zh-panel.zh-shop { padding: 12px 18px; }
+}
 
 /* Fuß: feine Goldlinie, Zähler und neuestes Mitglied als Pillen */
 .zh-2026 .site-footer { position: relative; background: #0a0e12; border-top: 0; }

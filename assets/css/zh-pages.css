@@ -809,7 +809,7 @@ body.zh-home .zh-hero-age { align-self: center; font-size: 13px; line-height: 1.
 body.zh-play-page .zh-play { --zh-gold: #d4a84a; --zh-gold-strong: #d4a84a; --play-rand: rgba(255, 255, 255, .1); }
 body.zh-play-page :is(.zh-statistik, .zh-play-spalten, .zh-play-support) { margin-top: 20px; }
 body.zh-play-page .zh-play .zh-eyebrow { letter-spacing: .14em; color: var(--zh-gold); }
-body.zh-play-page :is(.zh-play-kasten, .zh-play-support .zh-shop) { min-width: 0; border: 1px solid var(--play-rand); border-radius: 12px; background-color: #171a18; box-shadow: none; }
+body.zh-play-page .zh-play-kasten { min-width: 0; border: 1px solid var(--play-rand); border-radius: 12px; background-color: #171a18; box-shadow: none; }
 /* Zwei Spalten, gleich breit und gleich hoch */
 body.zh-play-page .zh-play-spalten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 body.zh-play-page .zh-play-spalten [hidden] { display: none; }
@@ -886,11 +886,8 @@ body.zh-play-page .zh-play-app a { color: var(--zh-gold); text-underline-offset:
     body.zh-play-page .zh-play-tabinhalt .zh-wp-places { grid-template-columns: 1fr 1fr; }
     body.zh-play-page .zh-play-tabinhalt .zh-wp-places > li:nth-last-child(-n + 2) { border-bottom: 0; padding-bottom: 0; }
 }
-/* Merch und Kaffeekasse: gleich breit wie die Spalten darüber, Texte oben, Links unten auf einer Linie */
+/* Merch und Kaffeekasse: Aussehen der Kästen steht in zh-2026.css (.zh-shop) */
 body.zh-play-page .zh-play-support > .zh-eyebrow { margin: 0 0 14px; }
-body.zh-play-page .zh-play-support .zh-shop { justify-content: flex-start; padding: 20px; }
-body.zh-play-page .zh-play-support .zh-shop .zh-link { margin-top: auto; }
-@media (min-width: 641px) { body.zh-play-page .zh-play-support .zh-shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 body.zh-play-page .zh-play-world .zh-lage-karte { border-color: rgba(255, 255, 255, .1); border-radius: 10px; }
 body.zh-play-page .zh-play-world .zh-wl-values dt, body.zh-play-page .zh-play-world .zh-wl-status { color: #a6afa7; }
 body.zh-play-page .zh-play-world .zh-wp-states dd { color: #a6afa7; }

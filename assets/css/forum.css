@@ -138,7 +138,6 @@
 .forum-page .forum-post { display: grid; grid-template-columns: 152px minmax(0, 1fr); border-top: 1px solid var(--forum-line); border-bottom: 1px solid var(--forum-line); }
 .forum-page .forum-post-author { display: flex; flex-direction: column; align-items: center; padding: 27px 15px; border-right: 1px solid var(--forum-line); background: rgba(5, 10, 16, .18); text-align: center; }
 .forum-page .forum-preview-avatar { display: flex; margin-bottom: 14px; }
-.forum-page .zh-account svg { display: none; }
 .forum-page .forum-author-label { font-size: .75rem; color: #bac6d0; font-weight: 500; }
 .forum-page .forum-author-note { margin-top: 8px; font-size: .65rem; color: #97a5b2; line-height: 1.7; }
 .forum-page .forum-post-content { min-width: 0; padding: 24px; }
