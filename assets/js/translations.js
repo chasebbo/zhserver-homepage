@@ -3069,8 +3069,8 @@ window.ZHTranslations = {
       "en": "Zombiehölle Wiki | Weapons, gear, building and places"
     },
     "seo.wiki.meta": {
-      "de": "Zombiehölle Wiki: alle Waffen, Ausrüstung, Bauteile, Orte und Rohstoffe aus Zombiehölle Survival mit den Werten aus dem Spiel. Stand Alpha 0.5.0.",
-      "en": "Zombiehölle Wiki: all weapons, gear, building parts, places and resources from Zombiehölle Survival with the values from the game. As of Alpha 0.5.0."
+      "de": "Zombiehölle Wiki: alle Waffen, Ausrüstung, Bauteile, Orte und Rohstoffe aus Zombiehölle Survival mit den Werten aus dem Spiel. Stand Alpha 0.4.2.",
+      "en": "Zombiehölle Wiki: all weapons, gear, building parts, places and resources from Zombiehölle Survival with the values from the game. As of Alpha 0.4.2."
     },
     "seo.geschichte.title": {
       "de": "Zombiehölle Geschichte | Die Vorgeschichte des Spiels",
