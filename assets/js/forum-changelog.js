@@ -16,6 +16,18 @@
         const badge=document.createElement('span');badge.className='forum-alpha-label';badge.textContent=topic.changelog?.version?'ALPHA':lang.t('forum.changelogUpdate');
         line.append(badge,document.createTextNode(topic.changelog?.version||''));return line;
     }
+    function category(data){
+        const active=controller?.route().category==='changelog';
+        $('forum-category').classList.toggle('forum-changelog-category',active);
+        const heading=document.querySelector('#forum-category .forum-topic-heading');
+        if(heading){const cells=heading.children;lang.bind(cells[1],active?'forum.changelogLikes':'forum.replies');lang.bind(cells[cells.length-1],active?'forum.changelogDate':'forum.lastActivity');}
+        for(const id of ['forum-category-compose','forum-new-draft']){
+            const button=$(id);if(!button)continue;
+            if(active){button.hidden=data.changelog_version!==1||!data.can_publish_changelog;lang.bind(button,'forum.changelogNew');}
+            else lang.bind(button,'forum.createPost');
+        }
+        if(active&&data.changelog_version!==1){$('forum-empty-topics').hidden=true;lang.bind($('forum-category-server-status'),'forum.changelogPending');$('forum-category-server-status').hidden=false;}
+    }
     function thread(data){
         const active=is(data.topic);$('forum-thread').classList.toggle('forum-changelog-thread',active);
         $('forum-thread-alpha').replaceChildren(...(active?[label(data.topic)]:[]));$('forum-thread-alpha').hidden=!active;
@@ -62,5 +74,5 @@
         finally{busy=false;$('forum-changelog-submit').disabled=false;}
     });
     identity.subscribe(()=>{editorKey='';if(controller?.route().view==='changelog')editor(controller);});
-    window.ZHForumChangelog=Object.freeze({is,date,label,thread,editor,connect,openEdit});
+    window.ZHForumChangelog=Object.freeze({is,date,label,category,thread,editor,connect,openEdit});
 })();

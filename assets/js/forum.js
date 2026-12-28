@@ -5,9 +5,12 @@
 
     const language = window.ZHLanguage;
     if (!language) return;
-    // Alle neun Kategorien. Einen eigenen Reiter haben nur vier, die übrigen stehen unter „Alle Beiträge“.
-    const categories = new Map(["announcements", "general", "changelog", "bugs", "ideas", "guides", "groups", "trading", "offtopic"]
-        .map(id => [id, { id, copy: "forum-category-" + id }]));
+    const rows = [...document.querySelectorAll("[data-forum-category]")];
+    const categories = new Map(rows.map(row => [row.dataset.forumCategory, {
+        id: row.dataset.forumCategory,
+        copy: row.querySelector("[data-forum-copy]").dataset.forumCopy
+    }]));
+    const search = document.getElementById("forum-search");
     const views = [...document.querySelectorAll("[data-forum-view]")];
     const breadcrumb = document.getElementById("forum-breadcrumb-category");
     const titleInput = document.getElementById("forum-draft-title");
@@ -53,10 +56,11 @@
     let savedDrafts = loadDrafts();
     const drafts = new Map([...savedDrafts].map(([id, draft]) => [id, { ...draft }]));
     let route = { view: "overview", category: null };
+    let filter = "all";
     let pendingCategory = null;
 
     const title = id => window.ZHTranslations.copy[categories.get(id).copy][language.language];
-    const isFeed = view => view === "overview" || view === "category";
+    const fold = value => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase(language.locale).replace(/ß/g, "ss").trim();
 
     function bindText(root = document) {
         root.querySelectorAll("[data-forum-i18n]").forEach(node => language.bind(node, node.dataset.forumI18n));
@@ -70,6 +74,20 @@
             node.textContent = window.ZHTranslations.copy[node.dataset.forumCopy][language.language];
         });
         for (const option of categorySelect.options) option.textContent = title(option.value);
+    }
+
+    function searchCategories() {
+        const words = fold(search.value).split(/\s+/).filter(Boolean);
+        let visible = 0;
+        for (const row of rows) {
+            const id = row.dataset.forumCategory;
+            const haystack = fold(title(id) + " " + language.t("forum.description." + id));
+            row.hidden = !words.every(word => haystack.includes(word));
+            if (!row.hidden) visible++;
+        }
+        document.getElementById("forum-search-clear").hidden = !search.value;
+        document.getElementById("forum-search-empty").hidden = visible !== 0;
+        language.bind(document.getElementById("forum-search-status"), "forum.searchResults", { count: visible });
     }
 
     function readRoute() {
@@ -160,19 +178,23 @@
         updateDraftStatus();
     }
 
-    // Hinweis auf eigene lokale Entwürfe über dem Feed: alle, oder nur die der gewählten Kategorie.
     function renderLocalDraft() {
-        const box = document.getElementById("forum-local-drafts");
-        const ids = [...categories.keys()].filter(id => (!route.category || id === route.category) && drafts.has(id) && hasContent(drafts.get(id)));
-        box.hidden = !ids.length;
-        box.replaceChildren(...ids.map(id => {
-            const link = document.createElement("a"), copy = document.createElement("span");
-            const name = document.createElement("strong"), note = document.createElement("span");
-            link.className = "forum-local-topic-row"; link.href = "#draft/" + id; link.setAttribute("data-i18n-ignore", "");
-            name.textContent = drafts.get(id).title.trim() || language.t("forum.untitledDraft");
-            note.textContent = [language.t("forum.yourDraft"), title(id), language.t("forum.notPublished")].join(" · ");
-            copy.append(name, note); link.append(copy); return link;
-        }));
+        for (const row of rows) {
+            const id = row.dataset.forumCategory;
+            let marker = row.querySelector(".forum-local-draft-marker");
+            const exists = drafts.has(id) && hasContent(drafts.get(id));
+            if (exists && !marker) {
+                marker = document.createElement("span");
+                marker.className = "forum-local-draft-marker";
+                row.querySelector(".forum-category-copy").append(marker);
+            }
+            if (marker) { marker.hidden = !exists; marker.textContent = language.t("forum.draftMarker"); }
+        }
+        if (!route.category) return;
+        const draft = draftFor(route.category);
+        document.getElementById("forum-local-topic").hidden = !hasContent(draft);
+        document.getElementById("forum-local-topic-link").href = "#draft/" + route.category;
+        document.getElementById("forum-local-topic-title").textContent = draft.title.trim() || language.t("forum.untitledDraft");
     }
 
     function renderPreview() {
@@ -234,6 +256,14 @@
         return true;
     }
 
+    function renderFilter() {
+        document.querySelectorAll("[data-forum-filter]").forEach(button => {
+            button.setAttribute("aria-pressed", String(button.dataset.forumFilter === filter));
+        });
+        language.bind(document.getElementById("forum-empty-heading"), "forum.empty." + filter);
+        content?.category(route.category, filter);
+    }
+
     function renderRoute(focus = false) {
         cacheEditor();
         const previous = route;
@@ -248,14 +278,14 @@
             for (const id of ["forum-title-error", "forum-body-error"]) document.getElementById(id).hidden = true;
             titleInput.removeAttribute("aria-invalid"); bodyInput.removeAttribute("aria-invalid");
         }
-        for (const panel of views) panel.hidden = panel.dataset.forumView !== (isFeed(route.view) ? "feed" : route.view);
-        document.getElementById("forum-breadcrumbs").hidden = isFeed(route.view);
+        for (const panel of views) panel.hidden = panel.dataset.forumView !== route.view;
         breadcrumb.hidden = !route.category;
         breadcrumb.replaceChildren();
         if (route.category) {
             const link = document.createElement("a");
             link.href = "#category/" + route.category;
             link.textContent = title(route.category);
+            if (route.view === "category") link.setAttribute("aria-current", "page");
             breadcrumb.append(link);
             if (route.view !== "category") {
                 const current = document.createElement("span");
@@ -264,6 +294,10 @@
                 current.setAttribute("aria-current", "page");
                 breadcrumb.append(current);
             }
+            document.getElementById("forum-category-title").textContent = title(route.category);
+            language.bind(document.getElementById("forum-category-description"), "forum.description." + route.category);
+            renderFilter();
+            document.getElementById("forum-new-draft").href = "#compose/" + route.category;
             if (route.view === "draft") renderDraft();
             if (route.view === "preview") renderPreview();
             if (route.view === "auth") {
@@ -288,14 +322,13 @@
         renderLocalDraft();
         renderTitles();
         renderIdentity();
-        if (isFeed(route.view)) window.ZHForumFeed?.show(route.category);
+        if (route.view === 'overview') content?.overview();
         if (route.view === 'thread') content?.thread(route.id);
         if (route.view === 'profile') content?.profile(route.id);
         if (route.view === 'clan') window.ZHForumClan?.page(route.id);
         if (route.view === 'changelog') window.ZHForumChangelog.editor({route:()=>route,title});
-        // Reiterwechsel filtert nur: Seite und Fokus bleiben, wo sie sind.
-        if (focus && !(isFeed(route.view) && isFeed(previous.view))) {
-            const heading = document.getElementById({ overview: "forum-feed-title", category: "forum-feed-title", draft: "forum-draft-heading", auth: "forum-auth-heading", preview: "forum-preview-heading", thread: 'forum-thread-heading', profile: 'forum-public-profile-heading',changelog:'forum-changelog-heading', clan: 'forum-clan-heading' }[route.view]);
+        if (focus) {
+            const heading = document.getElementById({ overview: "forum-categories-title", category: "forum-category-title", draft: "forum-draft-heading", auth: "forum-auth-heading", preview: "forum-preview-heading", thread: 'forum-thread-heading', profile: 'forum-public-profile-heading',changelog:'forum-changelog-heading', clan: 'forum-clan-heading' }[route.view]);
             heading.focus({ preventScroll: true });
             document.querySelector(".forum-workspace").scrollIntoView({ block: "start", behavior: "instant" });
         }
@@ -312,6 +345,15 @@
         views.find(panel => !panel.hidden)?.querySelector("h2")?.focus({ preventScroll: true });
         document.querySelector(".forum-workspace").scrollIntoView({ block: "start", behavior: "instant" });
     });
+    document.getElementById("forum-search-controls").hidden = false;
+    search.addEventListener("input", searchCategories);
+    function resetSearch() { search.value = ""; searchCategories(); search.focus(); }
+    document.getElementById("forum-search-clear").addEventListener("click", resetSearch);
+    document.getElementById("forum-search-reset").addEventListener("click", resetSearch);
+    document.querySelectorAll("[data-forum-filter]").forEach(button => button.addEventListener("click", () => {
+        filter = button.dataset.forumFilter;
+        renderFilter();
+    }));
     titleInput.addEventListener("input", () => {
         cacheEditor(); saveFeedback = "";
         document.getElementById("forum-title-error").hidden = true; titleInput.removeAttribute("aria-invalid");
@@ -392,11 +434,11 @@
         if (route.view === "draft" && !dirty.has(route.category)) renderDraft();
         renderRoute();
     });
-    window.addEventListener("hashchange", () => renderRoute(true));
-    document.addEventListener("zh:languagechange", () => renderRoute());
+    window.addEventListener("hashchange", () => { filter = "all"; renderRoute(true); });
+    document.addEventListener("zh:languagechange", () => { renderRoute(); searchCategories(); });
     window.ZHIdentity.subscribe(() => renderRoute());
     content?.connect({
-        route: () => route, title, categories: () => [...categories.keys()], renderIdentity,
+        route: () => route, title, renderIdentity,
         prepare: () => {
             if (!route.category || route.category==='changelog' || window.ZHIdentity.state.status !== 'member') return null;
             if (route.view === 'draft' && !validatePreview()) return null;
@@ -426,4 +468,5 @@
         }
     });
     renderRoute();
+    searchCategories();
 })();
