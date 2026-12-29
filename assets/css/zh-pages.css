@@ -73,7 +73,7 @@ body.zh-2026 { --zh-w-militaer: #7fd38a; --zh-w-ueberlebende: #4fc3a8; --zh-w-in
 @media (min-width: 981px) { .zh-lage-grid:has(.zh-gates.is-on):not(:has(.zh-horde.is-on)) .zh-funk { grid-column: span 2; } }
 /* Weltlage als Karte statt des Balkens: die ganze Spielkarte, am Handy in zwei Hälften (West und Ost), je Ort ein Kreis in der Farbe seines Zustands,
    Größe nach dem Halbmesser des Ortes im Spiel, mindestens 12 px. Umkämpfte Orte pulsieren leicht. */
-.zh-lage-karte { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px; background: url("../images/lage/zh-weltkarte-20261228-1200.webp") center / 100% 100% no-repeat; }
+.zh-lage-karte { display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px; background: url("../images/lage/zh-weltkarte-20261229-1200.webp") center / 100% 100% no-repeat; }
 .zh-lage-karte[hidden] { display: none; }
 .zh-lage-karte-teil { position: relative; aspect-ratio: 3630 / 2690; }
 .zh-lage-karte-teil::before { content: ""; position: absolute; inset: 0; background: rgba(9, 12, 15, .5); }
@@ -84,8 +84,8 @@ body.zh-2026 { --zh-w-militaer: #7fd38a; --zh-w-ueberlebende: #4fc3a8; --zh-w-in
 @media (prefers-reduced-motion: reduce) { .zh-lage-ort[data-state="umkaempft"], .zh-gate.is-angriff .zh-gate-bar > span { animation: none; } }
 @media (max-width: 640px) {
     .zh-lage-karte { grid-template-columns: 1fr; gap: 2px; background: none; }
-    .zh-lage-karte-teil { overflow: hidden; background: url("../images/lage/zh-weltkarte-20261228-west-1200.webp") center / 100% 100% no-repeat; }
-    .zh-lage-karte-teil[data-map-part="ost"] { background-image: url("../images/lage/zh-weltkarte-20261228-ost-1200.webp"); }
+    .zh-lage-karte-teil { overflow: hidden; background: url("../images/lage/zh-weltkarte-20261229-west-1200.webp") center / 100% 100% no-repeat; }
+    .zh-lage-karte-teil[data-map-part="ost"] { background-image: url("../images/lage/zh-weltkarte-20261229-ost-1200.webp"); }
 }
 .zh-horde { border-color: rgba(232, 96, 74, .45); animation: zhRedPulse 2.6s ease-in-out infinite; background: radial-gradient(ellipse 80% 140px at 50% 0, rgba(232, 96, 74, .1), transparent 80%), linear-gradient(145deg, rgba(36, 24, 22, .9), rgba(20, 15, 15, .95)); }
 .zh-horde-head { display: flex; justify-content: space-between; align-items: center; }
