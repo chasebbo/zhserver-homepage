@@ -5222,6 +5222,32 @@
       }
     },
     {
+      "id": "item_flashlight_01",
+      "name": "Taschenlampe",
+      "category": "ausruestung",
+      "subcategory": "werkzeuge",
+      "visual_id": "item_flashlight_01",
+      "image": "assets/images/wiki/spiel-v134-41/taschenlampe.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-lightbulb",
+      "icon_color": "",
+      "description": "Jeder hat eine. F schaltet sie an und aus, neben einem Fahrzeug Shift und F. Am Handy gibt es den Knopf LAMPE. Andere Spieler sehen dein Licht.",
+      "usage": "Taste F, am Handy LAMPE",
+      "status": "IM SPIEL",
+      "tags": [
+        "Licht",
+        "Nacht"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "item",
+        "related_entries": []
+      }
+    },
+    {
       "id": "vest_tactical_01",
       "name": "Schutzweste",
       "category": "ausruestung",
@@ -7195,6 +7221,64 @@
       }
     },
     {
+      "id": "world_market_square_01",
+      "name": "Marktplatz",
+      "category": "welt",
+      "subcategory": "safezones",
+      "visual_id": "world_market_square_01",
+      "image": "assets/images/wiki/spiel-v134-41/marktplatz.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-fire",
+      "icon_color": "",
+      "description": "Der kleine Platz vor dem Bahnhof. Am Brunnen gibt es Wasser, an den Kochstellen kannst du kochen und dich ans Feuer setzen.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Handelsdistrikt"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_station_01",
+          "world_food_counter_01"
+        ]
+      }
+    },
+    {
+      "id": "world_food_counter_01",
+      "name": "Essensausgabe",
+      "category": "welt",
+      "subcategory": "safezones",
+      "visual_id": "world_food_counter_01",
+      "image": "assets/images/wiki/spiel-v134-41/essensausgabe.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-utensils",
+      "icon_color": "",
+      "description": "Hier holst du dir jeden Tag zwei Konserven und zwei Wasser, kostenlos. Hinter dem Tisch kannst du auch mithelfen und bekommst dafür Münzen.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Handelsdistrikt"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_market_square_01",
+          "world_supermarket_01"
+        ]
+      }
+    },
+    {
       "id": "vehicle_burning_01",
       "name": "Fahrzeugbrand und Wrack",
       "category": "welt",
@@ -7538,6 +7622,122 @@
         "related_entries": [
           "npc_radio_operator_01",
           "vehicle_boat_01"
+        ]
+      }
+    },
+    {
+      "id": "world_south_town_01",
+      "name": "Südstadt",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_south_town_01",
+      "image": "assets/images/wiki/spiel-v134-41/suedstadt.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-city",
+      "icon_color": "",
+      "description": "Die Stadt im Süden. Im hohen Mietshaus kommst du über die Treppe bis in den vierten Stock. Dahinter liegen Kleingärten, ein Garagenhof und ein Wochenmarkt.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Stadt"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_beach_01",
+          "world_harbour_01",
+          "world_city_structure_01"
+        ]
+      }
+    },
+    {
+      "id": "world_beach_01",
+      "name": "Strand",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_beach_01",
+      "image": "assets/images/wiki/spiel-v134-41/strand.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-umbrella-beach",
+      "icon_color": "",
+      "description": "Vor der Südstadt liegt ein verlassener Strand mit alten Badekabinen, einem Wachturm und umgewehten Schirmen.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Küste"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_south_town_01"
+        ]
+      }
+    },
+    {
+      "id": "world_west_town_01",
+      "name": "Weststadt",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_west_town_01",
+      "image": "assets/images/wiki/spiel-v134-41/weststadt.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-city",
+      "icon_color": "",
+      "description": "Die Stadt im Westen. Der Marktplatz ist neu gepflastert.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Stadt"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_city_structure_01"
+        ]
+      }
+    },
+    {
+      "id": "world_retake_places_01",
+      "name": "Orte zurückholen",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_retake_places_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-hammer",
+      "icon_color": "",
+      "description": "Altdorf, die Tankstelle Ost und der Hof Brandt sind zerstört. An der Tafel vor Ort bringst du Material hin. Sind alle Abschnitte fertig, greifen Zombies in Wellen an. Hält der Ort, gibt es dort einen Händler und ein Bett.",
+      "usage": "Gemeinsam bauen und verteidigen",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Altdorf",
+        "Tankstelle Ost",
+        "Hof Brandt"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_gas_station_01",
+          "world_outpost_north_01"
         ]
       }
     },
@@ -8743,6 +8943,35 @@
         "role": "world_reference",
         "related_entries": [
           "melee_knife_survival_01"
+        ]
+      }
+    },
+    {
+      "id": "animal_wolf_01",
+      "name": "Wölfe",
+      "category": "welt",
+      "subcategory": "tiere_gegner",
+      "visual_id": "animal_wolf_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-paw",
+      "icon_color": "",
+      "description": "Nachts sind im Schnee manchmal Wölfe unterwegs. Meist hörst du sie nur heulen. Kommst du ihnen zu nahe, knurren sie, danach greifen sie an.",
+      "usage": "Tier",
+      "status": "IM SPIEL",
+      "tags": [
+        "Tiere",
+        "Norden",
+        "Schnee"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_snow_area_01",
+          "animal_game_01"
         ]
       }
     },
