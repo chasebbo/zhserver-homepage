@@ -46,6 +46,16 @@ body.zh-home main.zh-neu {
 .zh-neu .zh-neu-gruss { --gruss-links: calc(max(0px, (100% - 1440px) / 2) + 84px); position: absolute; z-index: 3; top: 22px; left: var(--gruss-links); display: flex; align-items: baseline; gap: .35em; max-width: calc(50% - var(--gruss-links) - 235px); margin: 0; color: #f3eee2; font-size: 20px; font-weight: 500; line-height: 1.4; text-shadow: 0 1px 8px rgba(5, 10, 16, .9); }
 .zh-neu .zh-neu-gruss[hidden] { display: none; }
 .zh-neu .zh-neu-gruss strong { min-width: 0; overflow: hidden; color: var(--neu-accent); font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+/* Der Name leuchtet langsam golden auf und ab (31.12.2026). Der Innenabstand gibt dem Schein Platz, der gleich große negative Außenabstand hält alles an seiner Stelle. */
+@media (prefers-reduced-motion: no-preference) {
+    .zh-neu .zh-neu-gruss strong { margin: -16px; padding: 16px; animation: zh-gruss-leuchten 3.6s ease-in-out infinite; }
+}
+/* Am Handy liegen die Schilder dicht darunter, sie bleiben ganz antippbar. */
+@media (hover: none), (max-width: 640px) { .zh-neu .zh-neu-gruss { pointer-events: none; } }
+@keyframes zh-gruss-leuchten {
+    0%, 100% { text-shadow: 0 1px 8px rgba(5, 10, 16, .9), 0 0 4px rgba(255, 196, 84, 0), 0 0 12px rgba(255, 176, 56, 0); }
+    50% { color: #ffdb8f; text-shadow: 0 1px 8px rgba(5, 10, 16, .9), 0 0 4px rgba(255, 196, 84, .5), 0 0 12px rgba(255, 176, 56, .85); }
+}
 /* Schmaler PC und Tablet: über den Schildern, dort ist die ganze Zeile frei */
 @media (max-width: 1359px) { .zh-neu .zh-neu-gruss { top: 14px; left: 78px; max-width: calc(100% - 156px); font-size: 17px; } }
 @media (max-width: 900px) { .zh-neu .zh-neu-gruss { top: 7px; left: 59px; max-width: calc(100% - 118px); } }
