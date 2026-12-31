@@ -4241,6 +4241,12 @@ Object.assign(window.ZHTranslations.messages, {
 });
 
 
+/* Roadmap auf der Startseite: lange Gruppen auf- und zuklappen (start-tabs.js). */
+Object.assign(window.ZHTranslations.messages, {
+  "roadmap.more": {de:"{count} weitere anzeigen",en:"Show {count} more"},
+  "roadmap.less": {de:"Weniger anzeigen",en:"Show less"}
+});
+
 /* First-visit community welcome for guests; names only features that exist today. */
 Object.assign(window.ZHTranslations.messages, {
   "welcome.dialog": {de:"Willkommen bei Zombiehölle",en:"Welcome to Zombiehölle"},
@@ -4653,7 +4659,7 @@ Object.assign(window.ZHTranslations.copy, {
   "start-neu-thema-3": {de:"Basis",en:"Base"},
   "start-neu-thema-4": {de:"Instanzen",en:"Instances"},
   "start-neu-thema-5": {de:"Zusammen spielen",en:"Playing together"},
-  "start-neu-im-spiel-1": {de:"Große Welt mit U-Bahn",en:"A big world with a subway"},
+  "start-neu-im-spiel-1": {de:"Große Welt mit U-Bahn nach Fahrplan und neuen Wagen",en:"A big world with a subway on a timetable and new cars"},
   "start-neu-im-spiel-2": {de:"Autos, Motorräder, Militärfahrzeuge und Traktoren",en:"Cars, motorbikes, military vehicles and tractors"},
   "start-neu-im-spiel-3": {de:"Händler im Handelsdistrikt",en:"Traders in the trade district"},
   "start-neu-im-spiel-4": {de:"Gruppen mit Freunden",en:"Groups with friends"},
@@ -4662,7 +4668,7 @@ Object.assign(window.ZHTranslations.copy, {
   "start-neu-im-spiel-7": {de:"Häuser besetzen",en:"Take over houses"},
   "start-neu-im-spiel-8": {de:"Keller",en:"The cellar"},
   "start-neu-im-spiel-9": {de:"Hauptgeschichte und Aufträge für jeden Tag",en:"Main story and daily tasks"},
-  "start-neu-im-spiel-10": {de:"Fertigkeiten und Ruf",en:"Skills and reputation"},
+  "start-neu-im-spiel-10": {de:"Fertigkeiten und Ruf bei vier Gruppen",en:"Skills and reputation with four groups"},
   "start-neu-im-spiel-11": {de:"Angeln, Holz hacken, Erz abbauen",en:"Fishing, chopping wood, mining ore"},
   "start-neu-im-spiel-12": {de:"Forum und Community",en:"Forum and community"},
   "start-neu-im-spiel-13": {de:"Hügel und Burgruine",en:"Hills and a castle ruin"},
@@ -4681,7 +4687,6 @@ Object.assign(window.ZHTranslations.copy, {
   "start-neu-im-spiel-26": {de:"Fahrzeuge umbauen",en:"Upgrade your vehicles"},
   "start-neu-im-spiel-27": {de:"Neue Möbel und Wandfarben",en:"New furniture and wall colours"},
   "start-neu-im-spiel-28": {de:"Spielermarkt",en:"Player market"},
-  "start-neu-im-spiel-29": {de:"Ruf bei vier Gruppen",en:"Reputation with four groups"},
   "start-neu-im-spiel-30": {de:"Schwarzmarkt mit eigenen Waffen",en:"Black market with its own weapons"},
   "start-neu-im-spiel-31": {de:"Alte U-Bahn",en:"Old Subway"},
   "start-neu-im-spiel-32": {de:"Gesten",en:"Gestures"},
@@ -4700,7 +4705,6 @@ Object.assign(window.ZHTranslations.copy, {
   "start-neu-im-spiel-45": {de:"Ganze Räume im Baumenü",en:"Whole rooms in the build menu"},
   "start-neu-im-spiel-46": {de:"Rissläufer, ein großer Gegner aus dem Riss",en:"Rift stalker, a large enemy from the rift"},
   "start-neu-im-spiel-47": {de:"Orte zurückholen: Altdorf, Tankstelle Ost und Hof Brandt",en:"Retake places: Altdorf, the eastern gas station and the Brandt farm"},
-  "start-neu-im-spiel-48": {de:"U-Bahn nach Fahrplan mit neuen Wagen",en:"Subway on a timetable with new cars"},
   "start-neu-im-spiel-49": {de:"Dunkle Nächte und Taschenlampe",en:"Dark nights and a flashlight"},
   "start-neu-im-spiel-50": {de:"Schwimmen im Meer",en:"Swimming in the sea"},
   "start-neu-im-spiel-51": {de:"Wölfe im Schnee",en:"Wolves in the snow"},
@@ -4717,6 +4721,9 @@ Object.assign(window.ZHTranslations.copy, {
   "start-neu-plan-7": {de:"Abwürfe mit Zeitfenster",en:"Supply drops with a time window"},
   "start-neu-plan-9": {de:"Instanz im Alten Stahlwerk",en:"Instance in the old steelworks"},
   "start-neu-thema-6": {de:"Kampf",en:"Combat"},
+  "start-neu-thema-8": {de:"Orte",en:"Places"},
+  "start-neu-thema-9": {de:"Unterwegs",en:"Getting around"},
+  "start-neu-thema-10": {de:"Überleben",en:"Survival"},
   "start-neu-thema-7": {de:"Geschichte und Anzeige",en:"Story and display"},
   "start-neu-plan-22": {de:"Großes Forschungszentrum im Osten",en:"Large research center in the east"},
   "start-neu-plan-27": {de:"Pferde reiten",en:"Ride horses"},

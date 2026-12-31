@@ -39,3 +39,38 @@
         });
     });
 })();
+
+/* Roadmap „Schon im Spiel“: Gruppen mit mehr als fünf Punkten zeigen nur die ersten vier, der Rest klappt auf Knopfdruck auf.
+   Die Zahl im Knopf wird gezählt. Ohne Skript steht alles offen da. */
+(() => {
+    "use strict";
+    const language = window.ZHLanguage;
+    const root = document.querySelector("[data-roadmap-gruppen]");
+    if (!root || !language || language.t("roadmap.more") === "roadmap.more") return;
+    root.querySelectorAll("ul").forEach((list, index) => {
+        if (list.children.length <= 5) return;
+        const rest = [...list.children].slice(4);
+        const title = list.previousElementSibling;
+        const button = document.createElement("button");
+        list.id = "roadmap-gruppe-" + (index + 1);
+        title.id = list.id + "-titel";
+        button.type = "button";
+        button.className = "zh-neu-mehr";
+        button.setAttribute("aria-controls", list.id);
+        button.setAttribute("aria-describedby", title.id);
+        const show = open => {
+            rest.forEach(item => { item.hidden = !open; });
+            button.setAttribute("aria-expanded", String(open));
+            if (open) language.bind(button, "roadmap.less");
+            else language.bind(button, "roadmap.more", { count: rest.length });
+        };
+        button.addEventListener("click", () => {
+            const open = button.getAttribute("aria-expanded") !== "true";
+            show(open);
+            // Beim Zuklappen rückt der Knopf nach oben und soll im Bild bleiben.
+            if (!open) button.scrollIntoView({ block: "nearest" });
+        });
+        show(false);
+        list.after(button);
+    });
+})();

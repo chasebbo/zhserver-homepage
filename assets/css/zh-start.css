@@ -122,11 +122,12 @@ body.zh-home main.zh-neu .zh-erwartet-text h3 { margin: 0 0 8px; font: 700 23px/
 .zh-neu .zh-erwartet-wahl button:hover { border-color: rgba(255, 255, 255, .36); background: #2d332f; }
 .zh-neu .zh-erwartet-wahl button[aria-selected="true"] { border-color: var(--neu-accent); color: var(--neu-accent); }
 
-/* Roadmap (22.12.2026): Schon im Spiel über die ganze Breite nach Themen, darunter In Arbeit und Geplant nebeneinander */
+/* Roadmap (31.12.2026): In Arbeit, Geplant und Schon im Spiel untereinander, jeweils über die ganze Breite */
 .zh-neu .zh-neu-roadmap { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
 .zh-neu .zh-neu-phase-breit { grid-column: 1 / -1; }
 .zh-neu .zh-neu-themen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px 20px; }
 .zh-neu .zh-neu-themen-plan { grid-template-columns: repeat(3, 1fr); }
+.zh-neu .zh-neu-themen-spiel { grid-template-columns: repeat(4, 1fr); }
 .zh-neu .zh-neu-phase-breit > ul { columns: 2; column-gap: 20px; }
 .zh-neu .zh-neu-phase { padding: 16px; border: 1px solid var(--neu-border); border-radius: 10px; background: var(--neu-surface); }
 .zh-neu .zh-neu-status { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
@@ -137,6 +138,11 @@ body.zh-home main.zh-neu .zh-neu-phase h3 { margin: 0 0 6px; font: 700 14.5px/1.
 body.zh-home main.zh-neu .zh-neu-phase ul + h3 { margin-top: 14px; }
 .zh-neu .zh-neu-phase ul { margin: 0; padding-left: 14px; color: var(--neu-muted); font-size: 12px; line-height: 1.45; }
 .zh-neu .zh-neu-phase li { margin-bottom: 3px; }
+.zh-neu .zh-neu-phase li[hidden] { display: none; }
+.zh-neu .zh-neu-mehr { min-height: 32px; margin: 0; padding: 0 8px 0 14px; border: 0; background: none; color: var(--neu-accent); font: 600 12px/1.45 var(--zh-text); text-align: left; cursor: pointer; scroll-margin: calc(var(--zh-head-h, 72px) + 16px) 0 16px; }
+.zh-neu .zh-neu-mehr:hover { text-decoration: underline; text-underline-offset: 3px; }
+.zh-neu .zh-neu-mehr:focus-visible { outline: 2px solid var(--neu-accent); outline-offset: 2px; border-radius: 3px; }
+@media (hover: none), (max-width: 640px) { .zh-neu .zh-neu-mehr { min-height: 44px; } }
 #roadmap { scroll-margin-top: calc(var(--zh-head-h, 72px) + 16px); }
 
 @media (max-width: 900px) {
@@ -165,6 +171,7 @@ body.zh-home main.zh-neu .zh-neu-phase ul + h3 { margin-top: 14px; }
     .zh-neu .zh-erwartet-tab { column-gap: 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .zh-neu .zh-erwartet-wahl button { min-height: 44px; }
     .zh-neu .zh-neu-themen { grid-template-columns: repeat(3, 1fr); }
+    .zh-neu .zh-neu-themen-spiel { grid-template-columns: repeat(2, 1fr); }
 }
 /* „Was dich erwartet“ untereinander: Knöpfe, Bild, Text (Handy und Tablet hochkant) */
 @media (max-width: 640px), (max-width: 900px) and (orientation: portrait) {
