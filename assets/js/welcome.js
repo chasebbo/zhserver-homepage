@@ -3,8 +3,8 @@
     'use strict';
     if (window.ZHWelcome) return;
     const language = window.ZHLanguage;
-    const keys = ['welcome.dialog', 'welcome.title', 'welcome.text', 'welcome.benefits', 'welcome.game', 'welcome.forum', 'welcome.pulse',
-        'welcome.profile', 'welcome.name', 'welcome.accountNote', 'welcome.playNote', 'welcome.register', 'welcome.login', 'welcome.close'];
+    const keys = ['welcome.dialog', 'welcome.title', 'welcome.textLead', 'welcome.text', 'welcome.benefits', 'welcome.game', 'welcome.forum', 'welcome.pulse',
+        'welcome.profile', 'welcome.name', 'welcome.accountNote', 'welcome.register', 'welcome.login', 'welcome.close'];
     let dialog = null, returnFocus = null, remember = null;
 
     function loadCss(href) {
@@ -45,8 +45,9 @@
         kicker.className = 'zh-welcome-kicker'; kicker.textContent = 'ZHSERVER COMMUNITY';
         const title = text('h2', 'welcome.title');
         title.id = 'zh-welcome-title'; title.tabIndex = -1;
-        const intro = text('p', 'welcome.text', 'zh-welcome-text');
-        intro.id = 'zh-welcome-text';
+        const intro = document.createElement('p');
+        intro.className = 'zh-welcome-text'; intro.id = 'zh-welcome-text';
+        intro.append(text('strong', 'welcome.textLead'), ' ', text('span', 'welcome.text'));
 
         const list = document.createElement('ul');
         list.className = 'zh-welcome-benefits';
@@ -65,7 +66,7 @@
         actions.append(register, login);
 
         inner.append(close, kicker, title, intro, text('p', 'welcome.benefits', 'zh-welcome-benefits-title'), list,
-            text('p', 'welcome.accountNote', 'zh-welcome-note'), text('p', 'welcome.playNote', 'zh-welcome-note'), actions);
+            text('p', 'welcome.accountNote', 'zh-welcome-note'), actions);
         box.append(inner);
 
         // Escape and backdrop clicks close like the × button.

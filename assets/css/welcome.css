@@ -38,6 +38,7 @@ html.zh-welcome-open { overflow: hidden; }
 .zh-welcome h2:focus { outline: none; }
 .zh-welcome h2:focus-visible { outline: 2px solid rgba(224, 178, 96, .8); outline-offset: 4px; border-radius: 3px; }
 .zh-welcome-text { margin: 0 0 16px; color: #c6cfd6; font-size: .94rem; line-height: 1.65; }
+.zh-welcome-text strong { color: #fff; font-weight: 700; }
 .zh-welcome-benefits-title { margin: 0 0 8px; color: #e3d3a8; font-size: .82rem; font-weight: 600; }
 .zh-welcome-benefits { display: grid; gap: 6px; margin: 0 0 14px; padding: 0; list-style: none; }
 .zh-welcome-benefits li {
