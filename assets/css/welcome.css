@@ -35,8 +35,8 @@ html.zh-welcome-open { overflow: hidden; }
     font-size: 1.45rem;
     line-height: 1.25;
 }
-.zh-welcome h2:focus { outline: none; }
-.zh-welcome h2:focus-visible { outline: 2px solid rgba(224, 178, 96, .8); outline-offset: 4px; border-radius: 3px; }
+/* The heading only takes focus for screen readers on opening; it is no control, so it shows no ring. */
+.zh-welcome h2:is(:focus, :focus-visible) { outline: none; box-shadow: none; }
 .zh-welcome-text { margin: 0 0 16px; color: #c6cfd6; font-size: .94rem; line-height: 1.65; }
 .zh-welcome-text strong { color: #fff; font-weight: 700; }
 .zh-welcome-benefits-title { margin: 0 0 8px; color: #e3d3a8; font-size: .82rem; font-weight: 600; }

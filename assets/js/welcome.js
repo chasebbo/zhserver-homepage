@@ -3,8 +3,8 @@
     'use strict';
     if (window.ZHWelcome) return;
     const language = window.ZHLanguage;
-    const keys = ['welcome.dialog', 'welcome.title', 'welcome.textLead', 'welcome.text', 'welcome.benefits', 'welcome.game', 'welcome.forum', 'welcome.pulse',
-        'welcome.profile', 'welcome.name', 'welcome.accountNote', 'welcome.register', 'welcome.login', 'welcome.close'];
+    const keys = ['welcome.dialog', 'welcome.title', 'welcome.textLead', 'welcome.text', 'welcome.benefits', 'welcome.game', 'welcome.ideas', 'welcome.forum',
+        'welcome.accountNote', 'welcome.register', 'welcome.login', 'welcome.close'];
     let dialog = null, returnFocus = null, remember = null;
 
     function loadCss(href) {
@@ -53,7 +53,7 @@
         list.className = 'zh-welcome-benefits';
         // The shared game account comes first; community features follow.
         list.append(text('li', 'welcome.game', 'zh-welcome-benefit-game'));
-        ['welcome.forum', 'welcome.pulse', 'welcome.profile', 'welcome.name'].forEach(key => list.append(text('li', key)));
+        ['welcome.ideas', 'welcome.forum'].forEach(key => list.append(text('li', key)));
 
         const actions = document.createElement('div');
         actions.className = 'zh-welcome-actions';
