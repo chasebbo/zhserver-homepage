@@ -377,6 +377,8 @@
     }
     const ready = Promise.resolve().then(bootstrap);
     window.ZHAccount = Object.freeze({ config, authUrl, safeNext, ready });
+    // „Weitere Überlebende aktiv“: Meldung auf allen Seiten, nie nötig für die Seite selbst.
+    ready.then(() => loadScript(site('assets/js/aktiv.js?v=20270101-aktiv1'), () => !!window.ZHAktiv)).catch(() => {});
     ready.catch(() => {
         setMessage('account.unavailable');
         window.ZHPasswordReset?.unavailable();

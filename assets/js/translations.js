@@ -4241,6 +4241,11 @@ Object.assign(window.ZHTranslations.messages, {
 });
 
 
+/* Zeile unter der Begrüßung auf der Startseite: nur ja oder nein, nie Zahlen oder Namen (aktiv.js). */
+Object.assign(window.ZHTranslations.messages, {
+  "active.others": {de:"Weitere Überlebende aktiv",en:"Other survivors active"}
+});
+
 /* Roadmap auf der Startseite: lange Gruppen auf- und zuklappen (start-tabs.js). */
 Object.assign(window.ZHTranslations.messages, {
   "roadmap.more": {de:"{count} weitere anzeigen",en:"Show {count} more"},

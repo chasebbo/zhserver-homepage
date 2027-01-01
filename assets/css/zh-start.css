@@ -56,7 +56,19 @@ body.zh-home main.zh-neu {
     0%, 100% { text-shadow: 0 1px 8px rgba(5, 10, 16, .9), 0 0 4px rgba(255, 196, 84, 0), 0 0 12px rgba(255, 176, 56, 0); }
     50% { color: #ffdb8f; text-shadow: 0 1px 8px rgba(5, 10, 16, .9), 0 0 4px rgba(255, 196, 84, .5), 0 0 12px rgba(255, 176, 56, .85); }
 }
+/* „Weitere Überlebende aktiv“ (01.01.2027): klein und ruhig direkt unter der Begrüßung, sichtbar nur bei einem Ja aus der Datenbank (aktiv.js) */
+.zh-neu .zh-neu-aktiv { position: absolute; z-index: 3; top: 52px; left: calc(max(0px, (100% - 1440px) / 2) + 84px); display: flex; align-items: center; gap: 7px; margin: 0; color: #b9c0bb; font-size: 13px; line-height: 1.4; white-space: nowrap; text-shadow: 0 1px 6px rgba(5, 10, 16, .9); pointer-events: none; animation: zh-aktiv-da .6s ease-out; }
+.zh-neu .zh-neu-aktiv[hidden], .zh-neu .zh-neu-gruss[hidden] + .zh-neu-aktiv { display: none; }
+.zh-neu .zh-neu-aktiv-punkt { width: 6px; height: 6px; border-radius: 50%; background: #38b778; }
+@keyframes zh-aktiv-da { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .zh-neu .zh-neu-aktiv { animation: none; } }
 /* Schmaler PC und Tablet: über den Schildern, dort ist die ganze Zeile frei */
+@media (max-width: 1359px) { .zh-neu .zh-neu-aktiv { top: 39px; left: 78px; font-size: 12px; } }
+@media (max-width: 900px) {
+    .zh-neu .zh-neu-aktiv { top: 31px; left: 59px; }
+    .zh-neu .zh-neu-badges { transition: margin-top .3s ease; }
+    .zh-neu .zh-neu-gruss:not([hidden]) + .zh-neu-aktiv:not([hidden]) + .zh-neu-hero-inhalt .zh-neu-badges { margin-top: 12px; }
+}
 @media (max-width: 1359px) { .zh-neu .zh-neu-gruss { top: 14px; left: 78px; max-width: calc(100% - 156px); font-size: 17px; } }
 @media (max-width: 900px) { .zh-neu .zh-neu-gruss { top: 7px; left: 59px; max-width: calc(100% - 118px); } }
 .zh-neu .zh-neu-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 16px; }
@@ -165,6 +177,13 @@ body.zh-home main.zh-neu .zh-neu-phase ul + h3 { margin-top: 14px; }
         .zh-neu .zh-neu-gruss { top: 9px; left: 16px; max-width: calc(100% - 32px); font-size: 15px; }
         .zh-neu .zh-neu-hero:has(> .zh-neu-gruss:not([hidden]))::before { top: 60px; }
         .zh-neu .zh-neu-hero:has(> .zh-neu-gruss:not([hidden])) .zh-neu-hero-inhalt { padding-top: 36px; }
+        /* Mit der zweiten Zeile rückt alles weich noch einmal 16 Pixel tiefer. */
+        .zh-neu .zh-neu-aktiv { top: 31px; left: 16px; }
+        .zh-neu .zh-neu-hero::before { transition: top .3s ease; }
+        .zh-neu .zh-neu-hero-inhalt { transition: padding-top .3s ease; }
+        .zh-neu .zh-neu-hero:has(> .zh-neu-gruss:not([hidden]) + .zh-neu-aktiv:not([hidden]))::before { top: 76px; }
+        .zh-neu .zh-neu-hero:has(> .zh-neu-gruss:not([hidden]) + .zh-neu-aktiv:not([hidden])) .zh-neu-hero-inhalt { padding-top: 52px; }
+        .zh-neu .zh-neu-gruss:not([hidden]) + .zh-neu-aktiv:not([hidden]) + .zh-neu-hero-inhalt .zh-neu-badges { margin-top: 0; }
     }
     .zh-neu .zh-neu-abschnitt { padding: 28px 0; }
     .zh-neu .zh-neu-abschnitt:last-of-type { padding-bottom: 48px; }
