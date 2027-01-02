@@ -4791,7 +4791,7 @@ Object.assign(window.ZHTranslations.copy, {
   "start-neu-arbeit-2": {de:"Weniger Ruckeln und Verbindungsabbrüche",en:"Less stutter and fewer disconnects"},
   "start-neu-arbeit-3": {de:"Besser laufen am Handy",en:"Running better on phones"},
   "start-neu-arbeit-4": {de:"Neue Aufträge",en:"New tasks"},
-  "umbau-test-version": {de:"Testversion v134-42 · nicht öffentlich · Stand 02.01.2027",en:"Test version v134-42 · not public · as of 02.01.2027"},
+  "umbau-test-version": {de:"Testversion v134-43 · nicht öffentlich · Stand 02.01.2027",en:"Test version v134-43 · not public · as of 02.01.2027"},
   "umbau-story-backstory": {de:"Die Vorgeschichte",en:"The backstory"},
   "umbau-box-1": {de:"Vier Bergsteiger waren in den deutschen Alpen unterwegs.",en:"Four climbers were out in the German Alps."},
   "umbau-box-2": {de:"Tief unten schimmerte Wasser, und darüber stand ein gelber Ring. Ein Portal.",en:"Far below, water glimmered, and above it stood a yellow ring. A portal."},
