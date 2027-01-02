@@ -25,6 +25,8 @@
     // Dieselbe Regel gilt für die Kopfzeile in account.js.
     const FROM_GAME = /^[0-9a-f-]{36}\/[0-9a-f]{8}-[0-9a-f]{4}-8[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.png$/;
     const FALLBACK = new URL('../images/profil/kaldraier-kopf.webp', document.currentScript.src).href;
+    // Die automatische Antwort hat kein Konto. Sie trägt das Logo statt eines Profilbilds.
+    const LOGO = new URL('../images/umbau/logo-hell2.png', document.currentScript.src).href;
     function avatarUrl(path) {
         if (typeof path !== 'string' || !FROM_GAME.test(path)) return FALLBACK;
         return client.storage.from('zh-avatars').getPublicUrl(path).data.publicUrl;
@@ -34,8 +36,9 @@
         node.className = 'zh-public-avatar';
         node.setAttribute('data-i18n-ignore', '');
         if (node.tagName === 'A') { node.href = '#profile/' + profile.user_id; node.setAttribute('aria-label', profile.display_name); }
-        const img = document.createElement('img'); img.src = avatarUrl(profile?.avatar_path); img.alt = ''; img.width = 96; img.height = 96;
+        const img = document.createElement('img'); img.src = profile?.auto ? LOGO : avatarUrl(profile?.avatar_path); img.alt = ''; img.width = 96; img.height = 96;
         img.loading = 'lazy'; img.addEventListener('error', () => { img.src = FALLBACK; }, { once: true });
+        if (profile?.auto) node.classList.add('zh-public-avatar-auto');
         node.append(img);
         return node;
     }
@@ -46,6 +49,10 @@
             const role = document.createElement('span'); role.className = 'zh-public-role';
             role.dataset.systemRole = profile.system_role;
             role.textContent = window.ZHLanguage.t('forum.role.' + profile.system_role); node.append(role);
+        }
+        if (profile?.auto) {
+            const auto = document.createElement('span'); auto.className = 'zh-public-auto';
+            auto.textContent = window.ZHLanguage.t('forum.autoLabel'); node.append(auto);
         }
         // Future central rank is display-only and never participates in permissions.
         const rank = profile?.rank_label;

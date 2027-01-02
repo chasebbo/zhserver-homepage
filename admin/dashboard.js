@@ -154,6 +154,16 @@
             if (ticket === visits.ticket) visitsShow('admin.serverUnavailable');
         }
     }
+    // Kachel Forum prüfen: nur die Zahl der wartenden Beiträge, die Rolle prüft die Datenbank.
+    async function reviewLoad(client, ticket) {
+        const tile = document.getElementById('admin-review-tile'), status = document.getElementById('admin-review-status'), number = document.getElementById('admin-review-count');
+        number.hidden = true; tile.classList.remove('is-waiting'); language.bind(status, 'admin.serverLoading');
+        let count = null;
+        try { const { data, error } = await client.rpc('get_zh_forum_review', { p_count_only: true }); if (!error && Number.isInteger(data?.waiting)) count = data.waiting; } catch (_) { /* Dann steht dort „Nicht verfügbar“. */ }
+        if (ticket !== revision) return;
+        language.bind(status, count === null ? 'admin.serverUnavailable' : count === 0 ? 'admin.reviewNone' : count === 1 ? 'admin.reviewOne' : 'admin.reviewMany', { count });
+        number.hidden = !count; number.textContent = count || ''; tile.classList.toggle('is-waiting', !!count);
+    }
     function visitsStop() { visits.ticket++; if (visits.status) visitsShow('admin.serverLoading'); }
     document.addEventListener('zh:languagechange', visitsDraw);
     document.addEventListener('zh:languagechange', newestDraw);
@@ -183,6 +193,7 @@
         language.bind(document.getElementById('admin-hub-identity'), 'admin.signedIn',
             { name: state.displayName || language.t('account.title') });
         gate.hidden = true; content.hidden = false;
+        reviewLoad(identity.client, ticket);
         serverStart(identity.client);
         newestLoad(identity.client);
         visitsLoad(identity.client);

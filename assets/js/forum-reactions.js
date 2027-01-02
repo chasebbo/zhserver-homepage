@@ -76,7 +76,7 @@
         // Until the approved migration advertises v1, show no invented zero counts and cause no 404.
         if (next.reactions_version !== 1 || next.topic.hidden) return;
         const official=next.topic.category==='changelog';
-        for (const post of next.posts.filter(p=>!p.hidden)) {
+        for (const post of next.posts.filter(p=>!p.hidden&&!p.auto)) {
             const footer = document.querySelector('#post-' + post.id + ' .forum-post-footer');
             if (!footer) continue;
             const group = document.createElement('div'); group.className='forum-reactions';

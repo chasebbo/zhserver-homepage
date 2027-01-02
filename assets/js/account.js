@@ -15,10 +15,10 @@
     const site = path => new URL(path, root).href;
     const allowed = new Set(['', 'index.html', 'game.html', 'game-test-v130.html', 'game-test-handy.html', 'gallery.html', 'wiki.html', 'forum/',
         'forum/index.html', 'arma/', 'arma/index.html', 'profile/', 'profile/index.html',
-        'admin/', 'admin/index.html']);
+        'admin/', 'admin/index.html', 'admin/forum-pruefen.html']);
     // Allowed targets that need more than a signed-in account. They are reached after sign-in only when
     // the existing server role check passes; otherwise the start page is used.
-    const restricted = new Set(['admin/', 'admin/index.html']);
+    const restricted = new Set(['admin/', 'admin/index.html', 'admin/forum-pruefen.html']);
     const pagePath = href => new URL(href).pathname.slice(root.pathname.length);
     function safeNext(value) {
         try {
@@ -58,7 +58,7 @@
             }
         });
     }
-    const cssUrl = site('assets/css/account.css?v=20261228-konto1');
+    const cssUrl = site('assets/css/account.css?v=20270102-pruefen1');
     if (![...document.querySelectorAll('link[rel="stylesheet"]')].some(node => node.href === cssUrl)) {
         const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = cssUrl;
         document.head.append(css);
@@ -133,12 +133,39 @@
     if (nameForm) nameForm.hidden = !nameEditingEnabled;
     let profileOwner = null, profileRead = 0, profileStatus = '';
     let adminState = null, adminRead = 0;
+    // Wartende Forumsbeiträge: Zahl am Namen und am Menüknopf, nur für Admins. Die Datenbank prüft die Rolle selbst.
+    const review = { client: null, ticket: 0, last: 0, badges: [], link: null };
+    function reviewShow(count) {
+        if (count && !review.link) {
+            const badge = host => { const node = document.createElement('span'); node.className = 'zh-account-zahl'; node.setAttribute('role', 'img'); host.append(node); review.badges.push(node); };
+            const link = document.createElement('a'), text = document.createElement('span');
+            link.href = site('admin/forum-pruefen.html'); language.bind(text, 'admin.review'); link.append(text); badge(link);
+            menu.querySelector('[data-account-admin]').before(link); review.link = link;
+            badge(trigger);
+            const toggle = document.getElementById('menu-toggle'); if (toggle) badge(toggle);
+        }
+        if (review.link) review.link.hidden = !count;
+        review.badges.forEach(node => { node.hidden = !count; node.textContent = count > 99 ? '99+' : String(count); language.bind(node, count === 1 ? 'admin.reviewOne' : 'admin.reviewMany', { count }, 'aria-label'); });
+    }
+    async function reviewRead() {
+        const { client, ticket } = review;
+        if (!client || document.hidden) return;
+        review.last = Date.now();
+        try {
+            const { data, error } = await client.rpc('get_zh_forum_review', { p_count_only: true });
+            if (ticket === review.ticket && !error && Number.isInteger(data?.waiting)) reviewShow(data.waiting);
+        } catch (_) { /* Ohne Antwort bleibt die letzte Zahl stehen. */ }
+    }
+    document.addEventListener('visibilitychange', () => { if (Date.now() - review.last > 60000) void reviewRead(); });
+    setInterval(() => { if (Date.now() - review.last > 290000) void reviewRead(); }, 60000);
+    document.addEventListener('zh:forumreview', event => { if (review.client && Number.isInteger(event.detail)) { review.ticket++; reviewShow(event.detail); } });
     function renderAdminLinks(state, signedIn) {
         if (adminState === state) return;
         adminState = state;
         const ticket = ++adminRead;
         const links = [...document.querySelectorAll('[data-account-admin]')];
         links.forEach(link => { link.href = site('admin/'); link.hidden = true; });
+        review.client = null; review.ticket++; reviewShow(0);
         if (!signedIn) return;
         ready.then(async identity => {
             await loadScript(site('admin/access.js?v=20261012-central-role2'), () => !!window.ZHAdminAccess);
@@ -147,6 +174,7 @@
             if (ticket !== adminRead || identity.state !== state || current.error ||
                 current.data.session?.user?.id !== state.userId) return;
             links.forEach(link => { link.hidden = !allowed; });
+            if (allowed) { review.client = identity.client; void reviewRead(); }
         }).catch(() => { /* Unverified role never exposes an admin shortcut. */ });
     }
     function setMessage(key) {

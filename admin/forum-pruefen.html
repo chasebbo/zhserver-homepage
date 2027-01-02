@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de" data-homepage-i18n>
+<head>
+ <meta charset="UTF-8"><meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Forum prüfen · ZHServer</title><link rel="icon" href="../favicon.ico">
+ <link rel="preload" href="../assets/fonts/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="../assets/fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="preload" href="../assets/fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="../assets/css/fonts.css?v=20261103-umbau10">
+ <link rel="stylesheet" href="../assets/css/style.css?v=20261207-symbole1">
+ <link rel="stylesheet" href="../assets/css/i18n.css?v=20260930-de-en">
+ <link rel="stylesheet" href="../assets/css/homepage-premium.css?v=20261207-symbole1">
+ <link rel="stylesheet" href="../assets/css/header.css?v=20261001-original-logo">
+ <link rel="stylesheet" href="../assets/css/identity.css?v=20261027-google1">
+ <link rel="stylesheet" href="admin.css?v=20261008-account2">
+ <link rel="stylesheet" href="dashboard.css?v=20270102-pruefen1">
+ <script src="../assets/js/translations.js?v=20270102-pruefen1"></script>
+ <script src="../assets/js/i18n.js?v=20270102-pruefen1"></script>
+<script async src="../assets/js/visitor-counter.js?v=20261207-seo1"></script>
+ <link rel="stylesheet" href="../assets/css/account.css?v=20270102-pruefen1">
+ <script src="../assets/js/konto-kopf.js?v=20261228-konto1"></script>
+</head>
+<body class="admin-hub-page" data-zh-admin-protected>
+<header class="header zh-site-header">
+    <div class="container">
+        <nav class="navbar">
+            <div class="header-brand-row">
+                <a href="../index.html#" class="header-emblem">
+                    <img src="../assets/images/android-chrome-512x512.png" width="512" height="512" alt="Zombiehölle / ZHServer" decoding="async">
+                </a>
+                <a href="../index.html#" class="logo">ZHServer.de / Zombiehölle.de</a>
+                <div class="header-controls">
+                    <div class="language-switcher" role="group" aria-label="Sprache wählen">
+                        <button type="button" data-language="de" lang="de" aria-pressed="true">DE</button>
+                        <button type="button" data-language="en" lang="en" aria-pressed="false">EN</button>
+                    </div>
+                    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Navigation öffnen" aria-controls="nav-menu" aria-expanded="false">
+    ☰
+</button>
+                </div>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="../index.html#hero">Start</a></li>
+                <li><a href="../game.html" class="nav-game-link">Spiel</a></li>
+                <li><a href="../forum/" data-forum-route>Forum</a></li>
+                <li><a href="../wiki.html">Wiki</a></li>
+                <li><a href="../gallery.html">Galerie</a></li>
+                <li><a href="../geschichte.html">Vorgeschichte</a></li>
+                <li><a href="../archiv.html">ZH Arma</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+<main class="admin-hub" id="admin-hub">
+    <span class="section-title">ZHSERVER ADMIN</span>
+    <h1><span data-admin-i18n="admin.review">Forum prüfen</span> <span class="admin-hub-zahl" id="admin-review-count" hidden></span></h1>
+    <section class="admin-hub-gate" id="admin-hub-gate">
+        <p id="admin-hub-status" role="status" aria-live="polite" data-admin-i18n="admin.checking">Adminzugang wird geprüft …</p>
+        <div class="admin-hub-actions"><a class="btn btn-gold" id="admin-hub-login" href="../account/?next=../admin/" data-admin-i18n="account.signIn" hidden>Anmelden</a></div>
+    </section>
+    <section class="admin-hub-content" id="admin-hub-content" hidden>
+        <p class="admin-hub-intro" id="admin-review-intro"></p>
+        <p class="admin-review-status" id="admin-review-status" role="status" aria-live="polite"></p>
+        <div class="admin-review-list" id="admin-review-list" data-i18n-ignore></div>
+        <p class="admin-review-back"><a href="./" data-admin-i18n="admin.reviewBack">Zum Adminbereich</a></p>
+    </section>
+</main>
+<footer class="site-footer zh-global-footer">
+
+    <div class="container footer">
+
+        <div>
+
+            <h3>
+                ZHServer Community
+            </h3>
+
+            <p>
+                Seit 2013
+            </p>
+
+            <p class="footer-visitor" data-nosnippet><span id="total-visitors"></span> Besuche insgesamt</p>
+
+        </div>
+
+
+        <div>
+
+            <a href="../pages/impressum.html">
+                Impressum
+            </a>
+
+            |
+
+            <a href="../pages/datenschutz.html">
+                Datenschutz
+            </a>
+
+            <br><br>
+
+            © 2013 bis 2026 ZHServer Community
+
+        </div>
+
+    </div>
+
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0" integrity="sha384-UagCvVPT5XXA0Hx+nJYUAGBFseHT9zBgpJMSebsAxl9lciTwbT+39j5VfRjdP5Tp" crossorigin="anonymous"></script>
+<script src="../assets/js/main.js?v=20261207-symbole1"></script>
+<script src="../assets/js/identity.js?v=20261228-konto1"></script>
+<script src="../assets/js/account.js?v=20270102-pruefen1" data-zh-account-loader></script>
+<script src="access.js?v=20261012-central-role2"></script>
+<script src="forum-pruefen.js?v=20270102-pruefen1"></script>
+</body>
+</html>

@@ -146,3 +146,12 @@
 .forum-page .forum-profile-post { padding: 10px 0; border-bottom: 1px solid var(--forum-line); }
 .forum-page .forum-profile-post a { padding: 0 0 4px; }
 .forum-page .forum-profile-post small { display: block; color: #94a2ac; font-size: .74rem; line-height: 1.5; }
+/* Automatische Antwort und wartende Beiträge (02.01.2027) */
+.zh-public-auto { width: fit-content; padding: 2px 8px; border: 1px solid rgba(214, 168, 74, .5); border-radius: 6px; color: #e3bd6c; line-height: 1.5; }
+.forum-page .forum-thread-posts .forum-post-author .zh-public-auto { font-size: .72rem; }
+.forum-page .forum-thread-posts .forum-post-author .forum-author-details > span.zh-public-name { display: block; margin-top: 10px; color: #e3e5dd; font-size: .86rem; font-weight: 600; line-height: 1.5; }
+@media (max-width: 760px) { .forum-page .forum-thread-posts .forum-post-author .forum-author-details > span.zh-public-name { margin-top: 0; } }
+.zh-public-avatar-auto { background: #0b0f12; }
+.zh-public-avatar-auto img { padding: 12%; object-fit: contain; }
+.forum-page .forum-review-note { margin: 0 0 16px; padding: 11px 14px; border: 1px solid rgba(214, 168, 74, .45); border-left-width: 4px; border-radius: 8px; background: rgba(214, 168, 74, .08); color: #f0e3c4; font-size: .9rem; line-height: 1.6; }
+.forum-page .forum-review-note a { color: #e3bd6c; text-underline-offset: 3px; }

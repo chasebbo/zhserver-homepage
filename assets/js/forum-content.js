@@ -38,7 +38,7 @@
         hint.hidden = !form.hidden;
         // A pending Google account sees how to finish its sign-up instead of a sign-in request.
         const pending = identity.state.consentPending === true;
-        if (form.hidden) lang.bind(hint, topic.closed ? 'forum.topicClosed' : topic.hidden ? 'forum.hiddenTopic' :
+        if (form.hidden) lang.bind(hint, topic.closed ? 'forum.topicClosed' : topic.review ? 'forum.reviewReplies' : topic.hidden ? 'forum.hiddenTopic' :
             identity.state.status !== 'member' ? (pending ? 'identity.consentRequired' : 'forum.loginRequired') : 'forum.announcementsAdmin');
         const login = $('forum-thread-login');
         login.hidden = !!identity.state.userId && !pending;
@@ -56,7 +56,7 @@
         const main = textNode('div', '', 'forum-topic-main');
         const states = textNode('span', '', 'forum-topic-states');
         for (const state of ['pinned','closed','hidden']) if (topic[state]) {
-            const label = textNode('span', lang.t('forum.' + state), 'forum-topic-state'); label.dataset.forumState = state; states.append(label);
+            const label = textNode('span', lang.t(state === 'hidden' && topic.review ? 'forum.reviewState' : 'forum.' + state), 'forum-topic-state'); label.dataset.forumState = state; states.append(label);
         }
         if (states.childElementCount) main.append(states);
         const link = textNode('a', topic.title); link.href = '#thread/' + topic.id; main.append(link);
@@ -134,11 +134,20 @@
         // Ergänzungen unter einem Changelog zeigen ihr eigenes Datum, nur der Eintrag selbst das Changelog-Datum.
         const time = textNode('time', post.opener&&window.ZHForumChangelog.is(threadData?.topic)?window.ZHForumChangelog.date(threadData.topic):date(post.created_at));
         if(post.created_at)time.dateTime = post.created_at;
-        meta.append(textNode('span', lang.t('forum.published')), time);
+        meta.append(textNode('span', lang.t(post.review ? 'forum.written' : 'forum.published')), time);
         if (last) meta.append(textNode('span', lang.t('forum.latestPost'), 'forum-latest-post-note'));
         if (post.updated_at !== post.created_at) meta.append(textNode('span', lang.t('forum.editedAt', { date:date(post.updated_at) })));
-        if (post.hidden) meta.append(textNode('span', lang.t('forum.hidden')));
-        main.append(meta, window.ZHForumBilder ? window.ZHForumBilder.body(post.body) : textNode('div', post.body, 'forum-post-body'));
+        if (post.hidden && !post.review) meta.append(textNode('span', lang.t('forum.hidden')));
+        main.append(meta);
+        // Der Verfasser sieht seinen wartenden Beitrag mit Hinweis, ein Admin kommt von hier zur Prüfstelle.
+        if (post.review) {
+            const own = post.author?.user_id && post.author.user_id === identity.state.userId;
+            const note = textNode('p', lang.t(own ? 'forum.reviewOwn' : 'forum.reviewState'), 'forum-review-note');
+            if (!own && post.can_moderate) { const link = textNode('a', lang.t('admin.review')); link.href = '../admin/forum-pruefen.html'; note.append(' · ', link); }
+            main.append(note);
+        }
+        const text = post.auto ? lang.t('forum.autoReply') : post.body;
+        main.append(window.ZHForumBilder ? window.ZHForumBilder.body(text) : textNode('div', text, 'forum-post-body'));
         const actions = textNode('div', '', 'forum-post-footer');
         if (post.can_edit && identity.state.status === 'member' && (post.can_moderate || (!threadData.topic.closed && !threadData.topic.hidden && !post.hidden))) {
             const button = textNode('button', lang.t(post.opener ? 'forum.editPost' : 'forum.editReply'), 'forum-text-button'); button.type = 'button';
@@ -159,11 +168,11 @@
         const breadcrumb = $('forum-breadcrumb-category'); breadcrumb.hidden = false;
         const link = textNode('a', drafts.title(topic.category)); link.href = '#category/' + topic.category; breadcrumb.replaceChildren(link);
         // Only the actual end of the full thread is marked, never the end of a partial page.
-        const last = !window.ZHForumChangelog.is(topic)&&threadData.posts.length >= threadData.post_count ? threadData.posts.filter(post => !post.hidden).at(-1) : null;
+        const last = !window.ZHForumChangelog.is(topic)&&threadData.posts.length >= threadData.post_count ? threadData.posts.filter(post => !post.hidden && !post.auto && !post.review).at(-1) : null;
         $('forum-thread-posts').replaceChildren(...threadData.posts.map(post => renderPost(post, post.id === last?.id)));
         window.ZHForumReactions.mount(threadData, drafts);
         $('forum-load-posts').hidden = threadData.posts.length >= threadData.post_count;
-        $('forum-thread-states').textContent = ['pinned','closed','hidden'].filter(s => topic[s]).map(s => lang.t('forum.'+s)).join(' · ');
+        $('forum-thread-states').textContent = ['pinned','closed','hidden'].filter(s => topic[s]).map(s => lang.t(s === 'hidden' && topic.review ? 'forum.reviewState' : 'forum.'+s)).join(' · ');
         $('forum-thread-states').hidden = !$('forum-thread-states').textContent;
         renderSuggestion(topic);
         renderModeration(topic);

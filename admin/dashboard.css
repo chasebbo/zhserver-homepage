@@ -40,3 +40,25 @@ body[data-zh-admin-protected]:not([data-zh-admin-verified]) .admin-hub-content {
 .admin-hub-visits-sub { margin: 16px 0 6px; color: #d9bd7c; font-size: .86rem; }
 .admin-hub-visits-note { margin-top: 12px; color: #9cacbb; font-size: .78rem; }
 @media (max-width: 600px) { .admin-hub-visits-table { font-size: .76rem; } .admin-hub-visits-table th, .admin-hub-visits-table td { padding: 5px 4px; } }
+/* Forum prüfen (02.01.2027) */
+.admin-hub-zahl { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; margin-left: 6px; padding: 0 7px; border-radius: 12px; background: #d6a84a; color: #14110a; font: 700 .85rem/1 Inter, Arial, sans-serif; vertical-align: middle; }
+.admin-hub-link.is-waiting { border-color: #d6a84a; }
+.admin-review-list { display: grid; gap: 14px; max-width: 860px; margin-top: 22px; }
+.admin-review-card { min-width: 0; padding: 18px 20px; border: 1px solid rgba(179, 194, 207, .18); border-radius: 10px; background: rgba(13, 22, 30, .78); }
+.admin-review-card h2 { margin: 4px 0; color: #eeece5; font-size: 1.1rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
+.admin-review-kind { margin: 0; color: #e3bd6c; font-size: .84rem; }
+.admin-review-meta { margin: 0 0 10px; color: #a8b7c4; font-size: .84rem; }
+.admin-review-text { max-height: 320px; margin: 0; overflow: auto; color: #dfe4df; font-size: .95rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin-review-card mark { padding: 1px 3px; border-radius: 4px; background: #d6a84a; color: #14110a; }
+.admin-review-words { margin: 10px 0 0; color: #a8b7c4; font-size: .84rem; }
+.admin-review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.admin-review-actions p { flex: 1 0 100%; margin: 0; color: #f0b7aa; font-size: .9rem; line-height: 1.6; }
+.admin-review-actions button { min-width: 150px; min-height: 46px; padding: 10px 18px; border: 1px solid transparent; border-radius: 8px; font: 600 .9rem Inter, Arial, sans-serif; cursor: pointer; }
+.admin-review-actions button:disabled { opacity: .55; cursor: wait; }
+.admin-review-yes { background: #d6a84a; color: #14110a; }
+.admin-review-plain { background: transparent; border-color: rgba(179, 194, 207, .35) !important; color: #dfe4df; }
+.admin-review-delete { background: transparent; border-color: rgba(232, 96, 74, .6) !important; color: #f0907f; }
+.admin-review-back { margin: 26px 0 0; }
+.admin-review-back a { color: #b6c2cf; font-size: .88rem; text-underline-offset: 4px; }
+.admin-review-status { min-height: 1.6em; margin: 16px 0 0; color: #ccb576; font-size: .9rem; }
+@media (max-width: 600px) { .admin-review-card { padding: 16px; } .admin-review-actions button { flex: 1 1 130px; min-width: 0; } }
