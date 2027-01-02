@@ -30,7 +30,7 @@
     const STATE_NAMES = { militaer: ["Militär", "Military"], ueberlebende: ["Überlebende", "Survivors"], infiziert: ["Infiziert", "Infected"], umkaempft: ["Umkämpft", "Contested"] };
     const PLACES = {
         safezone: ["Handelsdistrikt Sektor 4", "Trade District Sector 4"], hof_ost: ["Hof Brandt", "Brandt Farm"], steinbruch_ost: ["Steinbruch Ost", "East Quarry"], altdorf: ["Altdorf", "Altdorf"],
-        tankstelle_ost: ["Tankstelle Ost", "East Gas Station"], konvoi: ["Ausgebrannter Konvoi", "Burnt-Out Convoy"], grenzstadt: ["Grenzstadt", "Grenzstadt"], kontrollpunkt_ost: ["Kontrollpunkt Ost", "East Checkpoint"],
+        tankstelle_ost: ["Tankstelle Ost", "East Gas Station"], konvoi: ["Wagenburg", "Wagon Fort"], grenzstadt: ["Grenzstadt", "Grenzstadt"], kontrollpunkt_ost: ["Kontrollpunkt Ost", "East Checkpoint"],
         militaerbasis_ost: ["Militärbasis Ost", "Military Base East"], portal_ost: ["Portal Ost", "East Portal"], gefaengnis: ["Gefängnis", "Prison"], handelsposten_nw: ["Handelsposten Nordwest", "Northwest Trading Post"],
         nordheim: ["Nordheim", "Nordheim"], weststadt: ["Weststadt", "Weststadt"], oststadt: ["Oststadt", "Oststadt"], suedstadt: ["Südstadt", "Südstadt"],
         flughafen_westheide: ["Flughafen Westheide", "Westheide Airport"], westhof: ["Westhof", "West Farm"], burgruine: ["Burgruine", "Castle Ruin"], hafen: ["Hafen", "Harbour"],
@@ -225,7 +225,7 @@
 
     // Funk-Ticker im Lagezentrum. ?funk=beispiel zeigt Beispielmeldungen.
     const radioExample = new URLSearchParams(location.search).get("funk") === "beispiel";
-    const EXAMPLES = [[2, "Portalbasis Ost braucht Nachschub", "Portal Base East needs supplies"], [6, "Horde bei Ausgebrannter Konvoi", "Horde at Burnt-out Convoy"],
+    const EXAMPLES = [[2, "Portalbasis Ost braucht Nachschub", "Portal Base East needs supplies"], [6, "Horde bei Wagenburg", "Horde at Wagon Fort"],
         [14, "Horde bei Tankstelle Ost", "Horde at Gas Station East"], [27, "Militärbasis Ost braucht Nachschub", "Military Base East needs supplies"]];
     function renderRadio(world) {
         const panel = document.querySelector("[data-radio-panel]");

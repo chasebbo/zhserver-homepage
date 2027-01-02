@@ -1,7 +1,7 @@
 {
   "meta": {
-    "version": "2026-12-29 Stand Alpha 0.4.3",
-    "purpose": "Spieler-Wiki für Zombiehölle Survival. Werte aus dem Spiel, Stand Alpha 0.4.3.",
+    "version": "2027-01-02 Stand Alpha 0.5.0",
+    "purpose": "Spieler-Wiki für Zombiehölle Survival. Werte aus dem Spiel, Stand Alpha 0.5.0.",
     "image_statuses": [
       "FINAL",
       "ENTWURF",
@@ -7712,6 +7712,34 @@
       }
     },
     {
+      "id": "world_east_town_01",
+      "name": "Oststadt",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_east_town_01",
+      "image": "assets/images/wiki/spiel-v134-42/oststadt.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-city",
+      "icon_color": "",
+      "description": "Die Stadt im Osten. Auf dem Marktplatz steht ein Brunnen.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Stadt"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_city_structure_01"
+        ]
+      }
+    },
+    {
       "id": "world_retake_places_01",
       "name": "Orte zurückholen",
       "category": "welt",
@@ -7721,14 +7749,16 @@
       "image_status": "PLACEHOLDER",
       "icon": "fa-solid fa-hammer",
       "icon_color": "",
-      "description": "Altdorf, die Tankstelle Ost und der Hof Brandt sind zerstört. An der Tafel vor Ort bringst du Material hin. Sind alle Abschnitte fertig, greifen Zombies in Wellen an. Hält der Ort, gibt es dort einen Händler und ein Bett.",
+      "description": "Altdorf, die Tankstelle Ost, der Hof Brandt, die Wagenburg und Grenzstadt sind zerstört. An der Tafel vor Ort bringst du Material hin. Sind alle Abschnitte fertig, greifen Zombies in Wellen an. Hält der Ort, gibt es dort einen Händler und ein Bett.",
       "usage": "Gemeinsam bauen und verteidigen",
       "status": "IM SPIEL",
       "tags": [
         "Welt",
         "Altdorf",
         "Tankstelle Ost",
-        "Hof Brandt"
+        "Hof Brandt",
+        "Wagenburg",
+        "Grenzstadt"
       ],
       "stats": [],
       "stats_title": "Angaben",
@@ -7738,6 +7768,176 @@
         "related_entries": [
           "world_gas_station_01",
           "world_outpost_north_01"
+        ]
+      }
+    },
+    {
+      "id": "world_wagon_fort_01",
+      "name": "Wagenburg",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_wagon_fort_01",
+      "image": "assets/images/wiki/spiel-v134-42/wagenburg.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-truck",
+      "icon_color": "",
+      "description": "Hier haben Soldaten ihre Laster im Kreis aufgestellt und die Nacht nicht überstanden. An der Tafel vor Ort könnt ihr den Platz wieder herrichten.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Ostroute"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_retake_places_01"
+        ]
+      }
+    },
+    {
+      "id": "world_hideouts_01",
+      "name": "Rückzugsorte",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_hideouts_01",
+      "image": "assets/images/wiki/spiel-v134-42/rueckzugsort.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-house-chimney",
+      "icon_color": "",
+      "description": "Zehn kleine Verstecke sind auf der Karte verteilt. Mach die Tür zu und ruh dich aus, du erholst dich langsam.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Ausruhen"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_forest_hut_01"
+        ]
+      }
+    },
+    {
+      "id": "world_research_center_01",
+      "name": "Forschungszentrum",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_research_center_01",
+      "image": "assets/images/wiki/spiel-v134-42/forschungszentrum.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-flask",
+      "icon_color": "",
+      "description": "Das große Gelände im Osten ist verlassen. In den Gebäuden findest du Beute, unten im Keller wird es dunkel. Hier ist PvP immer an.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "PvP"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_airfield_west_01"
+        ]
+      }
+    },
+    {
+      "id": "world_canyon_01",
+      "name": "Canyon",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_canyon_01",
+      "image": "assets/images/wiki/spiel-v134-42/canyon.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-mountain",
+      "icon_color": "",
+      "description": "Im Canyon rutschst du den Hang hinunter zu einem alten Bunker. Haltet die Tore, bis der Hubschrauber kommt und euch ausfliegt.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Instanz"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_helicopter_01"
+        ]
+      }
+    },
+    {
+      "id": "world_south_islands_01",
+      "name": "Inseln im Süden",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_south_islands_01",
+      "image": "assets/images/wiki/spiel-v134-42/leuchtturm.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-water",
+      "icon_color": "",
+      "description": "Mit dem Boot kommst du zu den Inseln vor der Südküste. Auf der größten stehen ein Leuchtturm und ein kleines Fischerdorf.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Küste"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_cruise_ship_01",
+          "vehicle_boat_01"
+        ]
+      }
+    },
+    {
+      "id": "world_cruise_ship_01",
+      "name": "Kreuzfahrtschiff",
+      "category": "welt",
+      "subcategory": "gebaeude_staedte",
+      "visual_id": "world_cruise_ship_01",
+      "image": "assets/images/wiki/spiel-v134-42/schiff.webp",
+      "previous_image": "",
+      "image_status": "FINAL",
+      "icon": "fa-solid fa-ship",
+      "icon_color": "",
+      "description": "Zwischen den Inseln ist ein großes Schiff gestrandet. Über mehrere Decks suchst du nach Beute.",
+      "usage": "Ort in der Welt",
+      "status": "IM SPIEL",
+      "tags": [
+        "Welt",
+        "Küste"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "world_south_islands_01",
+          "vehicle_boat_01"
         ]
       }
     },
@@ -9100,9 +9300,9 @@
       "category": "welt",
       "subcategory": "gebaeude_staedte",
       "visual_id": "world_prison_01",
-      "image": "",
+      "image": "assets/images/wiki/spiel-v134-42/gefaengnis.webp",
       "previous_image": "",
-      "image_status": "PLACEHOLDER",
+      "image_status": "FINAL",
       "icon": "fa-solid fa-building-shield",
       "icon_color": "",
       "description": "Das Gefängnis liegt im Norden der Karte. Zellentrakt und Verwaltung kannst du betreten. In Waffenkammer, Wachraum, Hafträumen, Büros und im Bus stehen 19 Fundstellen mit Waffen, Westen, Munition und Vorräten. Dort laufen 7 Zombies und ein roter Zombie herum. Im Wachraum West führt die blaue Tür hinab in den Keller.",
@@ -9461,6 +9661,33 @@
       "presentation": {
         "availability": "available",
         "role": "world_reference"
+      }
+    },
+    {
+      "id": "ui_rescue_player_01",
+      "name": "Mitspieler retten",
+      "category": "spieler",
+      "subcategory": "charakter",
+      "visual_id": "ui_rescue_player_01",
+      "image": "",
+      "image_status": "PLACEHOLDER",
+      "icon": "fa-solid fa-hand-holding-medical",
+      "icon_color": "",
+      "description": "Liegt ein Mitspieler am Boden, hilfst du ihm mit einem Verband wieder auf. Wer liegt, kann noch wegkriechen.",
+      "usage": "Gemeinsam überleben",
+      "status": "IM SPIEL",
+      "tags": [
+        "Spieler",
+        "Gruppe"
+      ],
+      "stats": [],
+      "stats_title": "Angaben",
+      "presentation": {
+        "availability": "available",
+        "role": "world_reference",
+        "related_entries": [
+          "item_bandage_01"
+        ]
       }
     },
     {

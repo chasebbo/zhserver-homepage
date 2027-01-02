@@ -45,7 +45,7 @@
     <link rel="stylesheet" href="assets/css/header.css?v=20261001-original-logo">
     <link rel="stylesheet" href="assets/css/community-stats.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/identity.css?v=20261027-google1">
-    <script src="assets/js/translations.js?v=20270101-aktiv1"></script>
+    <script src="assets/js/translations.js?v=20270102-v134-42"></script>
     <link rel="stylesheet" href="assets/css/community-pulse.css?v=20261103-umbau10">
     <link rel="stylesheet" href="assets/css/homepage-chapters.css?v=20261025-band1">
     <link rel="stylesheet" href="assets/css/home-community.css?v=20261025-band1">
@@ -239,6 +239,7 @@
                     <button type="button" id="erwartet-k-kaldrais" role="tab" aria-selected="false" aria-controls="erwartet-e-kaldrais" tabindex="-1">Kaldrais</button>
                     <button type="button" id="erwartet-k-hallenbad" role="tab" aria-selected="false" aria-controls="erwartet-e-hallenbad" tabindex="-1">Das alte Hallenbad</button>
                     <button type="button" id="erwartet-k-ubahn" role="tab" aria-selected="false" aria-controls="erwartet-e-ubahn" tabindex="-1">Alte U-Bahn</button>
+                    <button type="button" id="erwartet-k-canyon" role="tab" aria-selected="false" aria-controls="erwartet-e-canyon" tabindex="-1">Canyon</button>
                 </div>
                 <div id="erwartet-e-keller" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-keller">
                     <img data-src="assets/images/gameplay/erwartet/keller-kampf-640.webp" data-srcset="assets/images/gameplay/erwartet/keller-kampf-640.webp 640w, assets/images/gameplay/erwartet/keller-kampf-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Kampf im Keller unter dem Gefängnis" decoding="async">
@@ -246,7 +247,7 @@
                         <h3>Keller</h3>
                         <p>Unter dem Gefängnis im Norden führt eine blaue Stahltür nach unten. Dort wartet Wärter Likos.</p>
                         <ul>
-                            <li>Jede Gruppe bekommt ihren eigenen Keller</li>
+                            <li>Ganze Horden kommen auf einmal, jede Gruppe hat ihren eigenen Keller</li>
                             <li>In jedem Raum ist ein Rätsel, und was als Nächstes dran ist, leuchtet</li>
                             <li>Besiegst du den Wärter, würfelt deine Gruppe um seltene Beute</li>
                         </ul>
@@ -271,7 +272,7 @@
                         <p>Im Freibad Ost springst du vom hohen Sprungturm. Der Bademeister unten sieht nichts, aber er hört dich.</p>
                         <ul>
                             <li>Schleich dich durch das Labyrinth aus Umkleiden</li>
-                            <li>Danach warten viele Gegner in Gruppen, nimm genug Munition mit</li>
+                            <li>Neue Räume, viele Gegner in Gruppen und ein Rätsel im Säureraum</li>
                             <li>Am Ende wartet der Kachelgreifer</li>
                         </ul>
                     </div>
@@ -285,6 +286,18 @@
                             <li>Dienstbuch und Zettel sagen dir, wie du die Weichen stellst</li>
                             <li>Bei rotem Licht ist er geschützt, bei Grün kannst du ihn treffen</li>
                             <li>Der Strom am Gleis hilft dir im Kampf</li>
+                        </ul>
+                    </div>
+                </div>
+                <div id="erwartet-e-canyon" class="zh-erwartet-eintrag" role="tabpanel" aria-labelledby="erwartet-k-canyon" hidden>
+                    <img data-src="assets/images/gameplay/erwartet/canyon-640.webp" data-srcset="assets/images/gameplay/erwartet/canyon-640.webp 640w, assets/images/gameplay/erwartet/canyon-1280.webp 1280w" sizes="(min-width: 901px) 619px, 92vw" width="1280" height="720" alt="Der Hubschrauber am Landeplatz hinter dem Bunker" decoding="async">
+                    <div class="zh-erwartet-text">
+                        <h3>Canyon</h3>
+                        <p>Im Canyon rutschst du den Hang hinunter zu einem alten Bunker. Dort haltet ihr durch, bis der Hubschrauber kommt.</p>
+                        <ul>
+                            <li>Vier Tore und Schießscharten, jede Seite will bewacht sein</li>
+                            <li>Am MG wechselst du den Gurt nach 100 Schuss</li>
+                            <li>Am Ende läuft ein Countdown bis zum Abflug</li>
                         </ul>
                     </div>
                 </div>
@@ -443,7 +456,6 @@
                     <li>Neue Aufträge</li>
                     <li>Grafik- und Gameplay-Update</li>
                     <li>Größere Basen mit mehr Teilen</li>
-                    <li>Gefängniskeller mit großen Horden</li>
                 </ul>
             </div>
             <div class="zh-neu-phase zh-neu-phase-breit">
@@ -452,7 +464,6 @@
                     <div>
                         <h3>Welt</h3>
                         <ul>
-                            <li>Großes Forschungszentrum im Osten</li>
                             <li>Pferde reiten</li>
                             <li>Mehr Inhalt</li>
                         </ul>
@@ -474,7 +485,6 @@
                         <ul>
                             <li>Mehr Instanzen</li>
                             <li>Instanz im Alten Stahlwerk</li>
-                            <li>Durch den Canyon in den Bunker</li>
                             <li>Kaldrais erforschen</li>
                             <li>Andere Welten</li>
                         </ul>
@@ -483,7 +493,7 @@
                         <h3>Zusammen spielen</h3>
                         <ul>
                             <li>Gemeinsam die Karte zurückholen</li>
-                            <li>Weitere Orte zurückholen, als Nächstes der ausgebrannte Konvoi</li>
+                            <li>Weitere Orte zurückholen</li>
                             <li>Funkgerät für Begegnungen draußen</li>
                         </ul>
                     </div>
@@ -514,7 +524,9 @@
                             <li>Keller in Häusern</li>
                             <li>Römerreste, Viadukt, Kapellen und Mühlen</li>
                             <li>Außenposten Nord mit allen zusammen wieder aufbauen</li>
-                            <li>Orte zurückholen: Altdorf, Tankstelle Ost und Hof Brandt</li>
+                            <li>Orte zurückholen: Altdorf, Tankstelle Ost, Hof Brandt, Wagenburg und Grenzstadt</li>
+                            <li>Forschungszentrum im Osten als PvP-Gebiet</li>
+                            <li>Inseln im Süden mit Leuchtturm und Kreuzfahrtschiff</li>
                         </ul>
                     </div>
                     <div>
@@ -536,6 +548,7 @@
                             <li>Schwimmen im Meer</li>
                             <li>Abwürfe mit Zeitfenster</li>
                             <li>Neuer Anfang im Außenposten Nord</li>
+                            <li>Rückzugsorte zum Ausruhen</li>
                         </ul>
                     </div>
                     <div>
@@ -576,6 +589,7 @@
                             <li>Kaldrais</li>
                             <li>Das alte Hallenbad</li>
                             <li>Alte U-Bahn</li>
+                            <li>Durch den Canyon in den Bunker</li>
                         </ul>
                     </div>
                     <div>
@@ -593,6 +607,7 @@
                             <li>Gesten</li>
                             <li>Hund</li>
                             <li>Forum und Community</li>
+                            <li>Mitspieler wieder auf die Beine helfen</li>
                         </ul>
                     </div>
                 </div>
