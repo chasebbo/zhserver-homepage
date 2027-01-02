@@ -57,9 +57,17 @@ body.zh-home main.zh-neu {
     50% { color: #ffdb8f; text-shadow: 0 1px 8px rgba(5, 10, 16, .9), 0 0 4px rgba(255, 196, 84, .5), 0 0 12px rgba(255, 176, 56, .85); }
 }
 /* „Weitere Überlebende aktiv“ (01.01.2027): klein und ruhig direkt unter der Begrüßung, sichtbar nur bei einem Ja aus der Datenbank (aktiv.js) */
-.zh-neu .zh-neu-aktiv { position: absolute; z-index: 3; top: 52px; left: calc(max(0px, (100% - 1440px) / 2) + 84px); display: flex; align-items: center; gap: 7px; margin: 0; color: #b9c0bb; font-size: 13px; line-height: 1.4; white-space: nowrap; text-shadow: 0 1px 6px rgba(5, 10, 16, .9); pointer-events: none; animation: zh-aktiv-da .6s ease-out; }
+.zh-neu .zh-neu-aktiv { position: absolute; z-index: 3; top: 52px; left: calc(max(0px, (100% - 1440px) / 2) + 84px); margin: 0; color: #ffb878; font-size: 13px; line-height: 1.4; white-space: nowrap; text-shadow: 0 1px 4px rgba(5, 10, 16, .95), 0 0 9px rgba(255, 122, 40, .5), 0 0 20px rgba(255, 96, 24, .3); pointer-events: none; animation: zh-aktiv-da .6s ease-out, zh-aktiv-feuer 7s ease-in-out .6s infinite; }
 .zh-neu .zh-neu-aktiv[hidden], .zh-neu .zh-neu-gruss[hidden] + .zh-neu-aktiv { display: none; }
-.zh-neu .zh-neu-aktiv-punkt { width: 6px; height: 6px; border-radius: 50%; background: #38b778; }
+/* Feuerschein: ruhige, ungleiche Schritte wie ein Lagerfeuer, der Text selbst bleibt immer voll lesbar */
+@keyframes zh-aktiv-feuer {
+    0%, 100% { color: #ffb878; text-shadow: 0 1px 4px rgba(5, 10, 16, .95), 0 0 9px rgba(255, 122, 40, .5), 0 0 20px rgba(255, 96, 24, .3); }
+    18% { color: #ffc68f; text-shadow: 0 1px 4px rgba(5, 10, 16, .95), 0 0 12px rgba(255, 132, 48, .78), 0 0 27px rgba(255, 96, 24, .48); }
+    34% { color: #ffb674; text-shadow: 0 1px 4px rgba(5, 10, 16, .95), 0 0 9px rgba(255, 122, 40, .46), 0 0 19px rgba(255, 96, 24, .26); }
+    52% { color: #ffc088; text-shadow: 0 1px 4px rgba(5, 10, 16, .95), 0 0 11px rgba(255, 128, 44, .66), 0 0 24px rgba(255, 96, 24, .4); }
+    68% { color: #ffae69; text-shadow: 0 1px 4px rgba(5, 10, 16, .95), 0 0 7px rgba(255, 116, 36, .36), 0 0 16px rgba(255, 96, 24, .2); }
+    84% { color: #ffca95; text-shadow: 0 1px 4px rgba(5, 10, 16, .95), 0 0 13px rgba(255, 134, 50, .82), 0 0 29px rgba(255, 96, 24, .5); }
+}
 @keyframes zh-aktiv-da { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .zh-neu .zh-neu-aktiv { animation: none; } }
 /* Schmaler PC und Tablet: über den Schildern, dort ist die ganze Zeile frei */
