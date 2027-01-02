@@ -61,6 +61,19 @@
         if (total !== null) try { localStorage.setItem(kaldranerKey, JSON.stringify({ total, at: Date.now() })); } catch (_) { /* nur Zwischenspeicher */ }
         return { total };
     }
+    // Rissläufer, Glutträger, Spaltkriecher: eine Antwort mit drei Zahlen aus get_world_monster_totals, zwischengespeichert wie oben.
+    const monsterKey = "zh_world_monster_totals_v1", MONSTERS = ["risslaeufer", "gluttraeger", "spaltkriecher"];
+    async function readMonsterTotals() {
+        const valid = data => MONSTERS.every(kind => int(data?.[kind]) !== null);
+        try {
+            const saved = JSON.parse(localStorage.getItem(monsterKey) || "null");
+            if (saved && Date.now() - saved.at >= 0 && Date.now() - saved.at < totalMaxAge && valid(saved.totals)) return saved.totals;
+        } catch (_) { /* ohne Speicher direkt fragen */ }
+        const totals = row(await call("get_world_monster_totals", {}));
+        if (!valid(totals)) throw new Error("unavailable");
+        try { localStorage.setItem(monsterKey, JSON.stringify({ totals, at: Date.now() })); } catch (_) { /* nur Zwischenspeicher */ }
+        return totals;
+    }
     async function readPlayerStats(userId) {
         const r = row(await call("get_public_player_stats", { p_user_id: userId }));
         return { rank: int(r?.rank), level: int(r?.level), xp: int(r?.xp), zombies: int(r?.zombies ?? r?.zombie_kills), days: int(r?.survival_days ?? r?.days) };
@@ -128,6 +141,22 @@
             card.hidden = true;
             number.textContent = "";
             delete number.dataset.value;
+        }
+    }
+
+    // Startseite: Rissläufer, Glutträger, Spaltkriecher. Eine 0 ist eine gültige Zahl. Ohne Antwort bleiben alle drei ausgeblendet.
+    async function monsterTotals() {
+        const cards = [...document.querySelectorAll(".zh-monster-total")];
+        if (!cards.length || !on("worldMonsterTotals")) return;
+        const numberOf = card => card.querySelector("[data-monster-total]");
+        try {
+            const totals = await readMonsterTotals();
+            cards.forEach(card => {
+                card.hidden = false;
+                whenVisible(card, () => countTo(numberOf(card), totals[numberOf(card).dataset.monsterTotal]));
+            });
+        } catch (_) {
+            cards.forEach(card => { card.hidden = true; numberOf(card).textContent = ""; delete numberOf(card).dataset.value; });
         }
     }
 
@@ -208,8 +237,9 @@
 
     worldTotal();
     kaldranerTotal();
+    monsterTotals();
     profileStats();
     forumBadges();
-    document.addEventListener("zh:languagechange", () => { worldTotal(); kaldranerTotal(); });
+    document.addEventListener("zh:languagechange", () => { worldTotal(); kaldranerTotal(); monsterTotals(); });
     window.ZHRanks = Object.freeze({ ranks: RANKS.map(([n, xp]) => ({ rank: n, xp })) });
 })();

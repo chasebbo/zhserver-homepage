@@ -111,6 +111,15 @@ body.zh-home main.zh-neu .zh-neu-kopf h2 { margin: 0; font: 700 23px/1.25 var(--
 .zh-2026.zh-home .zh-statistik-zahl .zh-zombie-number { font-size: 26px; color: #cbbd99; }
 .zh-2026.zh-home .zh-statistik-text { gap: 0; font-size: 14px; }
 .zh-2026.zh-home .zh-statistik-text small { font-size: 12px; }
+/* Fünf Zahlen (02.01.2027): oben Zombies und Kaldraier, darunter die drei Monster. Am Handy stehen alle untereinander. */
+@media (min-width: 641px) {
+    .zh-2026.zh-home .zh-statistik-zaehler:has(> .zh-monster-total:not([hidden])) { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: row; }
+    .zh-2026.zh-home .zh-statistik-zaehler:has(> .zh-monster-total:not([hidden])) > .zh-statistik-zahl { grid-column: span 3; padding: 9px 0; }
+    .zh-2026.zh-home .zh-statistik-zaehler:has(> .zh-monster-total:not([hidden])) > .zh-monster-total { grid-column: span 2; border-top: 1px solid var(--play-rand); }
+    .zh-2026.zh-home .zh-statistik-zaehler > .zh-zombie-total:has(+ .zh-kaldraner-total[hidden]) { grid-column: 1 / -1 !important; }
+    .zh-2026.zh-home .zh-kaldraner-total + .zh-monster-total { border-left: 0; }
+    .zh-2026.zh-home .zh-monster-total .zh-zombie-number { flex: none; white-space: nowrap; }
+}
 @media (max-width: 640px) {
     .zh-2026.zh-home .zh-statistik { padding-bottom: 4px; }
     .zh-2026.zh-home .zh-statistik-zaehler { margin-top: 4px; }

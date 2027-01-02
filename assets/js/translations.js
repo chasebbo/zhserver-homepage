@@ -4453,6 +4453,9 @@ Object.assign(window.ZHTranslations.copy, {
 Object.assign(window.ZHTranslations.copy, {
   "umbau-zombies-killed": {de:"Zombies erledigt",en:"Zombies killed"},
   "kaldraner-killed": {de:"Kaldraier erledigt",en:"Kaldraier killed"},
+  "risslaeufer-killed": {de:"Rissläufer erledigt",en:"Rift stalkers killed"},
+  "gluttraeger-killed": {de:"Glutträger erledigt",en:"Ember carriers killed"},
+  "spaltkriecher-killed": {de:"Spaltkriecher erledigt",en:"Crevice crawlers killed"},
   "umbau-whole-server": {de:"auf dem ganzen Server",en:"across the whole server"},
   "umbau-your-rank": {de:"Dein Rang",en:"Your rank"},
   "umbau-days-survived": {de:"Überlebenstage",en:"Days survived"}
